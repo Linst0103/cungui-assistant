@@ -1,0 +1,1041 @@
+{
+  "templateVersion": 1,
+  "layers": [
+    {
+      "dataset": "CZKFBJGX",
+      "sourceFormat": "gdb-xml",
+      "geometry": "Polygon",
+      "spatialReference": {
+        "name": "CGCS2000_3_Degree_GK_Zone_40",
+        "wkid": 4528
+      },
+      "fields": [
+        {
+          "name": "BSM",
+          "type": "String",
+          "length": 18,
+          "alias": "标识码",
+          "nullable": false,
+          "domain": null
+        },
+        {
+          "name": "YSDM",
+          "type": "String",
+          "length": 10,
+          "alias": "要素代码",
+          "nullable": false,
+          "domain": null
+        },
+        {
+          "name": "XZQDM",
+          "type": "String",
+          "length": 12,
+          "alias": "行政区代码",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "XZQMC",
+          "type": "String",
+          "length": 100,
+          "alias": "行政区名称",
+          "nullable": false,
+          "domain": null
+        },
+        {
+          "name": "GHFQDM",
+          "type": "String",
+          "length": 3,
+          "alias": "规划分区代码",
+          "nullable": false,
+          "domain": null
+        },
+        {
+          "name": "GHFQMC",
+          "type": "String",
+          "length": 50,
+          "alias": "规划分区名称",
+          "nullable": false,
+          "domain": null
+        },
+        {
+          "name": "BZ",
+          "type": "String",
+          "length": 255,
+          "alias": "备注",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "Shape_Length",
+          "type": "Double",
+          "length": 8,
+          "alias": null,
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "Shape_Area",
+          "type": "Double",
+          "length": 8,
+          "alias": null,
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "MJ",
+          "type": "Double",
+          "length": 8,
+          "alias": "面积",
+          "nullable": true,
+          "domain": null
+        }
+      ]
+    },
+    {
+      "dataset": "DLTB",
+      "sourceFormat": "gdb-xml",
+      "geometry": "Polygon",
+      "spatialReference": {
+        "name": "CGCS2000_3_Degree_GK_Zone_40",
+        "wkid": 4528
+      },
+      "fields": [
+        {
+          "name": "BSM",
+          "type": "String",
+          "length": 18,
+          "alias": "标识码",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "YSDM",
+          "type": "String",
+          "length": 10,
+          "alias": "要素代码",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "TBYBH",
+          "type": "String",
+          "length": 18,
+          "alias": "图斑预编号",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "TBBH",
+          "type": "String",
+          "length": 8,
+          "alias": "图斑编号",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "DLBM",
+          "type": "String",
+          "length": 5,
+          "alias": "地类编码",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "DLMC",
+          "type": "String",
+          "length": 60,
+          "alias": "地类名称",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "QSXZ",
+          "type": "String",
+          "length": 2,
+          "alias": "权属性质",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "QSDWDM",
+          "type": "String",
+          "length": 19,
+          "alias": "权属单位代码",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "QSDWMC",
+          "type": "String",
+          "length": 255,
+          "alias": "权属单位名称",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "ZLDWDM",
+          "type": "String",
+          "length": 19,
+          "alias": "坐落单位代码",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "ZLDWMC",
+          "type": "String",
+          "length": 255,
+          "alias": "坐落单位名称",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "TBMJ",
+          "type": "Double",
+          "length": 8,
+          "alias": "图斑面积",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "KCDLBM",
+          "type": "String",
+          "length": 5,
+          "alias": "扣除地类编码",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "KCXS",
+          "type": "Double",
+          "length": 8,
+          "alias": "扣除地类系数",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "KCMJ",
+          "type": "Double",
+          "length": 8,
+          "alias": "扣除地类面积",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "TBDLMJ",
+          "type": "Double",
+          "length": 8,
+          "alias": "图斑地类面积",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "GDLX",
+          "type": "String",
+          "length": 2,
+          "alias": "耕地类型",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "XZDWKD",
+          "type": "Double",
+          "length": 8,
+          "alias": "线状地物宽度",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "TBXHDM",
+          "type": "String",
+          "length": 6,
+          "alias": "图斑细化代码",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "TBXHMC",
+          "type": "String",
+          "length": 20,
+          "alias": "图斑细化名称",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "ZZSXDM",
+          "type": "String",
+          "length": 6,
+          "alias": "种植属性代码",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "ZZSXMC",
+          "type": "String",
+          "length": 20,
+          "alias": "种植属性名称",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "GDDB",
+          "type": "Integer",
+          "length": 4,
+          "alias": "耕地等别",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "CZCSXM",
+          "type": "String",
+          "length": 4,
+          "alias": "城镇村属性码",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "SJNF",
+          "type": "Integer",
+          "length": 4,
+          "alias": "数据年份",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "MSSM",
+          "type": "String",
+          "length": 2,
+          "alias": "描述说明",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "GDPDJB",
+          "type": "String",
+          "length": 2,
+          "alias": "耕地坡度级别",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "FRDBS",
+          "type": "String",
+          "length": 1,
+          "alias": "飞入地标识",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "HDMC",
+          "type": "String",
+          "length": 100,
+          "alias": "海岛名称",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "BZ",
+          "type": "String",
+          "length": 255,
+          "alias": "备注",
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "Shape_Length",
+          "type": "Double",
+          "length": 8,
+          "alias": null,
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "Shape_Area",
+          "type": "Double",
+          "length": 8,
+          "alias": null,
+          "nullable": true,
+          "domain": null
+        },
+        {
+          "name": "符号化",
+          "type": "String",
+          "length": 50,
+          "alias": null,
+          "nullable": true,
+          "domain": null
+        }
+      ]
+    },
+    {
+      "dataset": "永久基本农田.shp",
+      "sourceFormat": "shp-structure",
+      "geometry": "Polygon",
+      "spatialReference": {
+        "name": "CGCS2000_3_Degree_GK_Zone_40",
+        "wkid": null
+      },
+      "fields": [
+        {
+          "alias": "OBJECTID",
+          "length": 9,
+          "type": "Integer",
+          "name": "OBJECTID",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "BSM",
+          "length": 18,
+          "type": "String",
+          "name": "BSM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "YSDM",
+          "length": 10,
+          "type": "String",
+          "name": "YSDM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "XZQDM",
+          "length": 12,
+          "type": "String",
+          "name": "XZQDM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "XZQMC",
+          "length": 100,
+          "type": "String",
+          "name": "XZQMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "YJJBNTTBBH",
+          "length": 20,
+          "type": "String",
+          "name": "YJJBNTTBBH",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "TBBH",
+          "length": 8,
+          "type": "String",
+          "name": "TBBH",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "DLBM",
+          "length": 5,
+          "type": "String",
+          "name": "DLBM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "DLMC",
+          "length": 60,
+          "type": "String",
+          "name": "DLMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "QSXZ",
+          "length": 2,
+          "type": "String",
+          "name": "QSXZ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "QSDWDM",
+          "length": 19,
+          "type": "String",
+          "name": "QSDWDM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "QSDWMC",
+          "length": 254,
+          "type": "String",
+          "name": "QSDWMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZLDWDM",
+          "length": 19,
+          "type": "String",
+          "name": "ZLDWDM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZLDWMC",
+          "length": 254,
+          "type": "String",
+          "name": "ZLDWMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "YJJBNTTBMJ",
+          "length": 19,
+          "type": "Double",
+          "name": "YJJBNTTBMJ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "KCDLBM",
+          "length": 5,
+          "type": "String",
+          "name": "KCDLBM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "KCXS",
+          "length": 13,
+          "type": "Single",
+          "name": "KCXS",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "KCMJ",
+          "length": 19,
+          "type": "Double",
+          "name": "KCMJ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "YJJBNTMJ",
+          "length": 19,
+          "type": "Double",
+          "name": "YJJBNTMJ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "GDLX",
+          "length": 2,
+          "type": "String",
+          "name": "GDLX",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "GDPDJB",
+          "length": 2,
+          "type": "String",
+          "name": "GDPDJB",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "GGBZL",
+          "length": 10,
+          "type": "String",
+          "name": "GGBZL",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "TBXHDM",
+          "length": 6,
+          "type": "String",
+          "name": "TBXHDM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "TBXHMC",
+          "length": 20,
+          "type": "String",
+          "name": "TBXHMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZZSXDM",
+          "length": 6,
+          "type": "String",
+          "name": "ZZSXDM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZZSXMC",
+          "length": 20,
+          "type": "String",
+          "name": "ZZSXMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "GDDB",
+          "length": 4,
+          "type": "SmallInteger",
+          "name": "GDDB",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "GDDJ",
+          "length": 4,
+          "type": "SmallInteger",
+          "name": "GDDJ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZLFLDM",
+          "length": 12,
+          "type": "String",
+          "name": "ZLFLDM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "FRDBS",
+          "length": 1,
+          "type": "String",
+          "name": "FRDBS",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "SJNF",
+          "length": 9,
+          "type": "Integer",
+          "name": "SJNF",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "CFZR",
+          "length": 20,
+          "type": "String",
+          "name": "CFZR",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZMC",
+          "length": 50,
+          "type": "String",
+          "name": "ZMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZZRR",
+          "length": 20,
+          "type": "String",
+          "name": "ZZRR",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZRRZJHM",
+          "length": 18,
+          "type": "String",
+          "name": "ZRRZJHM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZRRMC",
+          "length": 20,
+          "type": "String",
+          "name": "ZRRMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "LXDH",
+          "length": 20,
+          "type": "String",
+          "name": "LXDH",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "JZDZ",
+          "length": 50,
+          "type": "String",
+          "name": "JZDZ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "BHKSSJ",
+          "length": 8,
+          "type": "Date",
+          "name": "BHKSSJ",
+          "isNullable": true,
+          "domain": null
+        },
+        {
+          "alias": "BHJSSJ",
+          "length": 8,
+          "type": "Date",
+          "name": "BHJSSJ",
+          "isNullable": true,
+          "domain": null
+        },
+        {
+          "alias": "SJBH",
+          "length": 20,
+          "type": "String",
+          "name": "SJBH",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "SJMC",
+          "length": 50,
+          "type": "String",
+          "name": "SJMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZRSYX",
+          "length": 100,
+          "type": "String",
+          "name": "ZRSYX",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "WDGD",
+          "length": 10,
+          "type": "String",
+          "name": "WDGD",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "SFWYYJJBNT",
+          "length": 10,
+          "type": "String",
+          "name": "SFWYYJJBNT",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "FWDGDHRLY",
+          "length": 254,
+          "type": "String",
+          "name": "FWDGDHRLY",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "BZ",
+          "length": 50,
+          "type": "String",
+          "name": "BZ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "YJJBNTTB_1",
+          "length": 19,
+          "type": "Double",
+          "name": "YJJBNTTB_1",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "YJJBNTMJ_Y",
+          "length": 19,
+          "type": "Double",
+          "name": "YJJBNTMJ_Y",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "KCMJ_YS",
+          "length": 19,
+          "type": "Double",
+          "name": "KCMJ_YS",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "Shape_Leng",
+          "length": 19,
+          "type": "Double",
+          "name": "Shape_Leng",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "Shape_Area",
+          "length": 19,
+          "type": "Double",
+          "name": "Shape_Area",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "WDGD_YS",
+          "length": 10,
+          "type": "String",
+          "name": "WDGD_YS",
+          "isNullable": false,
+          "domain": null
+        }
+      ]
+    },
+    {
+      "dataset": "生态保护红线.shp",
+      "sourceFormat": "shp-structure",
+      "geometry": "Polygon",
+      "spatialReference": {
+        "name": "GCS_China_Geodetic_Coordinate_System_2000",
+        "wkid": null
+      },
+      "fields": [
+        {
+          "alias": "OBJECTID",
+          "length": 9,
+          "type": "Integer",
+          "name": "OBJECTID",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "BSM",
+          "length": 254,
+          "type": "String",
+          "name": "BSM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "YSDM",
+          "length": 254,
+          "type": "String",
+          "name": "YSDM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "XZQDM",
+          "length": 254,
+          "type": "String",
+          "name": "XZQDM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "XZQMC",
+          "length": 254,
+          "type": "String",
+          "name": "XZQMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "SHENG",
+          "length": 254,
+          "type": "String",
+          "name": "SHENG",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "SHI",
+          "length": 254,
+          "type": "String",
+          "name": "SHI",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "HXBM",
+          "length": 254,
+          "type": "String",
+          "name": "HXBM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "HXMC",
+          "length": 254,
+          "type": "String",
+          "name": "HXMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "HXLX",
+          "length": 254,
+          "type": "String",
+          "name": "HXLX",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "LXBM",
+          "length": 254,
+          "type": "String",
+          "name": "LXBM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "MJ",
+          "length": 19,
+          "type": "Double",
+          "name": "MJ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZRBHDMC",
+          "length": 254,
+          "type": "String",
+          "name": "ZRBHDMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZRBHDJB",
+          "length": 254,
+          "type": "String",
+          "name": "ZRBHDJB",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZRBHDLX",
+          "length": 254,
+          "type": "String",
+          "name": "ZRBHDLX",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "ZRBHDFQ",
+          "length": 254,
+          "type": "String",
+          "name": "ZRBHDFQ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "XTYZBLX",
+          "length": 254,
+          "type": "String",
+          "name": "XTYZBLX",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "GKCS",
+          "length": 254,
+          "type": "String",
+          "name": "GKCS",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "SZXJXZQDM",
+          "length": 254,
+          "type": "String",
+          "name": "SZXJXZQDM",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "SZXJXZQMC",
+          "length": 254,
+          "type": "String",
+          "name": "SZXJXZQMC",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "BZ",
+          "length": 254,
+          "type": "String",
+          "name": "BZ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "XIAN",
+          "length": 254,
+          "type": "String",
+          "name": "XIAN",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "MJ_YS",
+          "length": 19,
+          "type": "Double",
+          "name": "MJ_YS",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "MJ_YS_DOUB",
+          "length": 19,
+          "type": "Double",
+          "name": "MJ_YS_DOUB",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "MJ_TQ",
+          "length": 19,
+          "type": "Double",
+          "name": "MJ_TQ",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "Shape_Leng",
+          "length": 19,
+          "type": "Double",
+          "name": "Shape_Leng",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "Shape_Le_1",
+          "length": 19,
+          "type": "Double",
+          "name": "Shape_Le_1",
+          "isNullable": false,
+          "domain": null
+        },
+        {
+          "alias": "Shape_Area",
+          "length": 19,
+          "type": "Double",
+          "name": "Shape_Area",
+          "isNullable": false,
+          "domain": null
+        }
+      ]
+    }
+  ]
+}

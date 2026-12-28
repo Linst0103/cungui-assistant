@@ -1,0 +1,62 @@
+<!-- 碎面审批台专属内容：由 review_workbench.render() 按 slot 名装配进 templates/frame/index.html。
+     每个 slot 的内容直接成为框架对应区域的孩子，不额外包一层元素；不复用此文件的其它任务不要引用。 -->
+<!--slot:title-->碎面审批台 · 逐块看图与决定
+<!--slot:sidebarLabel-->本轮审批信息
+<!--slot:batchLabel-->批次概览
+<!--slot:head-->
+      <div class="brand"><h1>碎面审批台</h1></div>
+      <h2 class="stage" id="stage-title" data-testid="stage-title">本轮碎面</h2>
+      <p class="batch-sub" id="stage-sub" data-testid="stage-sub"></p>
+      <p class="wb-counts" id="wb-counts" data-testid="wb-counts" role="status"></p>
+      <div class="sc17-banner" id="wb-sc17-banner" data-testid="wb-sc17-banner"
+           role="status" data-exceeded="no" hidden></div>
+      <p class="hint-gap wb-notice" id="wb-notice" data-testid="wb-notice" role="note" hidden></p>
+<!--slot:listLabel-->审批列表
+<!--slot:listNavLabel-->本轮碎面列表
+<!--slot:filters-->
+      <div class="filterbar" role="group" aria-label="审批列表筛选">
+        <button type="button" data-filter="all" class="active" data-testid="filter-all">全部 <span id="count-all">0</span></button>
+        <button type="button" data-filter="required" data-testid="filter-required">待答 <span id="count-required">0</span></button>
+        <button type="button" data-filter="answered" data-testid="filter-answered">已答 <span id="count-answered">0</span></button>
+      </div>
+<!--slot:listTip-->
+      <p class="queue-tip">红框＝问题碎面，点块号、红点或框线选中；绿边／N## 徽章＝可并入的整块邻居。点图只切块，点绿边才算选择。</p>
+<!--slot:copyLabel-->复制结果
+<!--slot:saveText-->草稿已保存
+<!--slot:previewSummary-->查看复制内容
+<!--slot:previewCaption-->
+        <p class="preview-caption">仅本轮有效人工答复会写进 CSV；未改判的块不写行。</p>
+<!--slot:payloadLabel-->待复制的审批结果
+<!--slot:currentLabel-->当前碎面
+<!--slot:card-->
+        <div class="current-head">
+          <h2 id="card-title" data-testid="card-title">请从清单或地图选择一个碎面</h2>
+        </div>
+        <p class="wb-theme-note" id="card-theme-note" data-testid="card-theme-note" hidden></p>
+        <div class="current-meta">
+          <span class="meta-area" id="card-area" data-testid="card-area">—</span>
+          <span class="pill" id="card-state" data-testid="card-state" data-kind="none">未选</span>
+          <button type="button" class="clear-answer" id="card-clear" data-testid="card-clear" hidden>清除答复</button>
+          <details class="rule-detail" id="rule-detail">
+            <summary>依据 ⌄</summary>
+            <dl class="wb-facts" id="card-facts" data-testid="card-facts"></dl>
+            <div class="wb-basis" id="card-basis" data-testid="card-basis"></div>
+          </details>
+        </div>
+        <div class="hint-banner" id="card-hint-banner" data-testid="card-hint-banner"
+             role="note" hidden></div>
+        <div class="optionwrap" id="card-actions" data-testid="card-actions" hidden>
+          <p class="opt-legend">本轮答复</p>
+          <div class="options" id="card-options" data-testid="card-options"></div>
+        </div>
+        <div class="warning" id="card-warning" data-testid="card-warning" role="note" hidden></div>
+        <div class="reason-row" id="reason-row" data-testid="reason-row" hidden>
+          <label class="reason-label" for="reason">理由<small>选填</small></label>
+          <textarea id="reason" data-testid="reason" class="reason" rows="1"
+                    placeholder="简述理由；留空合法。勿填真实坐标或属性"
+                    title="理由随结果复制；请勿填写真实坐标、属性等敏感数据"></textarea>
+        </div>
+        <p id="item-error" class="error" data-testid="item-error" role="alert" hidden></p>
+        <p class="wb-card-hint" id="card-hint" data-testid="card-hint"></p>
+<!--slot:noscript-->此页面需要 JavaScript：未启用时不显示图面，也不产生任何答复。
+<!--slot:zoomTitle-->从周边关系放大到碎面细节

@@ -1,0 +1,11 @@
+* text=auto eol=lf
+cli/cungui.cmd -text
+*.bat text eol=crlf
+*.mdb binary
+*.xls binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary

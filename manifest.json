@@ -1,0 +1,582 @@
+{
+ "version": "0.1.0",
+ "file_count": 115,
+ "tree_sha256": "3fb11038b5e5f7e328da30b309392a2b1130eb42b40bbdc64a7c8b5bcdb39777",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 166,
+   "sha256": "6becc5ec88cce2e3c39ab4a67dfeb48243a1108fb8ebf1555736dd4911b2aa6b"
+  },
+  {
+   "path": ".gitignore",
+   "size": 62,
+   "sha256": "40d085f559ff80edb3c1939d94b1123d8bc20120181730e860c8507eca8fce29"
+  },
+  {
+   "path": "AGENTS.md",
+   "size": 14031,
+   "sha256": "7a665c7485bfefe61b9373bed58e65a729af45b46871cc9198afc8833fe73a59"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "size": 1673,
+   "sha256": "32004bd624e1c903f2bcffc25b8bfa8f69f5b7afde6d97ae15e0cd926faa2505"
+  },
+  {
+   "path": "LICENSE",
+   "size": 1066,
+   "sha256": "c3a255495a916bc8767c7be4fb89ad48ed4ebfdd8bde881b929c26bde990b0e2"
+  },
+  {
+   "path": "THIRD_PARTY_NOTICES.md",
+   "size": 1137,
+   "sha256": "a9ee713f9a9714d76afb14443a5179093196face4e5783641db5ad991203d996"
+  },
+  {
+   "path": "cli/cungui.cmd",
+   "size": 5172,
+   "sha256": "d1b07fa56cc0d0f7515fd47194d1326f93a608b8a9be78b2d2ac04c69442d8a9"
+  },
+  {
+   "path": "cli/cungui.py",
+   "size": 24504,
+   "sha256": "b9ceb1972c3695ba3e12619c552fd76b727f6eb424405578937625513284dbb1"
+  },
+  {
+   "path": "cli/path_options.py",
+   "size": 21316,
+   "sha256": "8211b5455e47ead811558451a2ab08a0f15dbd502c10f4efc9ad838c62c0d6d3"
+  },
+  {
+   "path": "cli/version.py",
+   "size": 175,
+   "sha256": "38242232c850bdb0c6b6e4b503f00da098777ee4f57d9b81412a0113934a9d09"
+  },
+  {
+   "path": "scripts/AGENTS.md",
+   "size": 5372,
+   "sha256": "dbb4df9490f503d584da7224ae693534b863aaa1bb24f901997ab17920553628"
+  },
+  {
+   "path": "scripts/adodb_mdb.ps1",
+   "size": 34332,
+   "sha256": "a609b3904aa6ad7d056662e6a136a1ab3062df550ad0ed7c2528f9684a0e3b6d"
+  },
+  {
+   "path": "scripts/apply_r05_r07_rules.py",
+   "size": 14842,
+   "sha256": "3aed20d6be157db3ea181674ea9937de9cc44c706404a2b6ef3e261da732bc83"
+  },
+  {
+   "path": "scripts/arcmap_export_p3.py",
+   "size": 52024,
+   "sha256": "baaa89614857c484bfa4d25855f5c515f0f6e0b8015c3731ef18fd073932ffa1"
+  },
+  {
+   "path": "scripts/arcmap_export_p3_post.py",
+   "size": 23655,
+   "sha256": "64bdae76813c5f53fe2ba8dd3e80cac64276cc44d19d298002bfa9c2daeb184a"
+  },
+  {
+   "path": "scripts/arcmap_layout_p3.ps1",
+   "size": 61640,
+   "sha256": "28f33cfb6cd0e222226b34f311f4eb1b6d53ee5d6233955355953da8de282b8f"
+  },
+  {
+   "path": "scripts/arcmap_template_edit.ps1",
+   "size": 64824,
+   "sha256": "da8a5b4407f095969e1f5f28ebf24cd03cd5a587ec6661c0313a7750dc474c34"
+  },
+  {
+   "path": "scripts/arcpy_clean_worker.py",
+   "size": 133292,
+   "sha256": "b93ca07593761108c957edce2cc022ea29382e2a9d3c4cce1e60e4c077d075c6"
+  },
+  {
+   "path": "scripts/arcpy_maint_probe.py",
+   "size": 4510,
+   "sha256": "58f5ecb3c29f7fd168e10e6d2a8f24483385a7286f9b4ff0101d6c11b8b6f939"
+  },
+  {
+   "path": "scripts/arcpy_spatial_ops.py",
+   "size": 64080,
+   "sha256": "58f0f85371b773b29d3ea8c9b6b589c1e9e26c1c8bd0c9538fe45086d473508f"
+  },
+  {
+   "path": "scripts/arcpy_t05_initialize_draft.py",
+   "size": 4722,
+   "sha256": "63d744e4cdb957674fbdc9b833d5a89b915e338bd3c8ca3f87616267ebbd0a40"
+  },
+  {
+   "path": "scripts/arcpy_t05_t08_pipeline.py",
+   "size": 9150,
+   "sha256": "1fa01a03b61ad1c4ed14e8010c102f2e46ba76d342a8b3aad0abeda08466eeb4"
+  },
+  {
+   "path": "scripts/arcpy_t06_convert_draft.py",
+   "size": 7377,
+   "sha256": "2cb1e4f894b3c303202d11d138adccfe6bb5dcd9cadd01125101260b755e57df"
+  },
+  {
+   "path": "scripts/arcpy_t07_overlay_boundaries.py",
+   "size": 30931,
+   "sha256": "f3fbbbae3969e2ebf35c44ba200b477f8640fc1a17dfc59469cd0511f1f58065"
+  },
+  {
+   "path": "scripts/arcpy_t08_initialize_planning_fields.py",
+   "size": 25769,
+   "sha256": "ec06de1cce4905acb15eb9151054f0b7f38dc33f888305f932a3da43eda2ad2b"
+  },
+  {
+   "path": "scripts/arcpy_t11_apply_r05_r07_rules.py",
+   "size": 31864,
+   "sha256": "746defd124fc2a487ea46cd4f92ea5445bb197dab51160b6d9acf2e0789e6a79"
+  },
+  {
+   "path": "scripts/arcpy_t14_dissolve_layers.py",
+   "size": 22271,
+   "sha256": "ad2cef65367998ae359a64ac286cf6726646102d8366942cb68af6a443b6d279"
+  },
+  {
+   "path": "scripts/arcpy_t15_village_survey_area.py",
+   "size": 19157,
+   "sha256": "63d2c166dbf03dfc4b2921297394561a02e816dc6ad29bce64e42a9a82386599"
+  },
+  {
+   "path": "scripts/arcpy_t16_standardize_database.py",
+   "size": 30375,
+   "sha256": "e7ae79c0acdddda3736530b139f96379f89675a50c3af660a8ca52e2da116f85"
+  },
+  {
+   "path": "scripts/arcpy_t16_update_facilities.py",
+   "size": 15170,
+   "sha256": "d8559f68deb9bc3930085c07d0c3fa6a8f0b4e564b46ad561c68f841349c1463"
+  },
+  {
+   "path": "scripts/arcpy_t18_create_table_gdb.py",
+   "size": 5695,
+   "sha256": "5ebfc70bbd7a7dc7a3d1365d90d8de2d069d6d5803d931b44831fb82a5fdecf5"
+  },
+  {
+   "path": "scripts/arcpy_t19_spatial_check.py",
+   "size": 8621,
+   "sha256": "6965d3a4af9b2322b8af7f4e3d81bd2e379d0a2d4a2bbe4a54773e62b1630d65"
+  },
+  {
+   "path": "scripts/assemble_delivery.py",
+   "size": 63936,
+   "sha256": "edc948d9fbdbcf6ec868d3234225634d6289fb0a16733f5ca0ea623f5d9f1240"
+  },
+  {
+   "path": "scripts/assemble_from_template.py",
+   "size": 24231,
+   "sha256": "987ab7880a8617b1b95adaf77a05403dca55a2ca590a0e8254cc0cba395baf95"
+  },
+  {
+   "path": "scripts/build.py",
+   "size": 55463,
+   "sha256": "c147a7c4420191da734e78d760dc4ed8fa9b06869af79e64764c134ed2d9c255"
+  },
+  {
+   "path": "scripts/build_io.py",
+   "size": 6716,
+   "sha256": "636ba1a7e298d29c2559664dd96e4ed5caecb720ce7d9321ebfe6465f3fe14d6"
+  },
+  {
+   "path": "scripts/build_standard_layers.py",
+   "size": 10536,
+   "sha256": "7d12c2d4087d6b0ecb280d05fb792bc0393982f29db464ec0e353e83fe40a4e1"
+  },
+  {
+   "path": "scripts/build_village_survey_area.py",
+   "size": 9204,
+   "sha256": "af55da63f7a5c6f7345c89aadf63b78b9f125ce02a82e829a8db9c3d3160cb29"
+  },
+  {
+   "path": "scripts/check_environment.py",
+   "size": 83509,
+   "sha256": "c507c4c1232d87ffd1d4e00104941e597d8d7e1dc023654f2a1fd2b81ef712c8"
+  },
+  {
+   "path": "scripts/clean.py",
+   "size": 354790,
+   "sha256": "b7248ee059d6921b2feeb498a5ae12920d1d1e33a6538d172f816a4aa842ddc2"
+  },
+  {
+   "path": "scripts/clean_exception_form.py",
+   "size": 15332,
+   "sha256": "8f3374793510ba9262c1f3d6334f1c1fc1f6e6ab0121bdbe9780d3d3b4a80e7c"
+  },
+  {
+   "path": "scripts/clean_shared.py",
+   "size": 38241,
+   "sha256": "a2a4f0d0b4fb2577450414d6b931da55e76fd9a6c6cef5a757c9d1c17504eaf6"
+  },
+  {
+   "path": "scripts/compose_compare_figure.py",
+   "size": 23829,
+   "sha256": "dba78ca1a409187b03efc93a6e1259a5002a3335b906746d611b984f98154a8c"
+  },
+  {
+   "path": "scripts/convert_third_survey_names.py",
+   "size": 10617,
+   "sha256": "4d3268f6c0b948c06f9c94f421d94b842b060fa9b5c07553f7c0e32668023735"
+  },
+  {
+   "path": "scripts/draft.py",
+   "size": 43080,
+   "sha256": "a05094882b60a4af6225c563b7a1bd9ad5ef7148d8d169e908eff94409c835ea"
+  },
+  {
+   "path": "scripts/draft_field_rules.py",
+   "size": 3113,
+   "sha256": "774dc70471f3eb76c856f4b032eaba2f40f0f76dbdc900e5c6ae61999088bb9b"
+  },
+  {
+   "path": "scripts/export_maps.py",
+   "size": 64285,
+   "sha256": "8bc8d9d12341d59291e3589ec681a1213233fc575803e9e0066215d13b7981c3"
+  },
+  {
+   "path": "scripts/fs_publish.py",
+   "size": 4003,
+   "sha256": "fc26ca5f002a966ce865e4e892905b776675d6bf61bfad58d21c8cb4c1df8820"
+  },
+  {
+   "path": "scripts/generate_planning_tables.py",
+   "size": 101684,
+   "sha256": "d4bc6f045a9c39c4781b3eddad3c07d05a207283009b4740f9010da7ba8713e0"
+  },
+  {
+   "path": "scripts/host_env.py",
+   "size": 42014,
+   "sha256": "2fd6b2470e1f74c03cce187cb89ff364dbe1776af80cc5bb971e7573bb2ced34"
+  },
+  {
+   "path": "scripts/initialize_planning_fields.py",
+   "size": 17138,
+   "sha256": "fefb685665d8a47a9dbc13a54bd1766671a6ced688aceb58e0d7a4849ccd39fe"
+  },
+  {
+   "path": "scripts/initialize_third_survey_draft.py",
+   "size": 7834,
+   "sha256": "88b67ad7700b2e68e29fa50d8b0a4b1fd3212f44e99881addad3212f572f4bfd"
+  },
+  {
+   "path": "scripts/maint_probe.py",
+   "size": 17441,
+   "sha256": "37e4d74a048cb6465fd452b0a05c0b3457714a60d4e930476be543b36822f97c"
+  },
+  {
+   "path": "scripts/map_legend.py",
+   "size": 292,
+   "sha256": "293593251279b17a25bd14e0813e7f05695c3b4464d47130ee9617827bed9fa4"
+  },
+  {
+   "path": "scripts/overlay_boundary_flags.py",
+   "size": 17380,
+   "sha256": "880e0ba6bb90e48dbab01a341bb89b9248b8a61e9c7a73b61cf829e4b7382abe"
+  },
+  {
+   "path": "scripts/privacy.py",
+   "size": 4115,
+   "sha256": "90400587453cb24f9021dc8658eedbbd218fbecaee63aa301d287cda293d2436"
+  },
+  {
+   "path": "scripts/r06_rules.py",
+   "size": 7537,
+   "sha256": "5f4193a53ad1603133a7c450908a65bb9625475b995de56d8acad3e97516900e"
+  },
+  {
+   "path": "scripts/r07_classify.py",
+   "size": 6250,
+   "sha256": "4c4bb056d2136aacc80770269b495a150806faaf7e90b14ec477c8eba33f6844"
+  },
+  {
+   "path": "scripts/r07_rules.py",
+   "size": 10462,
+   "sha256": "94f7ad9dc012e9cc1a1953f935ff4c7de65c24c06e5e4d5e923c09205c2a5c14"
+  },
+  {
+   "path": "scripts/r08_r09_rules.py",
+   "size": 15937,
+   "sha256": "81aea8248b69fc573c8853acdb10f0083f173c0f51e3d18e76d8e83a68ceddb7"
+  },
+  {
+   "path": "scripts/r10_r11_rules.py",
+   "size": 11654,
+   "sha256": "3cfaeafab2f19b60f9e83b6548de448b7a77286b448a16b2d64d3ae49e1abf90"
+  },
+  {
+   "path": "scripts/result_block.py",
+   "size": 10884,
+   "sha256": "211ff94f7a2f1ee04e9434a89390ef27107dcaf2875bb2ddd4c51b164d8a0f9a"
+  },
+  {
+   "path": "scripts/review_decisions.py",
+   "size": 70271,
+   "sha256": "5c560e04050852f371258956af8306aefb5c3b6693c6e57423ac424f8ad117e0"
+  },
+  {
+   "path": "scripts/review_frame.py",
+   "size": 29513,
+   "sha256": "a651e10683bc83b07e6971d446581fd6674d6c9abdf4aaf8b1af1511d6cb0a9a"
+  },
+  {
+   "path": "scripts/review_geometry.py",
+   "size": 30302,
+   "sha256": "5239f880c4d9d79cb1a9f92a454dce8bdf889b5b7bb1d97e13a67f913b98e07b"
+  },
+  {
+   "path": "scripts/review_workbench.py",
+   "size": 47850,
+   "sha256": "907cbb74623f7bc48775de16c24efa9ed30f44d3cb198111afadd6abc65d3704"
+  },
+  {
+   "path": "scripts/run_base_draft_pipeline.py",
+   "size": 22488,
+   "sha256": "c4dedea60fde02259bd8e500a7841554272a623ea463e6ad6fe13e5c00ed4ed9"
+  },
+  {
+   "path": "scripts/sliver_plan.py",
+   "size": 27200,
+   "sha256": "2cfc59dfcf7134ac4ee808b5abb4b87d09db5ba808739fff01ad353e0a2354b1"
+  },
+  {
+   "path": "scripts/sliver_rules.py",
+   "size": 98628,
+   "sha256": "ba16096a13170cb114eb872b1cf18724866b3285da8fb2499ffa978826d91382"
+  },
+  {
+   "path": "scripts/sr_frame.py",
+   "size": 3842,
+   "sha256": "90d4b4888d8aa5a5d99b967ec13533f6a196d5d334191813ac5f4c06ef70cb83"
+  },
+  {
+   "path": "scripts/stamp_maint_date.py",
+   "size": 12473,
+   "sha256": "1d0b61d9b4ff6c1f75c4ba377ae69a2dd8bb603fabdd249378345bf96cf77295"
+  },
+  {
+   "path": "scripts/standardize_planning_database.py",
+   "size": 17039,
+   "sha256": "7f94a545df9f6bdc5adcc88ad8411f4030b5b4854e01b8713d3346b367aa75d3"
+  },
+  {
+   "path": "scripts/t06_rules.py",
+   "size": 7659,
+   "sha256": "95be0009d7de233adb4b48e309adcbfed78b3826b264bf817320ef0d78c4381b"
+  },
+  {
+   "path": "scripts/verify_database_pair.py",
+   "size": 30062,
+   "sha256": "4e28a9790c4d97d6f9398d56aaf7337d8b1d1f6b611bb42f779d5452008746d5"
+  },
+  {
+   "path": "scripts/workbench_display.py",
+   "size": 21630,
+   "sha256": "7207ce5d81ec26676c1994de34617025cfbeda8a8dc1e0cd873dfea8f4e8d487"
+  },
+  {
+   "path": "scripts/workbench_display_worker.py",
+   "size": 26506,
+   "sha256": "5ab8d621ca80814c84b71ba8041f5127b56c512123fd1404c788cf8a49d9b929"
+  },
+  {
+   "path": "scripts/workspace.py",
+   "size": 36533,
+   "sha256": "50cbc8df263f8dfef78ec8ffc5e41c44191503f33955b0f2bd7a7a75d7239271"
+  },
+  {
+   "path": "skills/fujian-cungui-assistant/SKILL.md",
+   "size": 17715,
+   "sha256": "956eb65760ad0d5664fa6c48ddd82a5085be55e0fd883b89f7a7669f10d88112"
+  },
+  {
+   "path": "skills/fujian-cungui-assistant/references/01-workspace-and-state.md",
+   "size": 19133,
+   "sha256": "da34fc1e736e27c74a52b4f6060e6e7200bf6454c3d0bfc674bf7493ce991701"
+  },
+  {
+   "path": "skills/fujian-cungui-assistant/references/02-normal-draft-and-build.md",
+   "size": 16876,
+   "sha256": "e790feb4ff8405bd5330f962ff84d105f0b11b0af75436726268322dc7a624c0"
+  },
+  {
+   "path": "skills/fujian-cungui-assistant/references/03-dynamic-maintenance.md",
+   "size": 11352,
+   "sha256": "67a048885b0c7bf0a1a6763388da06e75d0f54623f6fdaf631d3a4d7d09d1f62"
+  },
+  {
+   "path": "skills/fujian-cungui-assistant/references/04-sliver-clean-and-workbench.md",
+   "size": 21075,
+   "sha256": "c7c50c51c83f32377892e7cb47914b22e6e164113daf206a0a63ad47049d2d49"
+  },
+  {
+   "path": "skills/fujian-cungui-assistant/references/05-tables-and-verify.md",
+   "size": 13907,
+   "sha256": "8e430c655967336ee8961cf286f22f5d32ce31b551cf0267cdb076d60e62d14b"
+  },
+  {
+   "path": "skills/fujian-cungui-assistant/references/06-maps-and-assemble.md",
+   "size": 18546,
+   "sha256": "a952bf96f5611bd4eab1e2f8f3aa5d5c8b2d172f9c8f73aa988f97d896ad0ac6"
+  },
+  {
+   "path": "skills/fujian-cungui-assistant/references/07-rework-and-qc-sql.md",
+   "size": 15742,
+   "sha256": "4d4326658595d35aacaa97c5b947a2b70ec3eeea8639ae55efefc35040818406"
+  },
+  {
+   "path": "templates/frame/frame.css",
+   "size": 26314,
+   "sha256": "73e2378529e5d2a0249a35e332190f5459446be6b70216f8fc4787d860a4e984"
+  },
+  {
+   "path": "templates/frame/frame.js",
+   "size": 133113,
+   "sha256": "51f70dc54397f30e58d45d5cde40c2b5a240036d7256d591abd3974f9c9fe709"
+  },
+  {
+   "path": "templates/frame/index.html",
+   "size": 4484,
+   "sha256": "be0f7691bcc532c7272dff2cf61f331e65d37ac17c3215d19552a8d16c4ae666"
+  },
+  {
+   "path": "templates/map/contract.json",
+   "size": 19992,
+   "sha256": "d9dae6bf53247e8be414da68b4e40707a9d7e9f95fa44393b6d758077a85b3cf"
+  },
+  {
+   "path": "templates/map/control.mxd",
+   "size": 512000,
+   "sha256": "84fa1c449a97e396e9a9825a2e1f642ff6af1a8687eae9aa5f9c1e1efff2a705"
+  },
+  {
+   "path": "templates/map/current.mxd",
+   "size": 580096,
+   "sha256": "eac173ae125dcfce41c492edc76a77a3417482d4d17201f5ca1a1f73d5fd7cfe"
+  },
+  {
+   "path": "templates/map/demo.mdb",
+   "size": 847872,
+   "sha256": "890bd30ec13c1f142858b2ce283958e3bd2d496500723874bd3bf315bfcd9535"
+  },
+  {
+   "path": "templates/map/plan.mxd",
+   "size": 589312,
+   "sha256": "ab385c8f950cd6c6ab8df9c5ce5af0ae012938b6510f85795e9f400f95ee6aad"
+  },
+  {
+   "path": "templates/schema_xml/schema_templates.canonical.json",
+   "size": 24211,
+   "sha256": "d9d9e9341c520c2455ec517dc89ba947bc099e8db6763873dd9e4b5065b35b1f"
+  },
+  {
+   "path": "templates/state/项目状态模板.md",
+   "size": 2846,
+   "sha256": "8338d8ac2a9f97a057dd5f18cb1e3779d378b20a07097a871788c31619ab2887"
+  },
+  {
+   "path": "templates/workbench/slots.html",
+   "size": 4237,
+   "sha256": "c806e53070eefca576a8ecda383cd425f2238b5cc60423d24c94ddf9a7a9f448"
+  },
+  {
+   "path": "templates/workbench/style_control.json",
+   "size": 6983,
+   "sha256": "a3230301e49762e7a3541af1f1434b58a7937dc0c11af7566483ab183671d3b9"
+  },
+  {
+   "path": "templates/workbench/style_from_mxd.json",
+   "size": 102034,
+   "sha256": "fb3eefdef17616abd982935ff2ffe7fd6fb674dd84e3a066d62a43654af9ddc0"
+  },
+  {
+   "path": "templates/workbench/vendor/leaflet/LICENSE",
+   "size": 1369,
+   "sha256": "bbc959aaef7488b38942e7f05cfd1244351f8bce54261951ea17dd7cf60f894b"
+  },
+  {
+   "path": "templates/workbench/vendor/leaflet/leaflet.css",
+   "size": 14145,
+   "sha256": "337bfca5cabd03b39815b2700febe2b3b7edf55921c59cd49f88ecb328212303"
+  },
+  {
+   "path": "templates/workbench/vendor/leaflet/leaflet.js",
+   "size": 147552,
+   "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+  },
+  {
+   "path": "templates/workbench/workbench.css",
+   "size": 10133,
+   "sha256": "da1f184d5bfe4ce65e9e2c3611a45a489b410220b3807d6346d4b4db743e5675"
+  },
+  {
+   "path": "templates/workbench/workbench.js",
+   "size": 50552,
+   "sha256": "15bfe262e86cb3aff26987fd2e29e2a49d4ab6f45d13d6ed4bd3b9e5257eeb29"
+  },
+  {
+   "path": "workflow_rules/R07_管控分类规则.csv",
+   "size": 5406,
+   "sha256": "9488b6c07f4d39e339c8d89f959ccb7b0ebd65fa182a111959aab9659a674561"
+  },
+  {
+   "path": "workflow_rules/R08_R09_成果生成规则.json",
+   "size": 122238,
+   "sha256": "4ba96fd8bdad59a3f05c2354ac5455e05a4661fa834727fd4a8b704b822bf5de"
+  },
+  {
+   "path": "workflow_rules/R10_制表接口规则.json",
+   "size": 23489,
+   "sha256": "8095f4a1c4d9003de887b5035c40c7d834dbf458c1b49b89e17073354a4e77d2"
+  },
+  {
+   "path": "workflow_rules/R11_整库验收与版本记录.json",
+   "size": 7536,
+   "sha256": "4fce8aa90641143c3035a6a08698658e2d08c3bc38c5bcbdc39a9191ca78171b"
+  },
+  {
+   "path": "workflow_rules/T06_批准默认与补充映射.csv",
+   "size": 965,
+   "sha256": "9bf96014f3d99474c6c399c155ab46baab3d4d0488d7db5af88367c04a761623"
+  },
+  {
+   "path": "workflow_rules/三区三线切分标识契约.json",
+   "size": 17617,
+   "sha256": "37f2f16d1c4e17322dc66538c5dd1f5e03675fdf29fd457fb85bd41f455b780f"
+  },
+  {
+   "path": "workflow_rules/三调名称转换规则.csv",
+   "size": 19726,
+   "sha256": "87d4220a5d149dd8e0ffe3718d31a2ca900fcc5bd400a3e2bbfa3cf92b43406d"
+  },
+  {
+   "path": "workflow_rules/工作底稿字段契约.json",
+   "size": 18077,
+   "sha256": "7277d4a3fe6c9909dbe8ea6bfc5bf866bcb2a60dbd46f56042cabbee6832f4ef"
+  },
+  {
+   "path": "workflow_rules/成果目录结构规范.json",
+   "size": 23614,
+   "sha256": "c3fde593df9dd8b364fd6a14536dc911aff4c544f4ecfbb3cd96ff1404577bdc"
+  },
+  {
+   "path": "workflow_rules/标准图层结构快照.json",
+   "size": 58350,
+   "sha256": "32b08956bf2e666293fcdd172ffd5735045828aba2f46560461e7844692303d2"
+  },
+  {
+   "path": "workflow_rules/规划地类代码表.csv",
+   "size": 5137,
+   "sha256": "9bf482caf2beeb6c8e3db286eb34859ede042f4e5bc7b8f58b55566c42f5d28f"
+  },
+  {
+   "path": "workflow_rules/质检检查项清单.csv",
+   "size": 7329,
+   "sha256": "7df67029a07a3e88b78304b61ed1e7cfa0c7318b4f2975bf9abab71da2106b4b"
+  }
+ ]
+}

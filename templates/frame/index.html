@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<title>@@SLOT:title@@</title>
+<style>@@LEAFLET_CSS@@</style>
+<style>@@CSS@@</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="batch-sidebar" aria-label="@@SLOT:sidebarLabel@@">
+    <section class="batch-info" aria-label="@@SLOT:batchLabel@@">
+@@SLOT:head@@
+    </section>
+
+    <section class="queue" aria-label="@@SLOT:listLabel@@">
+@@SLOT:filters@@
+      <nav class="queue-list" id="wb-list" data-testid="wb-list" aria-label="@@SLOT:listNavLabel@@"></nav>
+@@SLOT:listTip@@
+    </section>
+
+    <footer class="handoff">
+      <div class="copy-row">
+        <button type="button" id="copy" class="copy" data-testid="copy"><span id="copy-label">@@SLOT:copyLabel@@</span></button>
+        <span class="save" id="save-state" data-testid="save-state" role="status">@@SLOT:saveText@@</span>
+      </div>
+      <p id="copy-status" class="copy-status" data-testid="copy-status" role="status" hidden></p>
+      <details class="payload-preview" id="payload-preview">
+        <summary>@@SLOT:previewSummary@@</summary>
+@@SLOT:previewCaption@@
+        <textarea id="payload" data-testid="payload" aria-label="@@SLOT:payloadLabel@@" readonly></textarea>
+      </details>
+    </footer>
+  </aside>
+
+  <div class="detail-workspace">
+    <main class="review-main">
+      <div class="map-tools" aria-label="地图工具">
+        <fieldset class="wb-themes" id="wb-themes" aria-label="图面（一次只显示一种）">
+          <label><input type="radio" name="wb-theme" id="theme-plan" value="plan" data-testid="theme-plan" checked> 规划图</label>
+          <label><input type="radio" name="wb-theme" id="theme-control" value="control" data-testid="theme-control"> 管控分区图</label>
+        </fieldset>
+        <button type="button" class="tool-btn" id="wb-legend-toggle" data-testid="wb-legend-toggle"
+                aria-expanded="false" aria-controls="wb-legend">图例与样式</button>
+        <div class="map-actions">
+          <button type="button" id="btn-locate" data-testid="btn-locate">定位当前</button>
+          <button type="button" id="btn-window" data-testid="btn-window">标准视窗</button>
+          <button type="button" id="btn-all" data-testid="btn-all">全域</button>
+        </div>
+        <div class="zoom-line">
+          <button type="button" id="zoom-out" data-testid="zoom-out" aria-label="缩小">−</button>
+          <input id="zoom" data-testid="zoom" type="range" min="-24" max="6" step="0.05" value="0"
+                 aria-label="地图缩放滑块" title="@@SLOT:zoomTitle@@">
+          <button type="button" id="zoom-in" data-testid="zoom-in" aria-label="放大">＋</button>
+        </div>
+        <span class="wb-res" id="wb-res" data-testid="wb-res">—</span>
+      </div>
+
+      <section class="wb-map-wrap" aria-label="地图">
+        <div id="map" data-testid="map"></div>
+        <div class="north" aria-hidden="true">↑ N</div>
+        <div class="wb-legend-dock">
+          <div class="wb-legend" id="wb-legend" data-testid="wb-legend" aria-label="当前图面图例" hidden></div>
+        </div>
+        <div class="wb-menu" id="wb-menu" data-testid="wb-menu" role="menu" hidden></div>
+        <div class="wb-info" id="wb-info" data-testid="wb-info" aria-live="polite" hidden></div>
+        <div class="wb-hover-tip" id="wb-hover-tip" data-testid="wb-hover-tip"
+             role="tooltip" aria-live="off" hidden></div>
+      </section>
+
+      <section class="current" id="current" aria-label="@@SLOT:currentLabel@@">
+        <!-- 前后切换条：框架自有、位置固定；页面没有目标时收起。id 沿用审批台现名。 -->
+        <div class="step-buttons" id="wb-steps" data-testid="wb-steps" hidden>
+          <span id="card-progress" data-testid="card-progress">0 / 0</span>
+          <button type="button" id="btn-prev" data-testid="btn-prev" aria-label="上一项">‹</button>
+          <button type="button" id="btn-next" data-testid="btn-next" aria-label="下一项">›</button>
+        </div>
+@@SLOT:card@@
+      </section>
+    </main>
+  </div>
+</div>
+
+<noscript>@@SLOT:noscript@@</noscript>
+<script id="wb-data" type="application/json">@@DATA@@</script>
+<script id="wb-check" type="application/json">@@CHECK@@</script>
+<script>@@LEAFLET_JS@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

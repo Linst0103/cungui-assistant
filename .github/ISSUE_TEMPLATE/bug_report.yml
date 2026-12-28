@@ -1,0 +1,29 @@
+name: 问题反馈 / Bug Report
+description: 反馈环境兼容、脚本缺陷或规则口径建议（严禁附带任何真实村庄数据）
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **防泄密硬要求**：严禁上传真实村庄的 `.gdb`、`.mdb`、`.mxd`、`.shp`、CAD 图纸或成果包，也不要粘贴真实村名、12 位行政区代码、坐标与本机内部路径。
+  - type: checkboxes
+    id: anti-leak
+    attributes:
+      label: 提交前脱敏确认（必选）
+      options:
+        - label: 我已确认本次反馈不包含任何真实村庄空间/表格数据、村名、12 位行政区代码、坐标或内部路径
+          required: true
+  - type: input
+    id: env
+    attributes:
+      label: 本机环境版本
+      placeholder: 例如：cungui v0.1.0 / Windows 11 / ArcGIS Desktop 10.8 / Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与脱敏日志
+      description: 请粘贴 `.\cli\cungui.cmd doctor` 与报错命令的脱敏摘要（去掉真实路径与村名）
+    validations:
+      required: true

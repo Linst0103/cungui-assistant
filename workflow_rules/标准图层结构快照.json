@@ -1,0 +1,2362 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-21T11:41:36+00:00",
+  "method": {
+    "route": "arcobjects-interop-read-only",
+    "readOnlyByConstruction": true
+  },
+  "rules05": {
+    "standardFeatureClasses": [
+      "CJDCQ",
+      "CJDCQJX",
+      "CJDCQZJ",
+      "DLMCZJ",
+      "DZZDXM",
+      "GGJCSSD",
+      "GHDLTB",
+      "GHGGJCSSD",
+      "GHJSYDBJ",
+      "GKBJ",
+      "JQDLTB",
+      "LSWHBHQ",
+      "MZZDXM",
+      "QT",
+      "XZZDXM",
+      "YJJBNTCBQ"
+    ],
+    "standardFeatureClassesAbsentFromTestDatabase": [
+      "CJDCQZJ",
+      "DLMCZJ",
+      "DZZDXM",
+      "GHJSYDBJ",
+      "LSWHBHQ",
+      "MZZDXM",
+      "QT",
+      "XZZDXM",
+      "YJJBNTCBQ"
+    ],
+    "testDatabaseFeatureClassesNotDeclaredInRules05": []
+  },
+  "topLevelDatasets": [
+    {
+      "name": "JJYZQ",
+      "type": "esriDTFeatureDataset"
+    },
+    {
+      "name": "JQXZ",
+      "type": "esriDTFeatureDataset"
+    },
+    {
+      "name": "MBNGH",
+      "type": "esriDTFeatureDataset"
+    }
+  ],
+  "featureClassCount": 7,
+  "totalFieldCount": 80,
+  "featureClasses": [
+    {
+      "name": "CJDCQ",
+      "alias": "村级调查区",
+      "container": "JJYZQ",
+      "catalogPath": "JJYZQ/CJDCQ",
+      "featureType": "esriFTSimple",
+      "shapeType": "esriGeometryPolygon",
+      "oidFieldName": "OBJECTID",
+      "shapeFieldName": "SHAPE",
+      "spatialReference": {
+        "name": "CGCS2000_3_Degree_GK_Zone_40",
+        "factoryCode": 4528,
+        "kind": "projected"
+      },
+      "fields": [
+        {
+          "order": 0,
+          "name": "OBJECTID",
+          "alias": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "typeCode": 6,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 1,
+          "name": "SHAPE",
+          "alias": "SHAPE",
+          "type": "esriFieldTypeGeometry",
+          "typeCode": 7,
+          "length": 0,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": true,
+          "defaultValue": null,
+          "domain": null,
+          "geometryDef": {
+            "geometryType": "esriGeometryPolygon",
+            "hasM": false,
+            "hasZ": false,
+            "gridSizes": [
+              0.009315055547175525
+            ],
+            "spatialReference": {
+              "name": "CGCS2000_3_Degree_GK_Zone_40",
+              "factoryCode": 4528,
+              "kind": "projected"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "name": "BSM",
+          "alias": "BSM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 3,
+          "name": "YSDM",
+          "alias": "YSDM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 10,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 4,
+          "name": "ZLDWDM",
+          "alias": "ZLDWDM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 19,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 5,
+          "name": "ZLDWMC",
+          "alias": "ZLDWMC",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 60,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 6,
+          "name": "JSMJ",
+          "alias": "JSMJ",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 7,
+          "name": "CZLX",
+          "alias": "CZLX",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 8,
+          "name": "MSSM",
+          "alias": "MSSM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 255,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 9,
+          "name": "BZ",
+          "alias": "BZ",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 255,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 10,
+          "name": "SHAPE_Length",
+          "alias": "SHAPE_Length",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 11,
+          "name": "SHAPE_Area",
+          "alias": "SHAPE_Area",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        }
+      ],
+      "fieldCount": 12,
+      "automaticFields": [
+        "OBJECTID",
+        "SHAPE",
+        "SHAPE_Length",
+        "SHAPE_Area"
+      ],
+      "businessFields": [
+        "BSM",
+        "YSDM",
+        "ZLDWDM",
+        "ZLDWMC",
+        "JSMJ",
+        "CZLX",
+        "MSSM",
+        "BZ"
+      ],
+      "rules05Comparison": {
+        "rules05Declared": true,
+        "matchedFields": [
+          "BSM",
+          "BZ",
+          "CZLX",
+          "JSMJ",
+          "MSSM",
+          "SHAPE_Area",
+          "YSDM",
+          "ZLDWDM",
+          "ZLDWMC"
+        ],
+        "rules05OnlyFields": [],
+        "databaseOnlyFields": [
+          "OBJECTID",
+          "SHAPE",
+          "SHAPE_Length"
+        ],
+        "databaseOnlyBusinessFields": [],
+        "propertyDifferences": [
+          {
+            "field": "JSMJ",
+            "properties": [
+              {
+                "property": "length",
+                "rules05": 15,
+                "database": 8
+              },
+              {
+                "property": "precision",
+                "rules05": 2,
+                "database": 0
+              }
+            ]
+          }
+        ],
+        "rules05Fields": [
+          {
+            "order": 22,
+            "name": "BSM",
+            "type": "CHAR",
+            "length": 20,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 23,
+            "name": "YSDM",
+            "type": "CHAR",
+            "length": 10,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 24,
+            "name": "ZLDWDM",
+            "type": "CHAR",
+            "length": 19,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 25,
+            "name": "ZLDWMC",
+            "type": "CHAR",
+            "length": 60,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 27,
+            "name": "JSMJ",
+            "type": "DOUBLE",
+            "length": 15,
+            "precision": 2,
+            "constraintClass": null
+          },
+          {
+            "order": 28,
+            "name": "MSSM",
+            "type": "VARCHAR",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 210,
+            "name": "CZLX",
+            "type": "CHAR",
+            "length": 20,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 220,
+            "name": "BZ",
+            "type": "VARCHAR",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 226,
+            "name": "Shape_Area",
+            "type": "DOUBLE",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "CJDCQJX",
+      "alias": "村级调查区界线",
+      "container": "JJYZQ",
+      "catalogPath": "JJYZQ/CJDCQJX",
+      "featureType": "esriFTSimple",
+      "shapeType": "esriGeometryPolyline",
+      "oidFieldName": "OBJECTID",
+      "shapeFieldName": "SHAPE",
+      "spatialReference": {
+        "name": "CGCS2000_3_Degree_GK_Zone_40",
+        "factoryCode": 4528,
+        "kind": "projected"
+      },
+      "fields": [
+        {
+          "order": 0,
+          "name": "OBJECTID",
+          "alias": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "typeCode": 6,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 1,
+          "name": "SHAPE",
+          "alias": "SHAPE",
+          "type": "esriFieldTypeGeometry",
+          "typeCode": 7,
+          "length": 0,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": true,
+          "defaultValue": null,
+          "domain": null,
+          "geometryDef": {
+            "geometryType": "esriGeometryPolyline",
+            "hasM": false,
+            "hasZ": false,
+            "gridSizes": [
+              0.009315055547175525
+            ],
+            "spatialReference": {
+              "name": "CGCS2000_3_Degree_GK_Zone_40",
+              "factoryCode": 4528,
+              "kind": "projected"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "name": "BSM",
+          "alias": "BSM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 3,
+          "name": "YSDM",
+          "alias": "YSDM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 10,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 4,
+          "name": "JXLX",
+          "alias": "JXLX",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 5,
+          "name": "JXXZ",
+          "alias": "JXXZ",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 6,
+          "name": "JXSM",
+          "alias": "JXSM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 7,
+          "name": "BZ",
+          "alias": "BZ",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 255,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 8,
+          "name": "SHAPE_Length",
+          "alias": "SHAPE_Length",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        }
+      ],
+      "fieldCount": 9,
+      "automaticFields": [
+        "OBJECTID",
+        "SHAPE",
+        "SHAPE_Length"
+      ],
+      "businessFields": [
+        "BSM",
+        "YSDM",
+        "JXLX",
+        "JXXZ",
+        "JXSM",
+        "BZ"
+      ],
+      "rules05Comparison": {
+        "rules05Declared": true,
+        "matchedFields": [
+          "BSM",
+          "BZ",
+          "JXLX",
+          "JXSM",
+          "JXXZ",
+          "SHAPE_Length",
+          "YSDM"
+        ],
+        "rules05OnlyFields": [],
+        "databaseOnlyFields": [
+          "OBJECTID",
+          "SHAPE"
+        ],
+        "databaseOnlyBusinessFields": [],
+        "propertyDifferences": [],
+        "rules05Fields": [
+          {
+            "order": 29,
+            "name": "BSM",
+            "type": "CHAR",
+            "length": 20,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 30,
+            "name": "YSDM",
+            "type": "Char",
+            "length": 10,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 31,
+            "name": "JXLX",
+            "type": "Char",
+            "length": 6,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 32,
+            "name": "JXXZ",
+            "type": "Char",
+            "length": 6,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 33,
+            "name": "JXSM",
+            "type": "Char",
+            "length": 100,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 211,
+            "name": "BZ",
+            "type": "VARCHAR",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 227,
+            "name": "Shape_Length",
+            "type": "DOUBLE",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "GGJCSSD",
+      "alias": "GGJCSSD",
+      "container": "JQXZ",
+      "catalogPath": "JQXZ/GGJCSSD",
+      "featureType": "esriFTSimple",
+      "shapeType": "esriGeometryPoint",
+      "oidFieldName": "OBJECTID",
+      "shapeFieldName": "Shape",
+      "spatialReference": {
+        "name": "CGCS2000_3_Degree_GK_Zone_40",
+        "factoryCode": 4528,
+        "kind": "projected"
+      },
+      "fields": [
+        {
+          "order": 0,
+          "name": "OBJECTID",
+          "alias": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "typeCode": 6,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 1,
+          "name": "Shape",
+          "alias": "Shape",
+          "type": "esriFieldTypeGeometry",
+          "typeCode": 7,
+          "length": 0,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": true,
+          "defaultValue": null,
+          "domain": null,
+          "geometryDef": {
+            "geometryType": "esriGeometryPoint",
+            "hasM": false,
+            "hasZ": false,
+            "gridSizes": [
+              0.009315055547175525
+            ],
+            "spatialReference": {
+              "name": "CGCS2000_3_Degree_GK_Zone_40",
+              "factoryCode": 4528,
+              "kind": "projected"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "name": "BSM",
+          "alias": "BSM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 3,
+          "name": "YSDM",
+          "alias": "YSDM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 10,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 4,
+          "name": "SSLXMC",
+          "alias": "SSLXMC",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 60,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 5,
+          "name": "SSLXDM",
+          "alias": "SSLXDM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 6,
+          "name": "BZ",
+          "alias": "BZ",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 255,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        }
+      ],
+      "fieldCount": 7,
+      "automaticFields": [
+        "OBJECTID",
+        "Shape"
+      ],
+      "businessFields": [
+        "BSM",
+        "YSDM",
+        "SSLXMC",
+        "SSLXDM",
+        "BZ"
+      ],
+      "rules05Comparison": {
+        "rules05Declared": true,
+        "matchedFields": [
+          "BSM",
+          "BZ",
+          "SSLXDM",
+          "SSLXMC",
+          "YSDM"
+        ],
+        "rules05OnlyFields": [],
+        "databaseOnlyFields": [
+          "OBJECTID",
+          "Shape"
+        ],
+        "databaseOnlyBusinessFields": [],
+        "propertyDifferences": [],
+        "rules05Fields": [
+          {
+            "order": 112,
+            "name": "BSM",
+            "type": "CHAR",
+            "length": 20,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 113,
+            "name": "YSDM",
+            "type": "Char",
+            "length": 10,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 114,
+            "name": "SSLXMC",
+            "type": "Char",
+            "length": 60,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 115,
+            "name": "SSLXDM",
+            "type": "Char",
+            "length": 4,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 116,
+            "name": "BZ",
+            "type": "VarChar",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "GHDLTB",
+      "alias": "GHDLTB",
+      "container": "MBNGH",
+      "catalogPath": "MBNGH/GHDLTB",
+      "featureType": "esriFTSimple",
+      "shapeType": "esriGeometryPolygon",
+      "oidFieldName": "OBJECTID",
+      "shapeFieldName": "Shape",
+      "spatialReference": {
+        "name": "CGCS2000_3_Degree_GK_Zone_40",
+        "factoryCode": 4528,
+        "kind": "projected"
+      },
+      "fields": [
+        {
+          "order": 0,
+          "name": "OBJECTID",
+          "alias": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "typeCode": 6,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 1,
+          "name": "Shape",
+          "alias": "Shape",
+          "type": "esriFieldTypeGeometry",
+          "typeCode": 7,
+          "length": 0,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": true,
+          "defaultValue": null,
+          "domain": null,
+          "geometryDef": {
+            "geometryType": "esriGeometryPolygon",
+            "hasM": false,
+            "hasZ": false,
+            "gridSizes": [
+              0.009315055547175525
+            ],
+            "spatialReference": {
+              "name": "CGCS2000_3_Degree_GK_Zone_40",
+              "factoryCode": 4528,
+              "kind": "projected"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "name": "BSM",
+          "alias": "BSM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 3,
+          "name": "YSDM",
+          "alias": "YSDM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 10,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 4,
+          "name": "TBBH",
+          "alias": "TBBH",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 5,
+          "name": "GHDLBM",
+          "alias": "GHDLBM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 6,
+          "name": "GHDLMC",
+          "alias": "GHDLMC",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 60,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 7,
+          "name": "GHDLMJ",
+          "alias": "GHDLMJ",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 8,
+          "name": "SSBJLX",
+          "alias": "SSBJLX",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 5,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 9,
+          "name": "BZ",
+          "alias": "BZ",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 2147483647,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 10,
+          "name": "Shape_Length",
+          "alias": "Shape_Length",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 11,
+          "name": "Shape_Area",
+          "alias": "Shape_Area",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        }
+      ],
+      "fieldCount": 12,
+      "automaticFields": [
+        "OBJECTID",
+        "Shape",
+        "Shape_Length",
+        "Shape_Area"
+      ],
+      "businessFields": [
+        "BSM",
+        "YSDM",
+        "TBBH",
+        "GHDLBM",
+        "GHDLMC",
+        "GHDLMJ",
+        "SSBJLX",
+        "BZ"
+      ],
+      "rules05Comparison": {
+        "rules05Declared": true,
+        "matchedFields": [
+          "BSM",
+          "BZ",
+          "GHDLBM",
+          "GHDLMC",
+          "GHDLMJ",
+          "Shape_Area",
+          "SSBJLX",
+          "TBBH",
+          "YSDM"
+        ],
+        "rules05OnlyFields": [],
+        "databaseOnlyFields": [
+          "OBJECTID",
+          "Shape",
+          "Shape_Length"
+        ],
+        "databaseOnlyBusinessFields": [],
+        "propertyDifferences": [
+          {
+            "field": "GHDLMJ",
+            "properties": [
+              {
+                "property": "length",
+                "rules05": 15,
+                "database": 8
+              },
+              {
+                "property": "precision",
+                "rules05": 2,
+                "database": 0
+              }
+            ]
+          }
+        ],
+        "rules05Fields": [
+          {
+            "order": 62,
+            "name": "BSM",
+            "type": "CHAR",
+            "length": 20,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 63,
+            "name": "YSDM",
+            "type": "Char",
+            "length": 10,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 64,
+            "name": "TBBH",
+            "type": "Char",
+            "length": 8,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 65,
+            "name": "GHDLBM",
+            "type": "Char",
+            "length": 6,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 66,
+            "name": "GHDLMC",
+            "type": "Char",
+            "length": 60,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 67,
+            "name": "GHDLMJ",
+            "type": "DOUBLE",
+            "length": 15,
+            "precision": 2,
+            "constraintClass": null
+          },
+          {
+            "order": 68,
+            "name": "BZ",
+            "type": "VarChar",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 223,
+            "name": "SSBJLX",
+            "type": "CHAR",
+            "length": 5,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 232,
+            "name": "Shape_Area",
+            "type": "DOUBLE",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "GHGGJCSSD",
+      "alias": "GHGGJCSSD",
+      "container": "MBNGH",
+      "catalogPath": "MBNGH/GHGGJCSSD",
+      "featureType": "esriFTSimple",
+      "shapeType": "esriGeometryPoint",
+      "oidFieldName": "OBJECTID",
+      "shapeFieldName": "Shape",
+      "spatialReference": {
+        "name": "CGCS2000_3_Degree_GK_Zone_40",
+        "factoryCode": 4528,
+        "kind": "projected"
+      },
+      "fields": [
+        {
+          "order": 0,
+          "name": "OBJECTID",
+          "alias": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "typeCode": 6,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 1,
+          "name": "Shape",
+          "alias": "Shape",
+          "type": "esriFieldTypeGeometry",
+          "typeCode": 7,
+          "length": 0,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": true,
+          "defaultValue": null,
+          "domain": null,
+          "geometryDef": {
+            "geometryType": "esriGeometryPoint",
+            "hasM": false,
+            "hasZ": false,
+            "gridSizes": [
+              0.009315055547175525
+            ],
+            "spatialReference": {
+              "name": "CGCS2000_3_Degree_GK_Zone_40",
+              "factoryCode": 4528,
+              "kind": "projected"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "name": "BSM",
+          "alias": "BSM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 3,
+          "name": "YSDM",
+          "alias": "YSDM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 10,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 4,
+          "name": "BZ",
+          "alias": "BZ",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 255,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 5,
+          "name": "GHSSLXMC",
+          "alias": "GHSSLXMC",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 60,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 6,
+          "name": "GHSSLXDM",
+          "alias": "GHSSLXDM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        }
+      ],
+      "fieldCount": 7,
+      "automaticFields": [
+        "OBJECTID",
+        "Shape"
+      ],
+      "businessFields": [
+        "BSM",
+        "YSDM",
+        "BZ",
+        "GHSSLXMC",
+        "GHSSLXDM"
+      ],
+      "rules05Comparison": {
+        "rules05Declared": true,
+        "matchedFields": [
+          "BSM",
+          "BZ",
+          "GHSSLXDM",
+          "GHSSLXMC",
+          "YSDM"
+        ],
+        "rules05OnlyFields": [],
+        "databaseOnlyFields": [
+          "OBJECTID",
+          "Shape"
+        ],
+        "databaseOnlyBusinessFields": [],
+        "propertyDifferences": [],
+        "rules05Fields": [
+          {
+            "order": 117,
+            "name": "BSM",
+            "type": "CHAR",
+            "length": 20,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 118,
+            "name": "YSDM",
+            "type": "Char",
+            "length": 10,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 119,
+            "name": "GHSSLXMC",
+            "type": "Char",
+            "length": 60,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 120,
+            "name": "GHSSLXDM",
+            "type": "Char",
+            "length": 4,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 121,
+            "name": "BZ",
+            "type": "VarChar",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "GKBJ",
+      "alias": "GKBJ",
+      "container": "MBNGH",
+      "catalogPath": "MBNGH/GKBJ",
+      "featureType": "esriFTSimple",
+      "shapeType": "esriGeometryPolygon",
+      "oidFieldName": "OBJECTID",
+      "shapeFieldName": "Shape",
+      "spatialReference": {
+        "name": "CGCS2000_3_Degree_GK_Zone_40",
+        "factoryCode": 4528,
+        "kind": "projected"
+      },
+      "fields": [
+        {
+          "order": 0,
+          "name": "OBJECTID",
+          "alias": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "typeCode": 6,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 1,
+          "name": "Shape",
+          "alias": "Shape",
+          "type": "esriFieldTypeGeometry",
+          "typeCode": 7,
+          "length": 0,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": true,
+          "defaultValue": null,
+          "domain": null,
+          "geometryDef": {
+            "geometryType": "esriGeometryPolygon",
+            "hasM": false,
+            "hasZ": false,
+            "gridSizes": [
+              0.009315055547175525
+            ],
+            "spatialReference": {
+              "name": "CGCS2000_3_Degree_GK_Zone_40",
+              "factoryCode": 4528,
+              "kind": "projected"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "name": "BSM",
+          "alias": "BSM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 3,
+          "name": "YSDM",
+          "alias": "YSDM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 10,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 4,
+          "name": "GKBJLXMC",
+          "alias": "GKBJLXMC",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 60,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 5,
+          "name": "GKBJLXDM",
+          "alias": "GKBJLXDM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 6,
+          "name": "MJ",
+          "alias": "MJ",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 7,
+          "name": "BZ",
+          "alias": "BZ",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 255,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 8,
+          "name": "Shape_Length",
+          "alias": "Shape_Length",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 9,
+          "name": "Shape_Area",
+          "alias": "Shape_Area",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        }
+      ],
+      "fieldCount": 10,
+      "automaticFields": [
+        "OBJECTID",
+        "Shape",
+        "Shape_Length",
+        "Shape_Area"
+      ],
+      "businessFields": [
+        "BSM",
+        "YSDM",
+        "GKBJLXMC",
+        "GKBJLXDM",
+        "MJ",
+        "BZ"
+      ],
+      "rules05Comparison": {
+        "rules05Declared": true,
+        "matchedFields": [
+          "BSM",
+          "BZ",
+          "GKBJLXDM",
+          "GKBJLXMC",
+          "MJ",
+          "Shape_Area",
+          "YSDM"
+        ],
+        "rules05OnlyFields": [],
+        "databaseOnlyFields": [
+          "OBJECTID",
+          "Shape",
+          "Shape_Length"
+        ],
+        "databaseOnlyBusinessFields": [],
+        "propertyDifferences": [
+          {
+            "field": "MJ",
+            "properties": [
+              {
+                "property": "length",
+                "rules05": 15,
+                "database": 8
+              },
+              {
+                "property": "precision",
+                "rules05": 2,
+                "database": 0
+              }
+            ]
+          }
+        ],
+        "rules05Fields": [
+          {
+            "order": 69,
+            "name": "BSM",
+            "type": "CHAR",
+            "length": 20,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 70,
+            "name": "YSDM",
+            "type": "Char",
+            "length": 10,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 71,
+            "name": "GKBJLXMC",
+            "type": "Char",
+            "length": 60,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 72,
+            "name": "GKBJLXDM",
+            "type": "Char",
+            "length": 4,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 73,
+            "name": "MJ",
+            "type": "DOUBLE",
+            "length": 15,
+            "precision": 2,
+            "constraintClass": null
+          },
+          {
+            "order": 74,
+            "name": "BZ",
+            "type": "VarChar",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 233,
+            "name": "Shape_Area",
+            "type": "DOUBLE",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "JQDLTB",
+      "alias": "JQDLTB",
+      "container": "JQXZ",
+      "catalogPath": "JQXZ/JQDLTB",
+      "featureType": "esriFTSimple",
+      "shapeType": "esriGeometryPolygon",
+      "oidFieldName": "OBJECTID",
+      "shapeFieldName": "Shape",
+      "spatialReference": {
+        "name": "CGCS2000_3_Degree_GK_Zone_40",
+        "factoryCode": 4528,
+        "kind": "projected"
+      },
+      "fields": [
+        {
+          "order": 0,
+          "name": "OBJECTID",
+          "alias": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "typeCode": 6,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 1,
+          "name": "Shape",
+          "alias": "Shape",
+          "type": "esriFieldTypeGeometry",
+          "typeCode": 7,
+          "length": 0,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": true,
+          "defaultValue": null,
+          "domain": null,
+          "geometryDef": {
+            "geometryType": "esriGeometryPolygon",
+            "hasM": false,
+            "hasZ": false,
+            "gridSizes": [
+              0.009315055547175525
+            ],
+            "spatialReference": {
+              "name": "CGCS2000_3_Degree_GK_Zone_40",
+              "factoryCode": 4528,
+              "kind": "projected"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "name": "YSDM",
+          "alias": "要素代码",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 10,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 3,
+          "name": "TBBH",
+          "alias": "图斑编号",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 4,
+          "name": "QSXZ",
+          "alias": "权属性质",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 5,
+          "name": "QSDWDM",
+          "alias": "权属单位代码",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 19,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 6,
+          "name": "QSDWMC",
+          "alias": "权属单位名称",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 60,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 7,
+          "name": "ZLDWDM",
+          "alias": "座落单位代码",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 19,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 8,
+          "name": "ZLDWMC",
+          "alias": "座落单位名称",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 60,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 9,
+          "name": "TBMJ",
+          "alias": "图斑面积",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 10,
+          "name": "KCDLBM",
+          "alias": "扣除地类编码",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 5,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 11,
+          "name": "KCXS",
+          "alias": "扣除地类系数",
+          "type": "esriFieldTypeSingle",
+          "typeCode": 2,
+          "length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 12,
+          "name": "KCMJ",
+          "alias": "扣除地类面积",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 13,
+          "name": "TBDLMJ",
+          "alias": "图斑地类面积",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 14,
+          "name": "GDLX",
+          "alias": "耕地类型",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 15,
+          "name": "GDPDJB",
+          "alias": "耕地坡度级别",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 16,
+          "name": "SJNF",
+          "alias": "数据年份",
+          "type": "esriFieldTypeSmallInteger",
+          "typeCode": 0,
+          "length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 17,
+          "name": "BZ",
+          "alias": "备注",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 255,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 18,
+          "name": "BSM",
+          "alias": "BSM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 19,
+          "name": "JQDLBM",
+          "alias": "JQDLBM",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 20,
+          "name": "JQDLMC",
+          "alias": "JQDLMC",
+          "type": "esriFieldTypeString",
+          "typeCode": 4,
+          "length": 60,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": true,
+          "required": false,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 21,
+          "name": "Shape_Length",
+          "alias": "Shape_Length",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        },
+        {
+          "order": 22,
+          "name": "Shape_Area",
+          "alias": "Shape_Area",
+          "type": "esriFieldTypeDouble",
+          "typeCode": 3,
+          "length": 8,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "editable": false,
+          "required": true,
+          "defaultValue": null,
+          "domain": null
+        }
+      ],
+      "fieldCount": 23,
+      "automaticFields": [
+        "OBJECTID",
+        "Shape",
+        "Shape_Length",
+        "Shape_Area"
+      ],
+      "businessFields": [
+        "YSDM",
+        "TBBH",
+        "QSXZ",
+        "QSDWDM",
+        "QSDWMC",
+        "ZLDWDM",
+        "ZLDWMC",
+        "TBMJ",
+        "KCDLBM",
+        "KCXS",
+        "KCMJ",
+        "TBDLMJ",
+        "GDLX",
+        "GDPDJB",
+        "SJNF",
+        "BZ",
+        "BSM",
+        "JQDLBM",
+        "JQDLMC"
+      ],
+      "rules05Comparison": {
+        "rules05Declared": true,
+        "matchedFields": [
+          "BSM",
+          "BZ",
+          "GDLX",
+          "GDPDJB",
+          "JQDLBM",
+          "JQDLMC",
+          "KCDLBM",
+          "KCMJ",
+          "KCXS",
+          "QSDWDM",
+          "QSDWMC",
+          "QSXZ",
+          "Shape_Area",
+          "SJNF",
+          "TBBH",
+          "TBDLMJ",
+          "TBMJ",
+          "YSDM",
+          "ZLDWDM",
+          "ZLDWMC"
+        ],
+        "rules05OnlyFields": [],
+        "databaseOnlyFields": [
+          "OBJECTID",
+          "Shape",
+          "Shape_Length"
+        ],
+        "databaseOnlyBusinessFields": [],
+        "propertyDifferences": [
+          {
+            "field": "KCMJ",
+            "properties": [
+              {
+                "property": "length",
+                "rules05": 15,
+                "database": 8
+              },
+              {
+                "property": "precision",
+                "rules05": 2,
+                "database": 0
+              }
+            ]
+          },
+          {
+            "field": "KCXS",
+            "properties": [
+              {
+                "property": "length",
+                "rules05": 6,
+                "database": 4
+              },
+              {
+                "property": "precision",
+                "rules05": 4,
+                "database": 0
+              }
+            ]
+          },
+          {
+            "field": "SJNF",
+            "properties": [
+              {
+                "property": "length",
+                "rules05": 4,
+                "database": 2
+              }
+            ]
+          },
+          {
+            "field": "TBDLMJ",
+            "properties": [
+              {
+                "property": "length",
+                "rules05": 15,
+                "database": 8
+              },
+              {
+                "property": "precision",
+                "rules05": 2,
+                "database": 0
+              }
+            ]
+          },
+          {
+            "field": "TBMJ",
+            "properties": [
+              {
+                "property": "length",
+                "rules05": 15,
+                "database": 8
+              },
+              {
+                "property": "precision",
+                "rules05": 2,
+                "database": 0
+              }
+            ]
+          }
+        ],
+        "rules05Fields": [
+          {
+            "order": 35,
+            "name": "BSM",
+            "type": "CHAR",
+            "length": 20,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 36,
+            "name": "YSDM",
+            "type": "Char",
+            "length": 10,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 37,
+            "name": "TBBH",
+            "type": "Char",
+            "length": 8,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 38,
+            "name": "JQDLBM",
+            "type": "Char",
+            "length": 6,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 39,
+            "name": "JQDLMC",
+            "type": "Char",
+            "length": 60,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 40,
+            "name": "QSXZ",
+            "type": "Char",
+            "length": 2,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 41,
+            "name": "QSDWDM",
+            "type": "Char",
+            "length": 19,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 42,
+            "name": "QSDWMC",
+            "type": "Char",
+            "length": 60,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 43,
+            "name": "ZLDWDM",
+            "type": "Char",
+            "length": 19,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 44,
+            "name": "ZLDWMC",
+            "type": "Char",
+            "length": 60,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 45,
+            "name": "TBMJ",
+            "type": "DOUBLE",
+            "length": 15,
+            "precision": 2,
+            "constraintClass": null
+          },
+          {
+            "order": 46,
+            "name": "KCDLBM",
+            "type": "Char",
+            "length": 5,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 47,
+            "name": "KCXS",
+            "type": "Float",
+            "length": 6,
+            "precision": 4,
+            "constraintClass": null
+          },
+          {
+            "order": 48,
+            "name": "KCMJ",
+            "type": "DOUBLE",
+            "length": 15,
+            "precision": 2,
+            "constraintClass": null
+          },
+          {
+            "order": 49,
+            "name": "TBDLMJ",
+            "type": "DOUBLE",
+            "length": 15,
+            "precision": 2,
+            "constraintClass": null
+          },
+          {
+            "order": 50,
+            "name": "GDLX",
+            "type": "Char",
+            "length": 2,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 51,
+            "name": "GDPDJB",
+            "type": "Char",
+            "length": 2,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 52,
+            "name": "SJNF",
+            "type": "Int",
+            "length": 4,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 53,
+            "name": "BZ",
+            "type": "VarChar",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          },
+          {
+            "order": 229,
+            "name": "Shape_Area",
+            "type": "DOUBLE",
+            "length": null,
+            "precision": null,
+            "constraintClass": null
+          }
+        ]
+      }
+    }
+  ]
+}

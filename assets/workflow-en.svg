@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 472" width="960" height="472" role="img" aria-label="Fujian Village Planning Workflow and Human-AI Collaboration Diagram">
+  <defs>
+    <style>
+      .ui { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "Cascadia Code", "Cascadia Mono", "Consolas", monospace; }
+      .hd { font-size: 13.5px; font-weight: 600; fill: #1e293b; }
+      .sec { font-size: 10.5px; font-weight: 700; fill: #64748b; letter-spacing: 0.4px; }
+      .t { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+      .s { font-size: 10.8px; fill: #64748b; }
+      .chip { font-size: 10px; font-weight: 600; }
+      .num { font-size: 10.5px; font-weight: 700; fill: #475569; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.04"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1.5 2 L8 5 L1.5 8" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1.5 2 L8 5 L1.5 8" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Light Studio Frame (matching showcase-verify.svg) -->
+  <rect x="8" y="8" width="944" height="456" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Minimal Top Header Bar -->
+  <path d="M20 8 H940 Q952 8 952 20 V48 H8 V20 Q8 8 20 8 Z" fill="#f8fafc"/>
+  <line x1="8" y1="48" x2="952" y2="48" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="33" class="ui hd">End-to-End Workflow · Human + AI Collaboration</text>
+
+  <!-- Subtle Legend (Right-aligned) -->
+  <g transform="translate(612, 18)">
+    <rect x="0" y="0" width="98" height="20" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="0.9"/>
+    <circle cx="11" cy="10" r="3" fill="#2563eb"/>
+    <text x="19" y="13.5" class="ui chip" fill="#1d4ed8">AI Automated</text>
+
+    <rect x="106" y="0" width="114" height="20" rx="10" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.9"/>
+    <circle cx="117" cy="10" r="3" fill="#0f172a"/>
+    <text x="125" y="13.5" class="ui chip" fill="#0f172a">Planner Decision</text>
+
+    <rect x="228" y="0" width="92" height="20" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="0.9"/>
+    <circle cx="239" cy="10" r="3" fill="#0d9488"/>
+    <text x="247" y="13.5" class="ui chip" fill="#0f766e">Deliverables</text>
+  </g>
+
+  <!-- Column Headers -->
+  <text x="30" y="72" class="ui sec">01 · DUAL TRACKS (SOURCES STAY READ-ONLY)</text>
+  <text x="418" y="72" class="ui sec">02 · SHARED AUTOMATED PIPELINE</text>
+  <text x="766" y="72" class="ui sec">03 · DELIVERY &amp; QC</text>
+
+  <!-- ==================== COLUMN 1: DUAL TRACKS ==================== -->
+  <!-- Track A: New Village Plan -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="82" width="338" height="196" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <text x="44" y="104" class="ui t">Track A · New Village Plan</text>
+  <rect x="288" y="90" width="64" height="18" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="320" y="102.5" text-anchor="middle" class="ui chip" fill="#475569">Env Setup</text>
+
+  <!-- Vertical timeline rail inside Track A -->
+  <line x1="52" y1="126" x2="52" y2="254" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- A1 -->
+  <circle cx="52" cy="126" r="4" fill="#0f172a"/>
+  <text x="66" y="130" class="ui t">Prepare 3rd Survey &amp; Control Lines</text>
+  <text x="66" y="146" class="ui s">Export village layers in ArcMap (read-only)</text>
+
+  <!-- A2 -->
+  <circle cx="52" cy="170" r="4" fill="#2563eb"/>
+  <text x="66" y="174" class="ui t">Generate Working Draft</text>
+  <rect x="220" y="161" width="76" height="17" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="258" y="173" text-anchor="middle" class="ui chip" fill="#334155">Ambiguous</text>
+  <text x="66" y="190" class="ui s">Auto-convert land classes &amp; overlay boundaries</text>
+
+  <!-- A3 -->
+  <circle cx="52" cy="214" r="4" fill="#0f172a"/>
+  <text x="66" y="218" class="ui t">Design in ArcMap &amp; Facility Points</text>
+  <text x="66" y="234" class="ui s">Edit design copy and confirm facility timing</text>
+
+  <!-- A4 -->
+  <circle cx="52" cy="254" r="4" fill="#2563eb"/>
+  <text x="66" y="258" class="ui t">One-Command Spatial DB Build</text>
+  <rect x="260" y="245" width="46" height="17" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="0.8"/>
+  <text x="283" y="257" text-anchor="middle" class="ui chip" fill="#1d4ed8">AI Auto</text>
+
+  <!-- Track B: Dynamic Update -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="292" width="338" height="114" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <text x="44" y="314" class="ui t">Track B · Dynamic Plan Update</text>
+  <rect x="288" y="300" width="64" height="18" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="320" y="312.5" text-anchor="middle" class="ui chip" fill="#475569">Read-Only</text>
+
+  <!-- Vertical timeline rail inside Track B -->
+  <line x1="52" y1="338" x2="52" y2="380" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- B1 -->
+  <circle cx="52" cy="338" r="4" fill="#2563eb"/>
+  <text x="66" y="342" class="ui t">Copy Approved DB to Isolated Workspace</text>
+  <text x="66" y="358" class="ui s">Original kept intact for checks and comparison</text>
+
+  <!-- B2 -->
+  <circle cx="52" cy="380" r="4" fill="#0f172a"/>
+  <text x="66" y="384" class="ui t">Edit Working Copy &amp; Hand It Back</text>
+  <text x="66" y="398" class="ui s">Update parcels/lines, close ArcMap &amp; hand back</text>
+
+  <!-- Smooth Bezier Connectors: Column 1 -> Column 2 -->
+  <path d="M366 180 C392 180, 392 122, 416 122" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M366 349 C396 349, 390 122, 416 122" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ==================== COLUMN 2: SHARED PIPELINE ==================== -->
+  <!-- Step 2: Sliver Clean -->
+  <g filter="url(#cardShadow)">
+    <rect x="418" y="82" width="310" height="72" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="432" y="95" width="22" height="22" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="0.9"/>
+  <text x="443" y="110" text-anchor="middle" class="mono num" fill="#1d4ed8">2</text>
+  <text x="464" y="110" class="ui t">Sliver Review Workbench</text>
+  <rect x="646" y="96" width="68" height="19" rx="9.5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="680" y="109" text-anchor="middle" class="ui chip" fill="#0f172a">Approve</text>
+  <text x="432" y="132" class="ui s">Pre-filled defaults; approve visually offline (no ArcMap)</text>
+  <text x="432" y="147" class="ui s">Batch apply &amp; export exception justification sheet</text>
+
+  <line x1="573" y1="154" x2="573" y2="164" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- Step 3: Tables & Verify -->
+  <g filter="url(#cardShadow)">
+    <rect x="418" y="166" width="310" height="72" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="432" y="179" width="22" height="22" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="0.9"/>
+  <text x="443" y="194" text-anchor="middle" class="mono num" fill="#1d4ed8">3</text>
+  <text x="464" y="194" class="ui t">Planning Tables &amp; Pre-Check</text>
+  <rect x="646" y="180" width="68" height="19" rx="9.5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="680" y="193" text-anchor="middle" class="ui chip" fill="#0f172a">Check</text>
+  <text x="432" y="216" class="ui s">Compute tables from spatial DB; inherit recent projects</text>
+  <text x="432" y="231" class="ui s">Fill projects yourself or via AI; pre-check consistency</text>
+
+  <line x1="573" y1="238" x2="573" y2="248" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- Step 4: Map Export -->
+  <g filter="url(#cardShadow)">
+    <rect x="418" y="250" width="310" height="72" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="432" y="263" width="22" height="22" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="0.9"/>
+  <text x="443" y="278" text-anchor="middle" class="mono num" fill="#1d4ed8">4</text>
+  <text x="464" y="278" class="ui t">Batch Maps &amp; Comparison</text>
+  <rect x="646" y="264" width="68" height="19" rx="9.5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="680" y="277" text-anchor="middle" class="ui chip" fill="#0f172a">Visual QC</text>
+  <text x="432" y="300" class="ui s">Export plan, control &amp; existing-condition maps from MXD</text>
+  <text x="432" y="315" class="ui s">Updates add before/after layouts; supports custom styles</text>
+
+  <line x1="573" y1="322" x2="573" y2="332" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- Step 5: Assemble -->
+  <g filter="url(#cardShadow)">
+    <rect x="418" y="334" width="310" height="72" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="432" y="347" width="22" height="22" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="0.9"/>
+  <text x="443" y="362" text-anchor="middle" class="mono num" fill="#1d4ed8">5</text>
+  <text x="464" y="362" class="ui t">Route Maps &amp; Assemble</text>
+  <rect x="646" y="348" width="68" height="19" rx="9.5" fill="#eff6ff" stroke="#bfdbfe" stroke-width="0.8"/>
+  <text x="680" y="361" text-anchor="middle" class="ui chip" fill="#1d4ed8">AI Auto</text>
+  <text x="432" y="384" class="ui s">Rename &amp; route maps, write both DBs, verify folders</text>
+  <text x="432" y="399" class="ui s">Never overwrites stamped scans or manual attachments</text>
+
+  <!-- Connector: Column 2 -> Column 3 -->
+  <path d="M728 370 C748 370, 744 244, 764 244" fill="none" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+  <!-- ==================== COLUMN 3: DELIVERY ENDPOINT ==================== -->
+  <g filter="url(#cardShadow)">
+    <rect x="766" y="82" width="166" height="324" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+
+  <!-- Teal Deliverable Icon Badge -->
+  <rect x="782" y="98" width="28" height="28" rx="7" fill="#0d9488"/>
+  <path d="M790 112 L794.5 116.5 L803 107.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="818" y="111" class="ui t">Ready to Submit</text>
+  <text x="818" y="125" class="ui s">3 verified outputs</text>
+
+  <!-- 3 Deliverable Pills -->
+  <rect x="782" y="144" width="134" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
+  <circle cx="795" cy="162" r="3" fill="#0d9488"/>
+  <text x="805" y="160" class="ui chip" fill="#0f172a">Submission Package</text>
+  <text x="805" y="173" class="ui s" style="font-size:9.8px">Clean folders, zero stray</text>
+
+  <rect x="782" y="188" width="134" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
+  <circle cx="795" cy="206" r="3" fill="#0d9488"/>
+  <text x="805" y="204" class="ui chip" fill="#0f172a">Missing-Items List</text>
+  <text x="805" y="217" class="ui s" style="font-size:9.8px">Flags pending scans</text>
+
+  <rect x="782" y="232" width="134" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
+  <circle cx="795" cy="250" r="3" fill="#0d9488"/>
+  <text x="805" y="248" class="ui chip" fill="#0f172a">Exception Sheet</text>
+  <text x="805" y="261" class="ui s" style="font-size:9.8px">Matched by feature ID</text>
+
+  <!-- Divider -->
+  <line x1="782" y1="286" x2="916" y2="286" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Final Human Action Box (Dark Slate Pill matching showcase-verify.svg) -->
+  <rect x="782" y="300" width="134" height="90" rx="8" fill="#0f172a"/>
+  <text x="795" y="322" class="ui chip" fill="#94a3b8">FINAL STEP · HUMAN</text>
+  <text x="795" y="344" class="ui t" fill="#ffffff">Run Official QC</text>
+  <text x="795" y="362" class="ui s" fill="#cbd5e1">Paste exception notes</text>
+  <text x="795" y="378" class="ui s" fill="#cbd5e1">&amp; complete sign-off</text>
+
+  <!-- ==================== BOTTOM STRIP: MINIMAL RERUN ==================== -->
+  <rect x="28" y="420" width="904" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
+  <path d="M44 435 A5 5 0 1 1 49 440" fill="none" stroke="#64748b" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M42 433 L44 436 L47 434" fill="none" stroke="#64748b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="439" class="ui chip" fill="#0f172a">Minimal Downstream Rerun</text>
+  <text x="198" y="439" class="ui s">When parcels, facilities, population, or basemaps change, AI reruns only the affected downstream steps.</text>
+</svg>

@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "contractId": "T04-boundary-overlay-marking",
+  "date": "2026-09-21",
+  "status": "v0.1.0 生效",
+  "scope": {
+    "stage": "T07",
+    "object": "已完成 T06 的工作底稿",
+    "createsOrWritesDatabase": false,
+    "implementsGisOverlay": false,
+    "purpose": "定义三区三线逐一 Identity 式面切分、面片内外标识、异常策略、统计与放行条件"
+  },
+  "dependencies": {
+    "fieldContract": "workflow_rules/工作底稿字段契约.json",
+    "requiredInputStage": "T06 已完成且通过 gate",
+    "requiredInputFacts": [
+      "三调原业务字段完整保留",
+      "JQDLMC 已填写且非空",
+      "T02 八个授权新增业务字段已存在"
+    ]
+  },
+  "overlaySemantics": {
+    "model": "identity-style-polygon-partition",
+    "fixedOrder": [
+      "permanent_basic_farmland",
+      "ecological_conservation_redline",
+      "urban_development_boundary"
+    ],
+    "orderMeaning": "仅为结果可复现而固定，不表达业务优先级、覆盖关系或冲突裁决",
+    "perStep": {
+      "initializeCurrentPieces": "在叠加本步边界前，将当前已有全部面片的对应标识字段设为“否”",
+      "split": "以当前面片为输入、对应面边界为 Identity 式叠加边界，保留当前面片覆盖并按边界切分",
+      "markInside": "仅对位于对应边界内且与边界具有正面积交集的输出面片，将对应标识改为“是”",
+      "preservePreviousFlags": true,
+      "preserveCurrentCoverage": true
+    },
+    "insidePredicate": {
+      "rule": "positive-area-overlap",
+      "areaIntersection": true,
+      "lineTouchOnly": false,
+      "pointTouchOnly": false,
+      "note": "不得使用 Intersects 将仅线/点接触的面片标为“是”"
+    },
+    "overlapPolicy": {
+      "flagsIndependent": true,
+      "multipleYesAllowed": true,
+      "conflictPriorityDefined": false,
+      "note": "T04 只记录各边界内外事实，不定义规划处理优先级"
+    },
+    "sliverPolicy": {
+      "automaticNeighborMerge": false,
+      "automaticDeletion": false,
+      "note": "Identity 形成的细碎面片是预期中间结果，不得按面积或最大邻面自动并邻"
+    }
+  },
+  "boundaryRoles": [
+    {
+      "role": "permanent_basic_farmland",
+      "displayName": "永久基本农田边界",
+      "userFieldName": "永久基本农田",
+      "sequence": 1
+    },
+    {
+      "role": "ecological_conservation_redline",
+      "displayName": "生态保护红线",
+      "userFieldName": "生态红线",
+      "sequence": 2
+    },
+    {
+      "role": "urban_development_boundary",
+      "displayName": "城镇开发边界",
+      "userFieldName": "城镇开发边界",
+      "sequence": 3
+    }
+  ],
+  "markerFieldContract": {
+    "legalValues": [
+      "是",
+      "否"
+    ],
+    "unfilledBeforeT07": "database-NULL",
+    "nullAllowedAtT07Gate": false,
+    "fields": [
+      {
+        "physicalName": "永久基本农田",
+        "type": "Text",
+        "length": 50,
+        "alias": "永久基本农田",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null
+      },
+      {
+        "physicalName": "生态红线",
+        "type": "Text",
+        "length": 50,
+        "alias": "生态红线",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null
+      },
+      {
+        "physicalName": "城镇开发边界",
+        "type": "Text",
+        "length": 50,
+        "alias": "城镇开发边界",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null
+      }
+    ]
+  },
+  "boundaryInputPolicy": {
+    "allThreeInputsRequired": true,
+    "preflightBeforeOverlay": true,
+    "missing": {
+      "definition": "逻辑角色未提供、数据集不存在、不可读或无法确认其对应角色",
+      "action": "BLOCK",
+      "partialOutputAllowed": false,
+      "report": "列出缺失逻辑角色和原因"
+    },
+    "empty": {
+      "definition": "对应数据集存在、可读、逻辑角色和几何类型（Polygon）可确认，但要素数为 0",
+      "action": "CONTINUE",
+      "result": "本步不产生切分，当前全部面片对应标识为“否”",
+      "report": "记录输入存在、要素数 0、是=0、否=当前面片数"
+    }
+  },
+  "spatialReferencePolicy": {
+    "preflight": "NONE",
+    "recordOnly": true,
+    "autoGuess": false,
+    "identityRunsOnInputsAsIs": true,
+    "sourceModificationAllowed": false,
+    "report": "各输入空间参考仅作为事实记录在私有报告中，不预检、不阻断、不猜测、不转换；Identity 按 ArcGIS 默认行为（与手工一致）。工具因坐标系失败时按工具失败如实报告"
+  },
+  "geometryPolicy": {
+    "requiredGeometryType": "Polygon",
+    "invalidGeometry": {
+      "action": "NO_PREFLIGHT",
+      "automaticRepair": false,
+      "report": "不预检、不修复：输入几何质量不由 T07 把关；Identity 或输出 gate 因几何失败时按工具失败如实报告"
+    },
+    "validMultipartPolygonAllowed": true,
+    "sourceModificationAllowed": false
+  },
+  "fieldAndAttributePolicy": {
+    "preserveInputBusinessFields": "T07 输入的全部已有业务字段逐片继承，至少包括全部三调原业务字段和 JQDLMC，也包括 T02 已建立的其他过程字段",
+    "jqdlmcRequired": true,
+    "arcgisAutomaticFieldValueStabilityRequired": false,
+    "arcgisAutomaticFieldNote": "OID、Shape_Length、Shape_Area 等由 GIS 重新生成或维护，不承诺原值不变",
+    "boundaryAttributesCopied": false,
+    "allowedNewBusinessFieldsAtT07": [],
+    "provenanceFieldsAdded": false
+  },
+  "planningSeparation": {
+    "urbanBoundaryYesChangesGHDLMCToBlankLand": false,
+    "urbanBoundaryYesSetsSSBJLXToZ": false,
+    "fillsGKBJLXMC": false,
+    "note": "留白、SSBJLX=Z、例外和规划调整理由属于 R05；GKBJLXMC 属于 R07"
+  },
+  "provenanceAndReport": {
+    "provenanceLevel": "task-report",
+    "inputFingerprintsRequired": false,
+    "versionedInputs": [
+      "T06 工作底稿",
+      "永久基本农田边界",
+      "生态保护红线",
+      "城镇开发边界"
+    ],
+    "inputRecordMustInclude": [
+      "逻辑角色",
+      "来源定位和数据集名",
+      "用户提供或确认的输入版本",
+      "获取或确认时间"
+    ],
+    "inputVersionPolicy": "记录本次选用的四项输入及版本；不计算内容指纹，不声称同路径数据后续修改仍可识别；不得写入底稿新字段",
+    "requiredRunMetadata": [
+      "任务/运行标识",
+      "契约版本",
+      "工具、ArcGIS 和运行环境版本",
+      "实际 Identity/GP 路线和参数",
+      "坐标转换参数及批准依据（如发生）"
+    ],
+    "requiredInputStatistics": [
+      "各输入要素数",
+      "各输入有效/无效/NULL/空几何数",
+      "工作底稿初始面片数",
+      "初始覆盖面积、重叠和缺口指标"
+    ],
+    "requiredPerStepStatistics": [
+      "步骤和逻辑角色",
+      "步骤前后面片数",
+      "是/否/NULL 面片数",
+      "是/否面积",
+      "切分新增面片数",
+      "空边界状态"
+    ],
+    "requiredFinalStatistics": [
+      "最终标识八种组合的面片数和面积",
+      "输入与输出覆盖面积",
+      "高精度记录的前面积、后面积、绝对差和相对差",
+      "输出内部重叠、相对输入的缺口和超出覆盖",
+      "被阻断或提示的异常明细",
+      "字段保留和边界属性未复制检查",
+      "各 gate 结果"
+    ]
+  },
+  "areaAndTolerancePolicy": {
+    "inventBusinessThreshold": false,
+    "customXYToleranceWithoutAuthority": false,
+    "useExistingSpatialReferenceOrArcgisDefaults": true,
+    "reportRawHighPrecisionValues": true,
+    "reportMetrics": [
+      "beforeArea",
+      "afterArea",
+      "absoluteDifference",
+      "relativeDifference",
+      "gapArea",
+      "excessArea",
+      "internalOverlapArea"
+    ],
+    "measurementMethod": "已批准使用平面面积、math.fsum 求和及并集/差集测量缺口、超出和重叠；前后使用同一方法",
+    "numericThreshold": {
+      "status": "APPROVED",
+      "absoluteDifference": "≤ 片元面积和 × 1e-8",
+      "relativeDifference": "≤ 1e-8",
+      "xyTolerance": "0.001 米：官方质检 3201「拓扑参考容差为实地0.001m，下同」，与成果库模板一致。缺口、多余、重叠的检查一律按它测量，不沿用来源文件自带的容差",
+      "gapAndExcess": "差集几何必须为空",
+      "internalOverlap": "≤ 并集面积 × 1e-8 且不得检出正面积重叠几何",
+      "t07G08AreaRule": "T07 G08：按 xyTolerance 测量，缺口、多余、内部重叠的正面积片数均为 0，且内部重叠面积 ≤ 并集面积 × 1e-8；面积绝对差与相对差照常计算并记录，不参与判定（几何判据优先，面积差仅记录）；仅适用于 T07 G08，T08/T14/T15/T16 面积门不变",
+      "allowedBasis": [
+        "现有适用标准",
+        "输入/输出空间参考中既有的 XY 分辨率和容差",
+        "ArcGIS 对选定工具与存储的默认行为",
+        "可控几何与隔离副本的实测结果",
+        "用户明确批准的参数"
+      ],
+      "requiredEvidence": [
+        "可控几何验收样例实跑",
+        "隔离副本实跑",
+        "工具、版本和全部参数",
+        "面积差、缺口、重叠与细碎面片统计"
+      ],
+      "approvalRequired": false
+    },
+    "effectOnT07": "U01 工具路线与 U02 测量及阈值已批准，不再因其未决阻断 T07；U04 已随输入 B 类门一并撤销，不再条件阻断"
+  },
+  "gates": [
+    {
+      "id": "G01-input-completeness",
+      "pass": "T06 gate 已通过，三条边界输入均存在或被验证为空数据集",
+      "block": "任一边界缺失、不可读或角色不明"
+    },
+    {
+      "id": "G04-overlay-completion",
+      "pass": "三步按固定顺序完成或以经验证的空边界完成空步骤，且没有自动并邻",
+      "block": "跳步、换序、自动删除或并邻细碎面片"
+    },
+    {
+      "id": "G05-flags",
+      "pass": "每个输出面片三个字段均为“是/否”，线/点接触为“否”，组合与正面积内外归属一致",
+      "block": "NULL、空字符串、非法值、接触即标是或擅自应用优先级"
+    },
+    {
+      "id": "G06-fields",
+      "pass": "T07 输入业务字段及 JQDLMC 保留，未复制边界业务属性，未新增未授权字段",
+      "block": "来源字段丢失、边界完整属性进入底稿或新增追踪字段"
+    },
+    {
+      "id": "G07-planning-separation",
+      "pass": "未因开发边界标识改写 GHDLMC、SSBJLX 或 GKBJLXMC",
+      "block": "自动留白、自动写 SSBJLX=Z 或提前分类"
+    },
+    {
+      "id": "G08-area-and-coverage",
+      "pass": "按获批方法和阈值检查面积、覆盖、缺口与重叠通过，且完整报告原始高精度数值",
+      "block": "阈值尚未批准、超过阈值或存在未解释覆盖变化"
+    },
+    {
+      "id": "G09-provenance-and-report",
+      "pass": "四项输入的来源与版本、运行元数据、逐步统计、最终组合及所有 gate 结果完整；不要求内容指纹",
+      "block": "无法绑定输入版本或缺少必要统计"
+    }
+  ],
+  "acceptanceExamples": [
+    {
+      "id": "E01-completely-outside",
+      "title": "完全外",
+      "kind": "contract-only-controlled-geometry",
+      "given": "一个工作底稿面与三个非空边界均无面积相交",
+      "expect": {
+        "status": "PASS",
+        "pieceCount": 1,
+        "flags": [
+          "否",
+          "否",
+          "否"
+        ]
+      }
+    },
+    {
+      "id": "E02-completely-inside",
+      "title": "完全内",
+      "kind": "contract-only-controlled-geometry",
+      "given": "一个工作底稿面完全位于永久基本农田边界内，另两条边界在外",
+      "expect": {
+        "status": "PASS",
+        "pieceCount": 1,
+        "flags": [
+          "是",
+          "否",
+          "否"
+        ]
+      }
+    },
+    {
+      "id": "E03-partial-overlap-splits-two",
+      "title": "部分相交切两片",
+      "kind": "contract-only-controlled-geometry",
+      "given": "一条简单永久基本农田边界穿过一个简单工作底稿面，形成两个正面积部分",
+      "expect": {
+        "status": "PASS",
+        "pieceCount": 2,
+        "permanentBasicFarmlandValues": [
+          "是",
+          "否"
+        ],
+        "coveragePreserved": true
+      }
+    },
+    {
+      "id": "E04-line-touch-only",
+      "title": "仅线接触",
+      "kind": "contract-only-controlled-geometry",
+      "given": "边界面仅与工作底稿面共享一段边线，无正面积交集",
+      "expect": {
+        "status": "PASS",
+        "split": false,
+        "correspondingFlag": "否"
+      }
+    },
+    {
+      "id": "E05-point-touch-only",
+      "title": "仅点接触",
+      "kind": "contract-only-controlled-geometry",
+      "given": "边界面仅与工作底稿面共享一个点，无正面积交集",
+      "expect": {
+        "status": "PASS",
+        "split": false,
+        "correspondingFlag": "否"
+      }
+    },
+    {
+      "id": "E06-two-boundary-overlap",
+      "title": "两边界重叠",
+      "kind": "contract-only-controlled-geometry",
+      "given": "同一输出面片同时位于永久基本农田和生态保护红线内、开发边界外",
+      "expect": {
+        "status": "PASS",
+        "flags": [
+          "是",
+          "是",
+          "否"
+        ],
+        "priorityApplied": false
+      }
+    },
+    {
+      "id": "E07-three-boundary-overlap",
+      "title": "三边界重叠",
+      "kind": "contract-only-controlled-geometry",
+      "given": "同一输出面片同时位于三条边界内",
+      "expect": {
+        "status": "PASS",
+        "flags": [
+          "是",
+          "是",
+          "是"
+        ],
+        "priorityApplied": false
+      }
+    },
+    {
+      "id": "E08-empty-boundary",
+      "title": "无对应要素的空边界",
+      "kind": "contract-only-input-state",
+      "given": "生态保护红线数据集存在、可读，逻辑角色和几何类型可确认，但要素数为 0",
+      "expect": {
+        "status": "PASS",
+        "splitAtStep": false,
+        "allCurrentPiecesFlag": "否",
+        "emptyStateReported": true
+      }
+    },
+    {
+      "id": "E09-missing-boundary",
+      "title": "缺失边界输入",
+      "kind": "contract-only-input-state",
+      "given": "城镇开发边界逻辑角色未提供或数据集不可读",
+      "expect": {
+        "status": "BLOCK",
+        "partialOutputAllowed": false
+      }
+    },
+    {
+      "id": "E10-unknown-spatial-reference",
+      "title": "坐标系不明",
+      "kind": "contract-only-input-state",
+      "given": "任一输入空间参考未知",
+      "expect": {
+        "status": "PASS_OR_FAILS_WITH_TOOL",
+        "preflightBlock": false,
+        "recordedAsFact": true,
+        "autoGuess": false
+      }
+    },
+    {
+      "id": "E11-invalid-geometry",
+      "title": "无效几何",
+      "kind": "contract-only-input-state",
+      "given": "任一输入含无效、NULL 或空几何",
+      "expect": {
+        "status": "PASS_OR_FAILS_WITH_TOOL",
+        "preflightBlock": false,
+        "automaticRepair": false,
+        "note": "不预检、不修复；Identity 或输出 gate 因几何失败时按工具失败如实报告"
+      }
+    },
+    {
+      "id": "E12-attribute-preservation",
+      "title": "属性保留",
+      "kind": "contract-only-controlled-record",
+      "given": {
+        "sourceBusinessValues": {
+          "SOURCE_ID": "A-001",
+          "DLMC": "水田",
+          "JQDLMC": "水田"
+        },
+        "boundaryBusinessFields": [
+          "BOUNDARY_ID",
+          "APPROVAL_NO"
+        ]
+      },
+      "expect": {
+        "status": "PASS",
+        "everySplitPiecePreservesSourceBusinessValues": true,
+        "boundaryBusinessFieldsCopied": false,
+        "newProvenanceFieldsAdded": false
+      }
+    },
+    {
+      "id": "E13-urban-flag-no-planning-adjustment",
+      "title": "开发边界标识不触发规划调整",
+      "kind": "contract-only-controlled-record",
+      "given": {
+        "urbanDevelopmentBoundary": "是",
+        "JQDLMC": "农村宅基地",
+        "GHDLMC": null,
+        "SSBJLX": null,
+        "GKBJLXMC": null
+      },
+      "expect": {
+        "status": "PASS",
+        "urbanDevelopmentBoundary": "是",
+        "GHDLMC": null,
+        "SSBJLX": null,
+        "GKBJLXMC": null,
+        "blankLandApplied": false,
+        "ZApplied": false
+      }
+    }
+  ],
+  "acceptanceExampleDisclaimer": "以上均为机器可读的契约验收样例，未声称已由真实 GIS/ArcObjects/GP 执行；正式实现前必须按面积与容差审批门实跑。",
+  "technicalParameterStatus": [
+    {
+      "id": "U01-overlay-tool",
+      "item": "已批准 ArcGIS 10.8 ArcPy Identity 路线与 ONLY_FID、无自设容差、NO_RELATIONSHIPS",
+      "blocksT07": false
+    },
+    {
+      "id": "U02-area-measurement-and-threshold",
+      "item": "已批准平面面积测量及面积差、缺口、重叠的放行阈值",
+      "blocksT07": false
+    },
+    {
+      "id": "U04-project-transform",
+      "item": "已撤销：T07 不再预检输入坐标系一致性，转换参数前提随之取消",
+      "blocksT07": false
+    }
+  ]
+}

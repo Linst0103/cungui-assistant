@@ -1,0 +1,349 @@
+{
+ "source_mxd": "templates/map/control.mxd",
+ "read_only": true,
+ "map": {
+  "name": "图层",
+  "reference_scale": 0,
+  "map_units": "esriMeters",
+  "layer_count": 3
+ },
+ "layers": [
+  {
+   "name": "村界",
+   "kind": "single",
+   "transparency_pct": 0,
+   "visible": true,
+   "symbol": {
+    "type": "LineSymbol",
+    "line": {
+     "type": "SimpleLine",
+     "color": "#FF0000",
+     "width_pt": 4,
+     "simple_style": null
+    }
+   }
+  },
+  {
+   "name": "管控边界",
+   "kind": "unique",
+   "transparency_pct": 10,
+   "visible": true,
+   "field_count": 1,
+   "fields": [
+    "GKBJLXMC"
+   ],
+   "default_symbol": {
+    "type": "SimpleFill",
+    "color": "#CCCCCC",
+    "style": 0,
+    "outline": {
+     "type": "SimpleLine",
+     "color": "#6E6E6E",
+     "width_pt": 0.4,
+     "simple_style": 0
+    }
+   },
+   "use_default_symbol": false,
+   "classes": [
+    {
+     "value": "永久基本农田",
+     "label": "永久基本农田",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFFF00",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "一般农业空间",
+     "label": "一般农业空间",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#F5FFAF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "生态保护红线",
+     "label": "生态保护红线",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#46F500",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "一般生态空间",
+     "label": "一般生态空间",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#2DC864",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#F0F0F0",
+       "width_pt": 0.4,
+       "simple_style": 0
+      }
+     }
+    },
+    {
+     "value": "城镇空间",
+     "label": "城镇空间",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#C00000",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#F0F0F0",
+       "width_pt": 0.4,
+       "simple_style": 0
+      }
+     }
+    },
+    {
+     "value": "村庄集中建设区",
+     "label": "村庄集中建设区",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#F58C8C",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#F0F0F0",
+       "width_pt": 0.4,
+       "simple_style": 0
+      }
+     }
+    },
+    {
+     "value": "其他",
+     "label": "其他",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#E1B9B9",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#F0F0F0",
+       "width_pt": 0.4,
+       "simple_style": 0
+      }
+     }
+    },
+    {
+     "value": "村庄弹性发展区",
+     "label": "村庄弹性发展区",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#A87000",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#6E6E6E",
+       "width_pt": 0.4,
+       "simple_style": 0
+      }
+     }
+    }
+   ],
+   "value_count": 8
+  },
+  {
+   "name": "图例载体",
+   "kind": "unique",
+   "transparency_pct": 0,
+   "visible": true,
+   "field_count": 1,
+   "fields": [
+    "LEG_LABEL"
+   ],
+   "default_symbol": {
+    "type": "SimpleFill",
+    "color": "#E1E1E1",
+    "style": 0,
+    "outline": {
+     "type": "SimpleLine",
+     "color": "#6E6E6E",
+     "width_pt": 0.4,
+     "simple_style": 0
+    }
+   },
+   "use_default_symbol": false,
+   "classes": [
+    {
+     "value": "C01",
+     "label": "一般农业空间",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFFF66",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#4E4E4E",
+         "width_pt": 0.4,
+         "simple_style": 0
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "C02",
+     "label": "一般生态空间",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7AC11B",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#343434",
+         "width_pt": 0.4,
+         "simple_style": 0
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "C03",
+     "label": "村庄弹性发展区",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#A87000",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#6E6E6E",
+       "width_pt": 0.4,
+       "simple_style": 0
+      }
+     }
+    },
+    {
+     "value": "C04",
+     "label": "村庄集中建设区",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#E69800",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#6E6E6E",
+       "width_pt": 0.4,
+       "simple_style": 0
+      }
+     }
+    },
+    {
+     "value": "C05",
+     "label": "永久基本农田",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#FFFF00",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#6E6E6E",
+       "width_pt": 0.4,
+       "simple_style": 0
+      }
+     }
+    },
+    {
+     "value": "C06",
+     "label": "生态保护红线",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#4CE600",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#6E6E6E",
+       "width_pt": 0.4,
+       "simple_style": 0
+      }
+     }
+    },
+    {
+     "value": "C07",
+     "label": "村界",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleLineSymbol",
+      "line": {
+       "type": "SimpleLine",
+       "color": "nonRGB",
+       "width_pt": 1,
+       "simple_style": 0
+      }
+     }
+    }
+   ],
+   "value_count": 7
+  }
+ ],
+ "layer_classes": 3,
+ "requested": [],
+ "missing_layers": [],
+ "ambiguous_layers": [],
+ "unsupported_layers": [],
+ "notes": [
+  "read-only probe: MapDocument.Open + property reads, no SaveAs",
+  "requested[] reports explicit layer selection: ok/missing/ambiguous/unsupported"
+ ]
+}

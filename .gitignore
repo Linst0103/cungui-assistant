@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.workbuddy/
+.agents/
+ErrLog.txt
+*.ldb
+.env

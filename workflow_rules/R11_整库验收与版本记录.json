@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "assetId": "T19-R11-whole-database-acceptance",
+  "assetTitle": "R11 整库验收与版本记录规则（T19 成稿）",
+  "ruleVersion": "2026-11-21-r5",
+  "revisionNote": "v0.1.0 现行口径与设计边界：①主链 T16 出库后编排 cungui clean 两段处置碎面，T19 不判碎面（由人工确认候选库已完成碎面处置并据实填写保留例外）；②t19-3 检查三张规划表格（GHZBB/KJGNJGTZB/JQJSXMJHB）的字段属性合规性（不校验 JQJSXMJHB 人工填报内容）；③版本记录绑定实际加载规则资产的路径与 SHA-256；④不纳入图表配对一致性机检（设计边界：跨库复算与列精度容差易产生假阳性，且算错必由官方质检 T20 暴露，故收敛为 5 项结构/空间/版本门禁 + 零写入守护，图表配对一致性由官方质检与设计人员把关）。",
+  "status": "v0.1.0 生效",
+  "confirmedDate": "2026-10-09",
+  "scope": {
+    "stage": "T19（R11）",
+    "consumers": [
+      "T19 整库验收工具（verify_database_pair.py，全程只读）"
+    ],
+    "object": "候选空间库 + 表格库候选副本这对交付物的结构、空间一致性与版本绑定",
+    "purpose": "交付前总检：查两库结构、空间一致性与版本绑定，并把机器查不了的项单列给人",
+    "explicitlyNotClaimed": [
+      "图与表的配对一致性未经机器验收——表与图对不上由 T20 官方质检暴露，由官方质检与设计人员把关",
+      "制表逻辑正确性本工具不查——同一份代码算两遍会一起错；由官方质检把关",
+      "通过本验收不等于通过官方质检（T20 未运行）"
+    ],
+    "notInScope": [
+      "目录层级、报表文件、工程文件检查（D6，质检软件职责）",
+      "JQJSXMJHB 内容填报（人工数据）"
+    ]
+  },
+  "factSources": {
+    "executionPlan": {
+      "path": "现行设计约定（验收清单口径）",
+      "role": "T19 gate 清单与 D6–D10 规则约定",
+      "readOnly": true
+    },
+    "structureSnapshot": {
+      "path": "workflow_rules/标准图层结构快照.json",
+      "role": "空间库结构复核基准（T19-2，沿用 T16 S02 口径）",
+      "readOnly": true
+    },
+    "t16Audit": {
+      "path": "现行公开口径（T16 审计口径）",
+      "role": "S02/S05 gate 审定口径的出处",
+      "readOnly": true
+    },
+    "t16ReadbackReport": {
+      "path": "T16 回读报告（运行参数提供，仓库外）",
+      "role": "T16 门记录的输入参照；本工具不重做 T16 的门，只复核库现状",
+      "readOnly": true
+    }
+  },
+  "gates": [
+    {
+      "id": "t19-1-both-present-readable",
+      "basis": "T19-1；D6（只查两库两个文件本身）",
+      "check": "空间库与表格库文件都存在，且能经 ACE 只读通路（Mode=Read）打开并读到列结构",
+      "onFail": "BLOCK"
+    },
+    {
+      "id": "t19-2-spatial-structure",
+      "basis": "T19-2（沿用 T16 已审定 S02 口径：字段名/类型/文本长度按位置逐字段比对；别名/可空性/数值长度只记录不阻断；OID/SHAPE 等管理字段按名核对）",
+      "check": "七个要素类与标准图层结构快照逐字段一致；坐标系 factoryCode 一致",
+      "authority": "workflow_rules/标准图层结构快照.json（经 ArcPy 只读 worker 枚举实际字段）",
+      "onFail": "BLOCK"
+    },
+    {
+      "id": "t19-3-table-structure",
+      "tables": [
+        "GHZBB",
+        "KJGNJGTZB",
+        "JQJSXMJHB"
+      ],
+      "basis": "T19-3；D1（结构以官方图层字段规范为唯一权威）；三表都只检查字段属性合规，JQJSXMJHB 的内容不检查",
+      "check": "tables 清单中的三张表存在，字段名/类型/文本长度与 官方图层字段规范 解析结果逐字段一致（经 ACE adSchemaColumns 只读枚举）；JQJSXMJHB 行数为 0（0 行本身记入人工待确认——机器只能确认它没被填，不能确认它该不该填）",
+      "onFail": "BLOCK"
+    },
+    {
+      "id": "t19-4-spatial-consistency",
+      "basis": "T19-4（沿用 T16 S05 审定口径：合成验收要求差集面积为 0，此处对候选库按同口径复核）",
+      "check": "全部七层坐标系 factoryCode = 4528（CGCS2000 3 度带第 40 带，固定值）；GHDLTB/GKBJ/CJDCQ 两两联合差集面积为 0（满覆盖且层间范围一致）；各层外包矩形重叠（记录，不单独阻断——差集为 0 已蕴含）",
+      "onFail": "BLOCK"
+    },
+    {
+      "id": "t19-6-version-binding",
+      "basis": "T19-6；D8（记四项：规则资产版本、官方标准 CSV 清单、工具 git 提交号、生成时间；绑定实际加载资产的路径与 SHA-256）",
+      "check": "报告头部记录 versionBinding 声明的四项；缺失即 BLOCK",
+      "onFail": "BLOCK"
+    },
+    {
+      "id": "t19-zero-write-guard",
+      "basis": "零写入守护（测试必含）",
+      "check": "运行前后对被检空间库与表格库做 MD5 内容指纹比对，两者不变；ACE 打开可能刷新 mtime，指纹不看 mtime",
+      "onFail": "BLOCK"
+    }
+  ],
+  "versionBinding": {
+    "ruleAssets": {
+      "R08_R09": "workflow_rules/R08_R09_成果生成规则.json 的 ruleVersion（读文件）+ 仓库相对路径（仓库外时完整路径）+ SHA-256（绑定实际加载资产）",
+      "R10": "workflow_rules/R10_制表接口规则.json 的 ruleVersion（读文件）+ 仓库相对路径（仓库外时完整路径）+ SHA-256（绑定实际加载资产）",
+      "R11": "本资产 ruleVersion + 仓库相对路径（仓库外时完整路径）+ SHA-256（同上）"
+    },
+    "workflowRulesDir": "workflow_rules/（记录 .json/.csv 规则文件名清单，不记内容、不做哈希）",
+    "gitCommitCommand": "git rev-parse HEAD（在仓库根运行；不是 git 仓库时记 '(not a git repository)' 不阻断）",
+    "generatedAtField": "报告 generatedAt（本地时间 ISO 格式）"
+  },
+  "manualConfirm": [
+    {
+      "id": "MC-01",
+      "basis": "人工待确认；规则清单 A7/D1R",
+      "item": "设施点两层（GGJCSSD/GHGGJCSSD）行数为 0 或层不存在：人工确认是否需要设施点及 M 字段处理方式"
+    },
+    {
+      "id": "MC-02",
+      "basis": "人工待确认；主链 T16 后接 cungui clean",
+      "item": "碎面：T19 不判碎面；人工确认候选库已经 cungui clean 两段处置，且台账中 处置=保留 的碎面已在质检软件逐条填写例外"
+    },
+    {
+      "id": "MC-03",
+      "basis": "人工待确认；D1",
+      "item": "JQJSXMJHB 为 0 行空表：建设项目清单是人工数据，交付前须人工填报（本包不填）"
+    }
+  ],
+  "exitCodes": {
+    "note": "与空间建库与制表命令退出码分层一致",
+    "0": "全部机器 gate 通过（人工待确认项单列，不影响退出码）",
+    "2": "前置/参数错误，或任一机器 gate 不通过",
+    "3": "执行失败（worker 未产出结果、报告写盘失败等）；此时不能声称验收通过"
+  },
+  "reportContract": {
+    "content": "头部版本绑定四项 + 逐 gate 结论与细节 + 人工待确认节 + 两个被检库的前后指纹",
+    "privacy": "报告默认写仓库外 --report-dir；含真实统计的正文不进仓库；终端输出只含状态与路径结论",
+    "machineConclusion": "机器 gate 全过时结论为 READY_FOR_MANUAL_REVIEW——不是『通过验收』：人工待确认项仍须设计人员逐项核对确认"
+  }
+}

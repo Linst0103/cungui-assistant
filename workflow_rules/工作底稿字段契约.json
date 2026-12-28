@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "contractId": "T02-working-draft-fields",
+  "date": "2026-09-21",
+  "status": "v0.1.0 生效",
+  "scope": {
+    "object": "三调图斑工作底稿",
+    "newBusinessFieldCount": 8,
+    "createsOrWritesDatabase": false,
+    "purpose": "定义工作底稿新增业务字段及其生命周期，不定义三调原字段结构、ArcGIS 自动字段、切分参数或规划分类规则"
+  },
+  "factSources": {
+    "measuredSchema": {
+      "path": "workflow_rules/标准图层结构快照.json",
+      "schemaVersion": 1,
+      "route": "arcobjects-interop-read-only"
+    },
+    "rules05": {
+      "path": "福建省现行村庄规划图层字段规范",
+      "role": "标准字段名称、成果层归属、规范类型/长度、M/O 和范围表达式事实源"
+    },
+    "confirmedProcess": [
+      "本包公开规则与工作流契约（workflow_rules/）"
+    ]
+  },
+  "fieldCategories": [
+    {
+      "id": "source_passthrough",
+      "name": "三调原字段",
+      "policy": "T05 完整透传本次三调输入的全部原始业务字段；名称、顺序、类型、长度和可空性由输入决定，T02 不重定义",
+      "authorizedNameCollisionPolicy": "若三调原字段与任一授权新增字段发生物理名称冲突，T05 阻断并报告；不得覆盖、删改或自动复用原字段，处理方式待人工确认"
+    },
+    {
+      "id": "standard_name_or_assignment",
+      "name": "标准名称/归属字段",
+      "members": [
+        "JQDLMC",
+        "GHDLMC",
+        "SSBJLX",
+        "GKBJLXMC"
+      ],
+      "policy": "T05 新建；物理属性沿用标准图层结构快照，规范事实并列记录"
+    },
+    {
+      "id": "user_process",
+      "name": "项目过程字段",
+      "members": [
+        "永久基本农田",
+        "生态红线",
+        "城镇开发边界",
+        "规划调整"
+      ],
+      "policy": "仅采用既定物理名称、类型和长度，不扩展字段"
+    },
+    {
+      "id": "arcgis_automatic",
+      "name": "ArcGIS 自动字段",
+      "examples": [
+        "OBJECTID/OID",
+        "Shape/SHAPE",
+        "Shape_Length/SHAPE_Length",
+        "Shape_Area/SHAPE_Area"
+      ],
+      "policy": "由 GIS/数据库按输出存储格式生成和维护，不在 T05 按业务契约手工创建，也不从三调源手工复制"
+    }
+  ],
+  "authorizedNewFieldNames": [
+    "JQDLMC",
+    "永久基本农田",
+    "生态红线",
+    "城镇开发边界",
+    "GHDLMC",
+    "规划调整",
+    "SSBJLX",
+    "GKBJLXMC"
+  ],
+  "forbiddenNewFields": [
+    {
+      "name": "JQDLBM",
+      "reason": "底稿只维护 JQDLMC；JQDLBM 在后续正式 JQDLTB 生成阶段按名称生成"
+    },
+    {
+      "namePattern": "任何未获授权的来源追踪字段、状态字段、编码字段或其他字段",
+      "reason": "T02 不得凭空扩充字段集合"
+    }
+  ],
+  "nullSemantics": {
+    "unfilledValue": "database-NULL",
+    "emptyStringAllowedAsUnfilled": false,
+    "T05": "八个新增字段创建后，尚未填写的值均为数据库 NULL",
+    "T07Gate": "永久基本农田、生态红线、城镇开发边界必须全部为“是”或“否”，不得为 NULL",
+    "T08Gate": "GHDLMC 必须非空且等于 JQDLMC；规划调整、SSBJLX、GKBJLXMC 可按阶段保持 NULL",
+    "laterStages": "规划调整和 SSBJLX 由后续 R05 按审定规则填写；GKBJLXMC 由后续 R07 填写"
+  },
+  "fields": [
+    {
+      "physicalName": "JQDLMC",
+      "logicalMeaning": "基期地类名称",
+      "category": "standard_name_or_assignment",
+      "factBasis": [
+        "标准图层结构快照 JQDLTB",
+        "官方图层字段规范 JQDLTB.JQDLMC",
+        "既定规则：按三调地类名称转换"
+      ],
+      "physicalDefinition": {
+        "type": "esriFieldTypeString",
+        "length": 60,
+        "alias": "JQDLMC",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null,
+        "source": "T01-measured"
+      },
+      "rules05Definition": {
+        "table": "JQDLTB",
+        "type": "Char",
+        "length": 60,
+        "constraint": "M",
+        "legalValues": {
+          "mode": "rules05-range-expression",
+          "nonNull": true,
+          "nonEmpty": true,
+          "inListValueCount": 175,
+          "sourceField": "值域表达式"
+        }
+      },
+      "dualFactNote": "官方图层字段规范 要求 M 且非空；测试库字段实测 nullable=true、required=false。T02 并列陈述，不裁决。",
+      "createdAt": "T05",
+      "writtenOrModifiedBy": [
+        "T06 转换脚本按审定映射和已记录的人工裁决填写"
+      ],
+      "initialization": "T05 创建后为数据库 NULL；T06 填写，不使用空字符串表示未填写",
+      "mustBeNonEmptyAt": "T06 放行前；最终 JQDLTB 也受 官方图层字段规范 非空和值域约束",
+      "finalOutputs": {
+        "JQDLTB": "是，作为同名标准字段",
+        "GHDLTB": "否",
+        "GKBJ": "否"
+      },
+      "notes": "T07 切分必须保留到所有面片；底稿不增加 JQDLBM。"
+    },
+    {
+      "physicalName": "永久基本农田",
+      "logicalMeaning": "切分后面片是否位于永久基本农田边界内",
+      "category": "user_process",
+      "factBasis": [
+        "既定规则：工作底稿过程字段"
+      ],
+      "physicalDefinition": {
+        "type": "Text",
+        "length": 50,
+        "alias": "永久基本农田",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null,
+        "source": "user-confirmed"
+      },
+      "legalValues": [
+        "是",
+        "否"
+      ],
+      "createdAt": "T05",
+      "writtenOrModifiedBy": [
+        "T07 切分标识脚本填写",
+        "不得由人工任意改写；输入或判定错误应修正后重跑"
+      ],
+      "initialization": "T05 创建后为数据库 NULL；T07 按切分后面片内外归属填写，不使用空字符串表示未填写",
+      "mustBeNonEmptyAt": "T07 放行前，每个面片必须为“是”或“否”",
+      "finalOutputs": {
+        "JQDLTB": "否，过程字段",
+        "GHDLTB": "否，过程字段",
+        "GKBJ": "否，过程字段；可作为后续审定规则的输入，但不复制为同名成果字段"
+      },
+      "notes": "不携带永久基本农田完整边界属性；T02 不定义接触、容差或 Identity 参数。"
+    },
+    {
+      "physicalName": "生态红线",
+      "logicalMeaning": "切分后面片是否位于生态保护红线边界内",
+      "category": "user_process",
+      "factBasis": [
+        "既定规则：工作底稿过程字段"
+      ],
+      "physicalDefinition": {
+        "type": "Text",
+        "length": 50,
+        "alias": "生态红线",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null,
+        "source": "user-confirmed"
+      },
+      "legalValues": [
+        "是",
+        "否"
+      ],
+      "createdAt": "T05",
+      "writtenOrModifiedBy": [
+        "T07 切分标识脚本填写",
+        "不得由人工任意改写；输入或判定错误应修正后重跑"
+      ],
+      "initialization": "T05 创建后为数据库 NULL；T07 按切分后面片内外归属填写，不使用空字符串表示未填写",
+      "mustBeNonEmptyAt": "T07 放行前，每个面片必须为“是”或“否”",
+      "finalOutputs": {
+        "JQDLTB": "否，过程字段",
+        "GHDLTB": "否，过程字段",
+        "GKBJ": "否，过程字段；可作为后续审定规则的输入，但不复制为同名成果字段"
+      },
+      "notes": "不携带生态红线完整边界属性；T02 不定义接触、容差或 Identity 参数。"
+    },
+    {
+      "physicalName": "城镇开发边界",
+      "logicalMeaning": "切分后面片是否位于城镇开发边界内",
+      "category": "user_process",
+      "factBasis": [
+        "既定规则：工作底稿过程字段"
+      ],
+      "physicalDefinition": {
+        "type": "Text",
+        "length": 50,
+        "alias": "城镇开发边界",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null,
+        "source": "user-confirmed"
+      },
+      "legalValues": [
+        "是",
+        "否"
+      ],
+      "createdAt": "T05",
+      "writtenOrModifiedBy": [
+        "T07 切分标识脚本填写",
+        "不得由人工任意改写；输入或判定错误应修正后重跑"
+      ],
+      "initialization": "T05 创建后为数据库 NULL；T07 按切分后面片内外归属填写，不使用空字符串表示未填写",
+      "mustBeNonEmptyAt": "T07 放行前，每个面片必须为“是”或“否”",
+      "finalOutputs": {
+        "JQDLTB": "否，过程字段",
+        "GHDLTB": "否，过程字段",
+        "GKBJ": "否，过程字段；可作为后续审定规则的输入，但不复制为同名成果字段"
+      },
+      "notes": "T07 只标识，不自动把 GHDLMC 改为留白，也不自动写 SSBJLX=Z；后二者属于后续 R05。"
+    },
+    {
+      "physicalName": "GHDLMC",
+      "logicalMeaning": "规划地类名称",
+      "category": "standard_name_or_assignment",
+      "factBasis": [
+        "标准图层结构快照 GHDLTB",
+        "官方图层字段规范 GHDLTB.GHDLMC",
+        "既定规则：T08 初始化 GHDLMC=JQDLMC"
+      ],
+      "physicalDefinition": {
+        "type": "esriFieldTypeString",
+        "length": 60,
+        "alias": "GHDLMC",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null,
+        "source": "T01-measured"
+      },
+      "rules05Definition": {
+        "table": "GHDLTB",
+        "type": "Char",
+        "length": 60,
+        "constraint": "M",
+        "legalValues": {
+          "mode": "rules05-range-expression",
+          "nonNull": true,
+          "nonEmpty": true,
+          "inListValueCount": 175,
+          "sourceField": "值域表达式"
+        }
+      },
+      "dualFactNote": "官方图层字段规范 要求 M 且非空；测试库字段实测 nullable=true、required=false。T02 并列陈述，不裁决。",
+      "createdAt": "T05",
+      "writtenOrModifiedBy": [
+        "T08 脚本初始化为 JQDLMC",
+        "T08 后由设计人员维护规划用途",
+        "后续仅可由获批规则和授权下的脚本辅助修改"
+      ],
+      "initialization": "T05 创建后为数据库 NULL；T08 对每个面片执行非空的 GHDLMC=JQDLMC",
+      "mustBeNonEmptyAt": "T08 放行前；最终 GHDLTB 也受 官方图层字段规范 非空和值域约束",
+      "finalOutputs": {
+        "JQDLTB": "否",
+        "GHDLTB": "是，作为同名标准字段",
+        "GKBJ": "否"
+      },
+      "notes": "T08 初始化不得因城镇开发边界标识改成留白；留白调整属于后续 R05。"
+    },
+    {
+      "physicalName": "规划调整",
+      "logicalMeaning": "人工规划调整内容及理由",
+      "category": "user_process",
+      "factBasis": [
+        "既定物理名称、类型和长度",
+        "已确认流程要求人工设计维护调整内容及理由"
+      ],
+      "physicalDefinition": {
+        "type": "Text",
+        "length": 255,
+        "alias": "规划调整",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null,
+        "source": "user-confirmed"
+      },
+      "legalValues": {
+        "mode": "free-text",
+        "maximumLength": 255,
+        "additionalContentRule": "由后续规则阶段与现场业务约定定义"
+      },
+      "createdAt": "T05",
+      "writtenOrModifiedBy": [
+        "人工设计人员记录调整内容及理由",
+        "后续仅可由获批 R05 规则和授权下的脚本辅助填写"
+      ],
+      "initialization": "T05 创建后为数据库 NULL；T08 不赋规划调整业务内容，可继续保持 NULL，不使用空字符串表示未填写",
+      "mustBeNonEmptyAt": "未决；哪些调整必须填写及理由格式由 R05 审定",
+      "finalOutputs": {
+        "JQDLTB": "否，过程字段",
+        "GHDLTB": "否，过程字段",
+        "GKBJ": "否，过程字段"
+      },
+      "notes": "不得在 T02 猜测理由模板或自动填充值。"
+    },
+    {
+      "physicalName": "SSBJLX",
+      "logicalMeaning": "规划城镇归属",
+      "category": "standard_name_or_assignment",
+      "factBasis": [
+        "标准图层结构快照 GHDLTB",
+        "官方图层字段规范 GHDLTB.SSBJLX",
+        "已确认流程把 SSBJLX=Z 放在后续 R05"
+      ],
+      "physicalDefinition": {
+        "type": "esriFieldTypeString",
+        "length": 5,
+        "alias": "SSBJLX",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null,
+        "source": "T01-measured"
+      },
+      "rules05Definition": {
+        "table": "GHDLTB",
+        "type": "CHAR",
+        "length": 5,
+        "constraint": "O",
+        "legalValues": {
+          "mode": "not-specified",
+          "rangeExpression": null
+        }
+      },
+      "dualFactNote": "官方图层字段规范 标为 O 且无范围表达式；测试库实测 nullable=true、required=false。两者均不能推出过程值域。",
+      "createdAt": "T05",
+      "writtenOrModifiedBy": [
+        "人工设计人员按后续审定口径维护",
+        "后续仅可由获批 R05 规则和授权下的脚本辅助填写"
+      ],
+      "initialization": "T05 创建后为数据库 NULL；T08 不自动赋值，可继续保持 NULL，不使用空字符串表示未填写",
+      "mustBeNonEmptyAt": "官方图层字段规范不要求必填；过程必填条件和值域由后续规则阶段定义",
+      "finalOutputs": {
+        "JQDLTB": "否",
+        "GHDLTB": "是，作为同名标准字段",
+        "GKBJ": "否"
+      },
+      "notes": "T02/T04/T07/T08 均不得因城镇开发边界标识自动写 Z。"
+    },
+    {
+      "physicalName": "GKBJLXMC",
+      "logicalMeaning": "管控边界类型名称",
+      "category": "standard_name_or_assignment",
+      "factBasis": [
+        "标准图层结构快照 GKBJ",
+        "官方图层字段规范 GKBJ.GKBJLXMC",
+        "已确认流程要求后续 R07 填写"
+      ],
+      "physicalDefinition": {
+        "type": "esriFieldTypeString",
+        "length": 60,
+        "alias": "GKBJLXMC",
+        "nullable": true,
+        "editable": true,
+        "required": false,
+        "defaultValue": null,
+        "domain": null,
+        "source": "T01-measured"
+      },
+      "rules05Definition": {
+        "table": "GKBJ",
+        "type": "Char",
+        "length": 60,
+        "constraint": "M",
+        "legalValues": {
+          "mode": "enumeration",
+          "values": [
+            "一般生态空间",
+            "生态保护红线",
+            "一般农业空间",
+            "永久基本农田",
+            "村庄弹性发展区",
+            "村庄集中建设区",
+            "城镇空间",
+            "其他"
+          ],
+          "nonNull": true,
+          "nonEmpty": true
+        }
+      },
+      "dualFactNote": "官方图层字段规范 要求 M 且非空；测试库字段实测 nullable=true、required=false。T02 并列陈述，不裁决。",
+      "createdAt": "T05",
+      "writtenOrModifiedBy": [
+        "后续 R07 规则审定后由对应填写模块写入",
+        "人工处理规则明确要求人工裁决的例外"
+      ],
+      "initialization": "T05 创建后为数据库 NULL；T08 不填写，可继续保持 NULL，不使用空字符串表示未填写",
+      "mustBeNonEmptyAt": "R07 管控分类放行及最终 GKBJ 生成前；T08 不要求非空",
+      "finalOutputs": {
+        "JQDLTB": "否",
+        "GHDLTB": "否",
+        "GKBJ": "是，作为同名标准字段"
+      },
+      "notes": "八个名称只是目标值域，不构成分类条件；T02 不采用任何 0301/0302/0400 猜测。"
+    }
+  ],
+  "stageAssertions": [
+    {
+      "stage": "T05",
+      "must": "完整复制三调原字段并建立且仅建立八个授权新增业务字段；所有尚未填写值均为数据库 NULL",
+      "mustNot": "建立 JQDLBM、其他未授权业务字段或手工复制/创建 ArcGIS 自动字段"
+    },
+    {
+      "stage": "T06",
+      "must": "按审定名称转换规则填写 JQDLMC；放行时 JQDLMC 不得为 NULL",
+      "mustNot": "填写无依据默认值"
+    },
+    {
+      "stage": "T07",
+      "must": "切分底稿、填写三个“是/否”标识并保留所有已有字段；放行时三个标识不得为 NULL",
+      "mustNot": "复制边界完整来源属性或自动修改 GHDLMC/SSBJLX"
+    },
+    {
+      "stage": "T08",
+      "must": "执行非空的 GHDLMC=JQDLMC；规划调整、SSBJLX、GKBJLXMC 可保持数据库 NULL",
+      "mustNot": "因开发边界标识自动设置留白、SSBJLX=Z 或 GKBJLXMC"
+    },
+    {
+      "stage": "R05",
+      "must": "后续审定留白、SSBJLX=Z、例外、权限和规划调整理由要求",
+      "mustNot": "被 T02/T04/T07/T08 提前替代"
+    },
+    {
+      "stage": "R07",
+      "must": "后续审定分类规则后填写 GKBJLXMC",
+      "mustNot": "使用未经确认的分类猜测"
+    }
+  ],
+  "validationAssertions": [
+    {
+      "id": "A01-custom-properties",
+      "assertion": "永久基本农田、生态红线、城镇开发边界、规划调整均为 alias=物理字段同名、nullable=true、editable=true、required=false、defaultValue=null、domain=null"
+    },
+    {
+      "id": "A02-null-sentinel",
+      "assertion": "所有尚未填写的过程字段使用数据库 NULL，空字符串不得表示未填写"
+    },
+    {
+      "id": "A03-stage-nullability",
+      "assertion": "T05 后未填写值为 NULL；T07 后三个标识无 NULL；T08 后 GHDLMC 非空且等于 JQDLMC，规划调整、SSBJLX、GKBJLXMC 可保持 NULL"
+    }
+  ]
+}

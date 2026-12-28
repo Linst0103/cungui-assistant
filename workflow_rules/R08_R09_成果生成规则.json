@@ -1,0 +1,3453 @@
+{
+  "schemaVersion": 1,
+  "assetId": "T12-T13-R08-R09-result-generation-rules",
+  "assetTitle": "R08 分层融合规则 / R09 入库字段生成规则（T12–T13 成稿）",
+  "ruleVersion": "2026-12-23-r9",
+  "revisionNote": "v0.1.0 现行口径与核心设计原则：①手工等价门禁原则（PLAN-MANUAL）：只对 ArcMap 手工操作也会失败或产出错误成果的情形阻断（BLOCK），碎面、跨容器 GDB->MDB 面积微差、跨次 BSM/TBBH 变化、空设施点层、显示名与跨层差集仅记录报告（REPORT_ONLY）；②几何容差：XL-04 统一按官方质检容差 0.001 米测量，T14 F02/F05 与 T15 V02 按双向覆盖与输出防重判定、面积差仅记录，T15 V04 保持不变；③坐标系与输入前提：来源 factoryCode==0 且投影参数与 4528 按 1e-9 容差逐项等价时放行并记私有报告（CRS-PARAM-EQUIV），T14 不做空几何/零面积预检（T14-NO-EMPTY-PRECHECK）；④设施点与查表边界：设施点工作稿可只含一层或缺层建空（FAC-SINGLE-LAYER），名称与代码原样装入交官方质检把关（FAC-NO-PAIR-CHECK），T16 查表直读最终要素类输入字段而不依赖装载前后 OID 一一对应（T16-READ-FINAL）；⑤退出码分层：参数缺失、空串及容器/工作空间不存在在 py3 CLI 侧拦截（退出码 2，含显式传入的设施点工作空间不存在），要素类缺失、不可读、几何类型错或坐标系不等价在 ArcPy worker 内发现（退出码 3）。",
+  "status": "v0.1.0 生效",
+  "confirmedDate": "2026-10-06",
+  "gateB2ReleasedAt": "2026-10-06",
+  "scope": {
+    "stage": "T12（R08）+ T13（R09）",
+    "consumers": [
+      "T14 分层融合",
+      "T15 村级调查区",
+      "T16 建库标准化"
+    ],
+    "object": "五个脚本生成的成果层与两个设施点层在标准空间成果库中的几何口径、属性来源类型、代码与编号格式、候选库组成",
+    "purpose": "把规则确认清单的裁决成稿为运行时加载的机器可读规则；代码中不留规则副本，规则文件变化不需改代码",
+    "writesDatabase": false,
+    "notInScope": [
+      "R05 留白与 SSBJLX=Z 写入、R07 管控分类判定（已由 T11 执行，规则见 workflow_rules/R07_管控分类规则.csv）",
+      "规划调整与三个切分标识：按 T02 契约的 finalOutputs，不进入任何成果层",
+      "几何修复、投影转换、碎面消除、输入数据质量门（超出本工具包脚本职责边界）",
+      "官方质检规则本身（官方公开标准 CSV 为唯一权威，本资产只引用）",
+      "设施点要素的绘制与增删（工具只对人工给出的要素做标准化，见 GP-09-facility-standardization）",
+      "跨运行稳定的 BSM/TBBH（不保证稳定，见 GP-10-identifier-stability）",
+      "E1/E2：属验证方式与官方质检时点，不产生任何空间层规则；官方质检由设计人员在制表完成后手动运行"
+    ]
+  },
+  "vocabularies": {
+    "sourceType": {
+      "PASSTHROUGH": "直传：逐要素取来源同名字段值",
+      "DERIVED": "派生：由规则表达式算出（表达式写在同层的 codeTables / identifierRules / areaRules 中）",
+      "CONSTANT": "常量：规则写死的固定值",
+      "PARAMETER": "参数：运行时由用户参数给出，资产只约束其取值条件",
+      "NULL": "NULL：显式留空（数据库 NULL），不用空串代替"
+    },
+    "tool": {
+      "T14": "值在 T14 分层融合中确定（必须读设计底稿才能确定）",
+      "T15": "值在 T15 村级调查区中确定（必须读三调来源才能确定）",
+      "T16": "值在 T16 建库标准化中确定（只依赖本层字段、规则常量或最终几何）"
+    },
+    "action": {
+      "BLOCK": "阻断：不产出、不发布（CLI 退出码 2 或 worker 门失败不发布）",
+      "LIST_AND_BLOCK": "阻断并在报告中列出具体项",
+      "REPORT_ONLY": "只进私有报告，不阻断"
+    },
+    "rules05Constraint": {
+      "M": "现行图层字段规范的必填约束 M（必填且非空串）",
+      "C": "现行图层字段规范的条件必填约束 C（条件必填，条件见对应值域表达式）",
+      "O": "现行图层字段规范的选填约束 O（选填，可为 NULL）",
+      "role": "资产登记各字段的约束类供加载时与 官方图层字段规范 逐字段比对（漂移即加载失败）。官方图层字段规范 CSV 仍是唯一权威，资产中的副本不用于判定，只用于发现漂移"
+    },
+    "basisKind": {
+      "DECISION_LIST_ITEM": "规则确认清单条目",
+      "RULES_CSV": "依据公开规划标准整理的规则对照表 CSV",
+      "MEASURED_SNAPSHOT": "T01 实测结构快照",
+      "FIELD_CONTRACT": "T02 工作底稿字段契约",
+      "STANDARD_DOCUMENT": "附录 1《福建省村庄规划数据库标准》（只读引用）",
+      "EXECUTION_PLAN": "现行设计约定条款",
+      "PRIOR_ASSET": "既有规则资产或已批准契约"
+    }
+  },
+  "factSources": {
+    "decisionList": {
+      "path": "现行公开口径（业务规则清单）",
+      "role": "本资产全部业务规则的唯一来源；条目编号 A1–E2 与其「裁决记录」表",
+      "readOnly": true
+    },
+    "executionPlan": {
+      "path": "现行设计约定（执行口径）",
+      "role": "工具职责、门、装载顺序与阈值；不新增业务口径",
+      "readOnly": true
+    },
+    "structureSnapshot": {
+      "path": "workflow_rules/标准图层结构快照.json",
+      "schemaVersion": 1,
+      "md5": "bec9d4b134a7dce725908cfbbab40e56",
+      "role": "七个要素类的数据集归属、几何类型、字段顺序/名称/类型/长度/别名/可空性契约",
+      "note": "本资产不复制快照内容，只按名称引用字段；结构差异以快照为准（清单 B10；快照脱敏后指纹已同步对齐为当前值）"
+    },
+    "draftFieldContract": {
+      "path": "workflow_rules/工作底稿字段契约.json",
+      "role": "八个过程字段的 finalOutputs，决定哪些字段进入哪个成果层"
+    },
+    "appendix1": {
+      "documentName": "附录 1《福建省村庄规划数据库标准》",
+      "distribution": "公开规划数据库标准文档",
+      "accessPolicy": "只读引用：不复制其文件内容进仓库、不写入其磁盘路径；其中被本资产执行的规则（附表 1 图层代码、附表 2 注 1/注 2、附表 4 注 1/注 3/注 10、附表 8 注 3、附表 18/19、第二节数学基础、第四节 BSM 编制规则）以规则数据形式录入本资产并标注来源",
+      "inRepository": false
+    },
+    "priorApprovedThreshold": {
+      "path": "workflow_rules/三区三线切分标识契约.json",
+      "role": "面积守恒与重叠阈值（numericThreshold）的已批准先例；本包沿用，不重设"
+    }
+  },
+  "basisCatalog": [
+    {
+      "code": "A1",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 A1",
+      "statement": "人工设计允许任意改几何（c）；所有几何与覆盖事实以设计后底稿为准"
+    },
+    {
+      "code": "A2",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 A2",
+      "statement": "JQDLTB 取 T06 产物（a），不在 T14 融合，直接交 T16 标准化"
+    },
+    {
+      "code": "A3",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 A3",
+      "statement": "GHDLTB 融合键 = GHDLMC + SSBJLX（a）"
+    },
+    {
+      "code": "A4",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 A4",
+      "statement": "GKBJ 融合键仅 GKBJLXMC（a）"
+    },
+    {
+      "code": "A5",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 A5",
+      "statement": "三层都拆为单部件（a）"
+    },
+    {
+      "code": "A6",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 A6",
+      "statement": "只有共边（边界有正长度重合）才合并，点接触不合并（a）"
+    },
+    {
+      "code": "A7",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 A7",
+      "statement": "不消除碎面；只按层报告 <1m² 与 <16m² 的面数及定位，仅提示不阻断（a）"
+    },
+    {
+      "code": "B1",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B1",
+      "statement": "BSM = 12 位村级代码 + 2 位图层代码 + 6 位顺序号 = 20 位；五层全部重编号；层内唯一"
+    },
+    {
+      "code": "B2",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B2",
+      "statement": "TBBH = 装载后 OBJECTID 补零至 8 位；JQDLTB 与 GHDLTB 均不沿用三调值"
+    },
+    {
+      "code": "B3",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B3",
+      "statement": "JQDLTB.BZ 沿用三调原值，NULL 统一写空串（因 官方三调与规划地类口径 用 INSTR(BZ,'Z')）"
+    },
+    {
+      "code": "B4",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B4",
+      "statement": "JQDLTB 的 TBMJ、KCDLBM、KCXS、KCMJ、TBDLMJ 原样沿用三调值，不重算不分摊"
+    },
+    {
+      "code": "B5",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B5",
+      "statement": "JQDLTB 的 QSXZ、QSDWDM、QSDWMC、ZLDWDM、ZLDWMC、GDLX、GDPDJB、SJNF 全部同名原样直传"
+    },
+    {
+      "code": "B6",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B6",
+      "statement": "超长、溢出或向不可空字段写 NULL 时整体阻断并列出字段与条数；float32 正常舍入不算溢出"
+    },
+    {
+      "code": "B7",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B7",
+      "statement": "SSBJLX 的空串在融合与写入成果时视同 NULL；成果层只有 NULL 与 'Z'"
+    },
+    {
+      "code": "B8",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B8",
+      "statement": "GHDLTB.BZ 与 GKBJ.BZ 一律留 NULL，不写空串"
+    },
+    {
+      "code": "B9-1",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B9 第 1 条",
+      "statement": "YSDM 取现行图层字段规范各要素类的要素代码"
+    },
+    {
+      "code": "B9-2",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B9 第 2 条",
+      "statement": "JQDLBM/GHDLBM 按 规划地类代码表（workflow_rules/规划地类代码表.csv）、GKBJLXDM 按 官方管控边界分类口径 由名称查代码；查不到即阻断并列出，不猜"
+    },
+    {
+      "code": "B9-3",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B9 第 3 条",
+      "statement": "GHDLMJ、GKBJ.MJ、CJDCQ.JSMJ = 最终库中该要素的 Shape_Area，不做 round(2)，装载完成后计算"
+    },
+    {
+      "code": "B9-4",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B9 第 4 条",
+      "statement": "成果层字段集合、顺序、类型、长度、别名以 T01 实测快照为准，只建标准字段"
+    },
+    {
+      "code": "B10",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B10",
+      "statement": "快照与 官方图层字段规范 不一致时以实测快照为准（如 CJDCQ.JSMJ 为双精度）"
+    },
+    {
+      "code": "C1",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 C1",
+      "statement": "村级调查区几何来源为 T05 使用的三调提取图层（只读）"
+    },
+    {
+      "code": "C2",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 C2",
+      "statement": "合并结果拆为单部件，每块一条 CJDCQ 记录（飞地每块一条）"
+    },
+    {
+      "code": "C3",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 C3",
+      "statement": "ZLDWDM = 12 位行政村代码 + 0000000（长度 19）；ZLDWMC 由运行参数给出；不建乡镇未覆盖区记录"
+    },
+    {
+      "code": "C4",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 C4",
+      "statement": "CJDCQ.JSMJ = Shape_Area，不取整"
+    },
+    {
+      "code": "C5",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 C5",
+      "statement": "CJDCQ 的 CZLX、MSSM、BZ 一律留 NULL；CZLX 属哪一类为业务判断，脚本不猜"
+    },
+    {
+      "code": "C6",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 C6",
+      "statement": "CJDCQJX 按部件分段（飞地单独成线、不闭合）；JXLX=670500、JXXZ=600001；JXSM、BZ 留 NULL"
+    },
+    {
+      "code": "D1",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 D1",
+      "statement": "按快照新建全部七个要素类（三个要素数据集）；设施点层从只读来源库复制，未提供则留空并在报告注明"
+    },
+    {
+      "code": "D2",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 D2",
+      "statement": "固定 CGCS2000、高斯-克吕格、3 度带第 40 带；断言各输入一致，不一致即阻断；不做重投影"
+    },
+    {
+      "code": "D3",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 D3",
+      "statement": "T16 可在人工修改后重跑，每次输出到尚不存在的新库，从不原地修改"
+    },
+    {
+      "code": "T02-FO",
+      "kind": "FIELD_CONTRACT",
+      "reference": "工作底稿字段契约.json 各字段 finalOutputs",
+      "statement": "JQDLMC 只进 JQDLTB；GHDLMC/SSBJLX 只进 GHDLTB；GKBJLXMC 只进 GKBJ；规划调整与三个切分标识不进任何成果层"
+    },
+    {
+      "code": "R05CSV",
+      "kind": "RULES_CSV",
+      "reference": "福建省现行村庄规划图层字段规范",
+      "statement": "字段约束、值域范围表达式、要素代码及多部件/全覆盖几何规则"
+    },
+    {
+      "code": "R01",
+      "kind": "RULES_CSV",
+      "reference": "workflow_rules/质检检查项清单.csv",
+      "statement": "质检检查项与错误等级（3503 碎小图斑、3501 等）；仅用于对照报告口径，不改变清单 A7 的逐面口径"
+    },
+    {
+      "code": "R03",
+      "kind": "RULES_CSV",
+      "reference": "workflow_rules/规划地类代码表.csv",
+      "statement": "175 行地类名称↔代码一一对照"
+    },
+    {
+      "code": "R04",
+      "kind": "RULES_CSV",
+      "reference": "福建省现行管控边界分类代码值域口径",
+      "statement": "CodeType 为「管控边界类型」「界线类型」「界线性质」的值域与名称"
+    },
+    {
+      "code": "R02",
+      "kind": "RULES_CSV",
+      "reference": "福建省现行三调与规划地类统计口径",
+      "statement": "制表 SQL 用 INSTR(JQDLTB.BZ,'Z') 判城镇归属，故 JQDLTB.BZ 不得为 NULL"
+    },
+    {
+      "code": "SNAP",
+      "kind": "MEASURED_SNAPSHOT",
+      "reference": "标准图层结构快照.json",
+      "statement": "数据集归属、几何类型、字段顺序/名称/类型/长度/别名/可空性"
+    },
+    {
+      "code": "APX1-2",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1《福建省村庄规划数据库标准》第二节 数学基础",
+      "statement": "给出坐标系与投影、带法，未给带号"
+    },
+    {
+      "code": "APX1-4-T1",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 第四节 BSM 编制规则 / 附表 1",
+      "statement": "BSM 三层组成；附表 1 的 2 位图层代码（第二位可含字母）"
+    },
+    {
+      "code": "APX1-4-T2-N1",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 2 注 1",
+      "statement": "ZLDWDM 为行政村（社居委）代码 + 0000000，长度 19"
+    },
+    {
+      "code": "APX1-4-T2-N2",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 2 注 2",
+      "statement": "CZLX 值域为四类中文，具体归属属业务判断"
+    },
+    {
+      "code": "APX1-4-T4-N1",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 4 注 1",
+      "statement": "图斑编号以村为单位统一顺序编号（佐证 B2 不沿用三调 TBBH）"
+    },
+    {
+      "code": "APX1-4-T4-N3",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 4 注 3",
+      "statement": "权属/坐落代码归一为村级代码 + 0000000 —— 本资产对 JQDLTB 明知不执行，见 knownDeviations"
+    },
+    {
+      "code": "APX1-4-T4-N10",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 4 注 10",
+      "statement": "BZ 可用于标注城镇归属等（佐证 B3 沿用三调 BZ）"
+    },
+    {
+      "code": "APX1-4-T8-N3",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 8 注 3",
+      "statement": "SSBJLX 只有城镇归属两类（佐证 B7 空串视同 NULL）"
+    },
+    {
+      "code": "APX1-4-T3",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 3（村级调查区界线要素的字段组成）",
+      "statement": "界线要素的字段组成（BSM、YSDM、JXLX、JXXZ、JXSM、BZ），佐证 C6 的按部件分段与字段集合"
+    },
+    {
+      "code": "APX1-4-T18-19",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 18 / 附表 19（界线类型代码表 / 界线性质代码表）",
+      "statement": "界线类型与界线性质的代码表（村界 670500、已定界 600001 在其中），佐证 C6 的取值选择；不含界线要素的字段组成"
+    },
+    {
+      "code": "PLAN",
+      "kind": "EXECUTION_PLAN",
+      "reference": "现行设计约定（执行口径）",
+      "statement": "工具职责与门（F01–F08 / V01–V06 / T16 实为 S01–S05）、装载顺序、值归属哪个工具、超阈值停下报告"
+    },
+    {
+      "code": "D1R",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 D1 补充（设施点标准化）",
+      "statement": "设施点工作稿选入后 BSM 按 B1 重编号、YSDM 由脚本写入现行图层字段规范对应的要素代码；未提供工作稿则建空要素类并在报告中显式注明其 M 字段无法满足、不阻断；整库重跑时 BSM/TBBH 一律按装载后 OBJECTID 重新编号，不保证跨运行稳定"
+    },
+    {
+      "code": "APX1-4-T7",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 7（规划基础设施场地要素）",
+      "statement": "规划基础设施场地要素的字段组成（GHSSLXMC、GHSSLXDM、BZ）"
+    },
+    {
+      "code": "B1R-16",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 B1 补充（图层代码表 16 项）",
+      "statement": "BSM 第二段的图层代码表按附录 1 附表 1 登记全部 16 项，并逐项标注是否参与本包建库"
+    },
+    {
+      "code": "A1R-DERIV",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径 A1 衍生",
+      "statement": "设计中把面移出村域范围时 GHDLTB/GKBJ 并集会与 CJDCQ 不一致、质检 5111 可能报错；范围是否必须保持在村域内由用户在验收时把关。落实为不加阻断门：跨层差集仅提示（T16 S05，报告不阻断），合成验收 M4 必须通过"
+    },
+    {
+      "code": "PKA-2-4-1",
+      "kind": "PRIOR_ASSET",
+      "reference": "现行公开口径：三线互斥约定",
+      "statement": "三线任两同为「是」即报错阻断，T11 及后续正式 GKBJ 生成同样适用。属上一步完成度前提，不是输入数据质量门"
+    },
+    {
+      "code": "APX1-4-T22",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 22（设施类型值域）",
+      "statement": "设施类型值域为 01–28 与 99，不含 29；与 官方管控边界分类口径 的 30 行存在差异，见 rulesDataDiscrepancies#RD-01"
+    },
+    {
+      "code": "APX1-4-T4",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 4（基期地类图斑字段定义与注）",
+      "statement": "JQDLTB 字段定义；注 1（图斑编号以村为单位统一顺序编号）、注 3（权属/坐落代码归一）、注 10（BZ 用途）、KCXS 等字段的长度定义"
+    },
+    {
+      "code": "APX1-4-T5-T7",
+      "kind": "STANDARD_DOCUMENT",
+      "reference": "附录 1 附表 5 / 附表 7",
+      "statement": "公共设施场地与规划基础设施场地要素的字段组成（设施点两层的名称与代码字段来源）"
+    },
+    {
+      "code": "AGENTS-RULES-AUTHORITY",
+      "kind": "EXECUTION_PLAN",
+      "reference": "核心设计原则（规则以权威数据为准）",
+      "statement": "官方质检规则以官方公开标准 CSV 为唯一权威；发现差异记录并报用户，不修改官方公开标准，也不以资产覆盖权威数据"
+    },
+    {
+      "code": "PLAN-MANUAL",
+      "kind": "EXECUTION_PLAN",
+      "reference": "现行设计约定：ArcMap 手工等价原则",
+      "statement": "门必须对应手工操作：手工流程中存在对应操作、且手工会失败或会产出错误成果的才可阻断；手工根本不存在的比较与现象（碎面、跨容器面积变化、BSM/TBBH 跨次编号变化、空设施点层无法满足 M 字段、图层显示名、跨层并集差集）只进报告；手工用某工具能做出的结果照搬同一工具与同一参数，不另设更严的等价条件"
+    },
+    {
+      "code": "T04-THRESHOLD",
+      "kind": "PRIOR_ASSET",
+      "reference": "workflow_rules/三区三线切分标识契约.json 的 numericThreshold（已批准）",
+      "statement": "绝对差 ≤ 面积和 × 1e-8；相对差 ≤ 1e-8；几何检查按官方质检容差 0.001 米测量，差集几何为空；层内重叠 ≤ 并集面积 × 1e-8 且不得检出正面积重叠几何"
+    },
+    {
+      "code": "AGENTS-PRINCIPLES",
+      "kind": "EXECUTION_PLAN",
+      "reference": "核心设计原则（固化手工操作与人机协作边界）",
+      "statement": "只保留四类检查（操作前提、输出自检、安全保护、业务待决）；规则未定时交用户，不补造默认值"
+    },
+    {
+      "code": "AGENTS-BOTTOMLINE",
+      "kind": "EXECUTION_PLAN",
+      "reference": "核心安全原则（真实数据不外泄）",
+      "statement": "空间与表格数据内容、几何、坐标、属性值与统计不进仓库、会话与报告正文；真实路径不写入仓库文件"
+    },
+    {
+      "code": "R07",
+      "kind": "PRIOR_ASSET",
+      "reference": "workflow_rules/R07_管控分类规则.csv 与现行三线互斥约定",
+      "statement": "三线任两同为「是」即报错阻断；标识与 SSBJLX 的写入口径已由 T11 执行"
+    },
+    {
+      "code": "FAC-NO-PAIR-CHECK",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径（设施点校验边界）",
+      "statement": "设施点名称↔代码不做脚本检查，交质检软件；设施点字段原样装入（2026-10-11 现行口径）"
+    },
+    {
+      "code": "FAC-SINGLE-LAYER",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径（设施点单层与缺层建空）",
+      "statement": "设施点工作稿可只含一层；缺层按未提供建空要素类并入报告，两层都缺同样建空层不阻断（2026-10-11 现行口径）"
+    },
+    {
+      "code": "T14-NO-EMPTY-PRECHECK",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径（T14 几何预检边界）",
+      "statement": "T14 删除空几何/零面积预检：计数进报告事实、面积按 0 计入；标识值合法/SSBJLX 值域/GHDLMC/GKBJLXMC 非空检查保留并登记为操作前提（2026-10-11 现行口径）"
+    },
+    {
+      "code": "CRS-PARAM-EQUIV",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径（坐标系参数等价放行）",
+      "statement": "来源 factoryCode==0 且投影参数与 4528 逐项等价（1e-9 容差）时放行并记私有报告；其他不一致照旧阻断（2026-10-12 现行口径）"
+    },
+    {
+      "code": "T16-READ-FINAL",
+      "kind": "DECISION_LIST_ITEM",
+      "reference": "现行公开口径（T16 查表直读最终层）",
+      "statement": "T16 查表直读最终要素类中的输入字段，消除「最终 OID k 对应装载副本 OID k」的隐含依赖；非修复已发生错误（2026-10-12 现行口径）"
+    }
+  ],
+  "globalPolicies": [
+    {
+      "id": "GP-01-null-semantics",
+      "title": "NULL 与空串的取值口径",
+      "rules": [
+        {
+          "scope": "JQDLTB.BZ",
+          "rule": "来源为 NULL 时写空串 ''；含 'Z' 的原值原样保留",
+          "basis": [
+            "B3",
+            "R02",
+            "APX1-4-T4-N10"
+          ]
+        },
+        {
+          "scope": "GHDLTB.SSBJLX",
+          "rule": "融合键归一在前：来源 '' 与 NULL 一律按 NULL 处理；成果层只有 NULL 与 'Z'",
+          "basis": [
+            "B7",
+            "APX1-4-T8-N3"
+          ]
+        },
+        {
+          "scope": "GHDLTB.BZ、GKBJ.BZ",
+          "rule": "一律数据库 NULL，不写空串",
+          "basis": [
+            "B8"
+          ]
+        },
+        {
+          "scope": "CJDCQ.CZLX、CJDCQ.MSSM、CJDCQ.BZ、CJDCQJX.JXSM、CJDCQJX.BZ",
+          "rule": "一律数据库 NULL，不写空串",
+          "basis": [
+            "C5",
+            "C6"
+          ]
+        },
+        {
+          "scope": "GGJCSSD.BZ、GHGGJCSSD.BZ",
+          "rule": "一律数据库 NULL，不写空串，也不从来源搬运。官方图层字段规范 中这两字段的约束类为 `0`（既非 M 也非 O，含义未定义），本资产只登记这一事实，不对该约束类下判断",
+          "basis": [
+            "D1R",
+            "R05CSV"
+          ]
+        }
+      ],
+      "defaultRule": "本资产未特别指明的字段，不因方便而写空串代替 NULL",
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "GP-02-overflow",
+      "title": "长度、类型与不可空约束放不下时的处置",
+      "rule": "直传值超长、数值溢出（如超出短整型范围）或要向目标不可空字段写 NULL 时：不写入、不发布，整体阻断，报告列出字段名与条数",
+      "exceptions": [
+        "KCXS 由双精度变单精度的正常 float32 舍入不算溢出（比对方按 float32 舍入）"
+      ],
+      "appliesTo": [
+        "直传字段",
+        "派生字段"
+      ],
+      "basis": [
+        "B6"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "GP-03-single-part",
+      "title": "单部件口径",
+      "rule": "JQDLTB、GHDLTB、GKBJ、CJDCQ 四层的每个输出要素部件数必须为 1；出现多部件即按层拆开（CJDCQ 的拆分按部件各建记录）",
+      "notAppliedTo": [
+        "CJDCQJX（线要素，逐部件各一条线）"
+      ],
+      "notAppliedToNote": "CJDCQJX 的单部件要求由 C6「每个村域部件一条线」满足（一条线一个部件）；notAppliedTo 仅指该层不做「拆多部件」这个动作，不是说它允许多部件",
+      "basis": [
+        "A5",
+        "C2",
+        "R05CSV"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "GP-04-sliver-report-only",
+      "title": "碎面只报告不消除",
+      "thresholds": [
+        {
+          "metric": "polygonArea",
+          "lessThan": 1,
+          "unit": "m2",
+          "checkItemRef": "3503"
+        },
+        {
+          "metric": "polygonArea",
+          "lessThan": 16,
+          "unit": "m2",
+          "checkItemRef": "3501"
+        }
+      ],
+      "layers": [
+        "GHDLTB",
+        "GKBJ"
+      ],
+      "action": "REPORT_ONLY",
+      "report": "只在 T14 报告（F08）中按层列出面数及定位（<1m²、<16m²），供用户在 ArcMap 处理后重跑；仅提示不阻断",
+      "noDataChange": true,
+      "basis": [
+        "A7"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "GP-05-area-timing",
+      "title": "面积的计算时点与口径",
+      "rule": "面积字段一律在要素装载进最终库之后，取最终库中该要素的 Shape_Area（平面面积）；不做 round(2)，不做取舍",
+      "reason": "换容器（GDB→MDB）可能改变 Shape_Area，装载前算出的值不是最终库里的值",
+      "toleranceRef": "见 crossLayerConsistency#XL-04（同容器 GDB 内的守恒阈值，basisCatalog#T04-THRESHOLD）与 #XL-05（跨容器面积变化只报告）",
+      "affectedFields": [
+        "GHDLTB.GHDLMJ",
+        "GKBJ.MJ",
+        "CJDCQ.JSMJ"
+      ],
+      "knownDeviationRef": "KD-02",
+      "basis": [
+        "B9-3",
+        "C4"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "GP-06-identifier-timing",
+      "title": "编号的计算时点",
+      "rule": "BSM 与 TBBH 以装载进最终库后的 OBJECTID 为基准；因此装载顺序即编号顺序，必须确定且可复现，各层序号独立从 1 起算",
+      "basis": [
+        "B1",
+        "B2"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "GP-07-loading-validation",
+      "title": "运行时加载校验",
+      "action": "LOAD_FAIL",
+      "exitCode": 2,
+      "workerStartAllowed": false,
+      "checks": [
+        {
+          "id": "LV-01",
+          "check": "文件可解析、schemaVersion 与 assetId 与本工具预期一致、ruleVersion 存在",
+          "onFailure": "LOAD_FAIL"
+        },
+        {
+          "id": "LV-02",
+          "check": "缺项：顶层必需键、candidateDatabase 声明的每个要素数据集/要素类在 layers 中都有条目；每个条目声明的每个字段都有规则",
+          "onFailure": "LOAD_FAIL"
+        },
+        {
+          "id": "LV-03",
+          "check": "重复定义：只管同一要素类内——要素类名重复、同一层内字段名重复、图层代码值重复。跨层同名字段来源类型不同不算重复（如 ZLDWDM 在 JQDLTB 为 PASSTHROUGH、在 CJDCQ 为 DERIVED；ZLDWMC 在 JQDLTB 直传、在 CJDCQ 为 PARAMETER；BZ 在 JQDLTB 直传、其余六层为 NULL）",
+          "onFailure": "LOAD_FAIL"
+        },
+        {
+          "id": "LV-04",
+          "check": "未知字段：层内字段名不在 T01 快照该要素类的字段集合中（GIS 自动字段另按快照自动字段集合校验）；同时逐字段比对资产声明的 rules05Constraint 与现行图层字段规范的约束类别，不一致即视为规则漂移",
+          "onFailure": "LOAD_FAIL"
+        },
+        {
+          "id": "LV-05",
+          "check": "引用不存在的代码：YSDM 常量须等于现行图层字段规范对应图层的要素代码；界线类型（JXLX=670500）、界线性质（JXXZ=600001）须能在现行管控边界分类口径对应代码分类中查到且名称一致。图层代码不在该代码值域分类中，其核对由 LV-10 承担",
+          "onFailure": "LOAD_FAIL"
+        },
+        {
+          "id": "LV-06",
+          "check": "名称↔代码对照声明完整：每个 nameToCode 查找项声明了 csv、matchColumn、valueColumn、可选 filterColumn/filterValue 与 matchMode（加载器只接受 EXACT 与 EXACT_PAIR，2026-10-12 按代码事实写明），这些列名真实存在于该 CSV，声明了 expectedRowCount 时与实际行数一致（设施点成对对照项已按 FAC-NO-PAIR-CHECK 删除）",
+          "onFailure": "LOAD_FAIL"
+        },
+        {
+          "id": "LV-07",
+          "check": "引用完整性：融合键字段、requiredInputFields、直传来源字段都在本层字段表中且 tool 一致；每条规则的 basis 都在 basisCatalog 中",
+          "onFailure": "LOAD_FAIL"
+        },
+        {
+          "id": "LV-08",
+          "check": "枚举取值：sourceType、tool、action 只取 vocabularies 中的值；derivedField 用到的派生表达式类型在已知集合内",
+          "onFailure": "LOAD_FAIL"
+        },
+        {
+          "id": "LV-09",
+          "check": "常量位数与字符集：BSM 各段位数、图层代码 2 位、TBBH 8 位、村级代码 12 位数字、ZLDWDM 后缀 7 位 0 与总长 19",
+          "onFailure": "LOAD_FAIL"
+        },
+        {
+          "id": "LV-10",
+          "check": "图层代码表核对（承接 LV-05 移交的职责）：登记 16 项、图层代码值唯一、全部匹配 formatPattern；每项的要素代码与 rules05Constraint 须与现行图层字段规范中要素类定义行的要素代码及约束类别逐项一致",
+          "onFailure": "LOAD_FAIL"
+        },
+        {
+          "id": "LV-11",
+          "check": "设施点字段处置一致性：官方图层字段规范 的 SSLXDM/GHSSLXDM 值域列可解析（仅可用性确认，不做业务判断）；GP-09.s06Evaluation.skipFields 须登记设施点 BZ 与名称字段的跳过项——成果库不评估这些字段的 官方图层字段规范 约束，由质检软件把关",
+          "onFailure": "LOAD_FAIL"
+        }
+      ],
+      "notCheckedAtLoad": [
+        "源图层坐标系与 D2 固定值是否一致（属运行前提预检，在 worker 内发现，退出码 3；CRS-PARAM-EQUIV 等价放行见 candidateDatabase.spatialReference.inputConsistency）",
+        "设施点名称与代码是否成对存在（按 FAC-NO-PAIR-CHECK：不由脚本校验，交质检软件）"
+      ],
+      "basis": [
+        "PLAN"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "GP-08-no-input-quality-gate",
+      "title": "不加输入数据质量门",
+      "rule": "不对输入做几何有效性、自重叠、坐标系质量等预检；只断言坐标系与固定值一致或按参数等价（D2、CRS-PARAM-EQUIV）。结果正确却被拦下视为脚本缺陷",
+      "exemptions": [
+        {
+          "item": "三个切分标识（永久基本农田/生态红线/城镇开发边界）中任两同为「是」即报错阻断",
+          "class": "上一步完成度前提，不是输入数据质量门",
+          "where": [
+            "layers.GHDLTB.preconditions#PC-GHDLTB-03",
+            "layers.GKBJ.preconditions#PC-GKBJ-03"
+          ],
+          "basis": [
+            "PKA-2-4-1"
+          ],
+          "note": "该拦截对 T11 及后续正式 GKBJ 生成同样适用；它防的是人工改动三线标识，不是数据脏"
+        },
+        {
+          "item": "T14 对融合输入的前提确认：标识值合法（切分标识取值域内）、SSBJLX 值域、GHDLMC/GKBJLXMC 逐要素非空",
+          "class": "上一步完成度前提（操作前提），不是输入数据质量门",
+          "where": [
+            "scripts/arcpy_t14_dissolve_layers.py（T14 worker 融合前检查）"
+          ],
+          "basis": [
+            "R07",
+            "T14-NO-EMPTY-PRECHECK"
+          ],
+          "note": "上游 T11 应已产出合法值，这里确认「上一步已完成」（按 T14-NO-EMPTY-PRECHECK 登记类别；同批删除的空几何/零面积预检属几何预检，按 GP-08 主规则不保留）"
+        }
+      ],
+      "basis": [
+        "PLAN",
+        "AGENTS-PRINCIPLES",
+        "PKA-2-4-1"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "GP-09-facility-standardization",
+      "title": "设施点两层的标准化口径",
+      "scope": [
+        "GGJCSSD",
+        "GHGGJCSSD"
+      ],
+      "geometryOrigin": "HUMAN_DRAFT",
+      "standardizedBy": "T16",
+      "rules": [
+        {
+          "id": "GP-09-1",
+          "rule": "设施点工作稿选入后，设施点要素按标准结构装载：几何取工作稿，`BSM` 按 B1 重编号（12 位村级代码 + 2 位图层代码 22/33 + 6 位 OBJECTID 序号），`YSDM` 由脚本写入现行图层字段规范对应的要素代码，`BZ` 留 NULL",
+          "basis": [
+            "D1R",
+            "B1",
+            "B9-1"
+          ]
+        },
+        {
+          "id": "GP-09-2",
+          "rule": "设施点名称与代码字段原样装入，脚本不做成对校验、值域检查或改写（FAC-NO-PAIR-CHECK：设施点层由人工制作，名称与代码是否匹配由质检软件判断）；值放不进字段长度时 MDB 写入本身会报错（与手工一致），不加预扫描",
+          "basis": [
+            "FAC-NO-PAIR-CHECK",
+            "D1R"
+          ]
+        },
+        {
+          "id": "GP-09-3",
+          "rule": "现行图层字段规范的 SSLXMC/GHSSLXMC 名称值域不启用（FAC-NO-PAIR-CHECK，见 RD-02）；名称值域与代码值域表的尾随空格差异见 RD-08，只作登记、不改动原始口径",
+          "basis": [
+            "FAC-NO-PAIR-CHECK",
+            "R05CSV"
+          ]
+        },
+        {
+          "id": "GP-09-4",
+          "rule": "长度或类型放不下时按 GP-02 整体阻断",
+          "basis": [
+            "B6"
+          ]
+        }
+      ],
+      "whenNoDraftProvided": {
+        "action": "CREATE_EMPTY_FEATURE_CLASS",
+        "blocking": false,
+        "reportMustState": "该层未生成，其 M 字段（BSM、YSDM、类型名称、类型代码）无法满足；工作稿只含一层时，缺的一层按未提供处理并同样列入 emptyFacilityLayers",
+        "otherFiveLayersUnaffected": true,
+        "rationale": "产品上允许先留空设施点层，先把其他数据标准化并送检，之后再补画并重跑；缺源不是输入数据质量问题，不构成阻断理由。这是 D1 裁决的延伸",
+        "basis": [
+          "D1R",
+          "D1",
+          "AGENTS-PRINCIPLES",
+          "FAC-SINGLE-LAYER"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      "s06Evaluation": {
+        "appliesToGeneratedFieldsOnly": true,
+        "skipFields": [
+          {
+            "layer": "GGJCSSD",
+            "field": "BZ",
+            "reason": "官方图层字段规范 约束类为 `0`，含义未定义，不下判断；报告中注明已跳过"
+          },
+          {
+            "layer": "GHGGJCSSD",
+            "field": "BZ",
+            "reason": "同上"
+          },
+          {
+            "layer": "GGJCSSD",
+            "field": "SSLXMC",
+            "reason": "官方图层字段规范 名称值域已定稿不启用，成果库不评估该字段，由质检软件把关"
+          },
+          {
+            "layer": "GHGGJCSSD",
+            "field": "GHSSLXMC",
+            "reason": "官方图层字段规范 名称值域已定稿不启用，成果库不评估该字段，由质检软件把关"
+          }
+        ]
+      },
+      "basis": [
+        "D1R",
+        "D1",
+        "R04",
+        "R05CSV"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "GP-10-identifier-stability",
+      "title": "编号不保证跨运行稳定",
+      "rule": "整库重跑（含从旧候选库搬运其他五层并重新选入设施点工作稿的情形）时，BSM 与 TBBH 一律按装载后 OBJECTID 重新编号，不试图保持与上一版产物一致",
+      "reason": "稳定编号需要额外的跨库持久化状态（旧 BSM 与要素的对应关系），复杂度与收益不匹配",
+      "implication": "不得以 BSM/TBBH 作为跨版本要素引用；需要引用时按几何与属性定位",
+      "ref": [
+        "identifierRules.BSM.stability",
+        "identifierRules.TBBH.stability"
+      ],
+      "basis": [
+        "D1R",
+        "B1",
+        "B2",
+        "D3"
+      ],
+      "confirmedDate": "2026-10-06"
+    }
+  ],
+  "nameMatchRuling": {
+    "matchMode": "EXACT",
+    "trimWhitespace": false,
+    "caseSensitive": true,
+    "appliesTo": [
+      "规划地类代码表（workflow_rules/规划地类代码表.csv） 名称查表（JQDLBM、GHDLBM）",
+      "官方管控边界分类口径 名称查表（GKBJLXDM、设施类型名称↔代码）"
+    ],
+    "note": "名称对 规划地类代码表（workflow_rules/规划地类代码表.csv）、官方管控边界分类口径 查表时精确匹配、不去首尾空白：两边都不裁剪、不折叠空白、不做模糊或拼音匹配；查不到即阻断并列出（与 B9-2 同一动作）",
+    "decidedBy": "现行公开口径默认值",
+    "basis": [
+      "B9-2",
+      "D1R"
+    ],
+    "confirmedDate": "2026-10-06"
+  },
+  "codeTables": {
+    "layerCodes": {
+      "usedBy": [
+        "identifierRules.BSM"
+      ],
+      "width": 2,
+      "allowAlphanumeric": true,
+      "caseSensitive": true,
+      "formatPattern": "^[0-9A-Z]{2}$",
+      "registrationScope": "附录 1 附表 1 的全部 16 项，逐项登记并标注是否参与本包建库；格式事实（第二位可含字母）由完整表支撑，不再需要挑单个反例",
+      "registrationBasis": [
+        "B1R-16"
+      ],
+      "source": {
+        "kind": "STANDARD_DOCUMENT",
+        "basis": [
+          "B1",
+          "B1R-16",
+          "APX1-4-T1"
+        ],
+        "reference": "附录 1《福建省村庄规划数据库标准》第四节 BSM 编制规则 / 附表 1"
+      },
+      "fieldsMeaning": {
+        "featureCode": "该要素类的要素代码，与现行图层字段规范一致（加载时比对）",
+        "code": "BSM 第二段的 2 位图层代码",
+        "rules05Constraint": "现行图层字段规范中该要素类定义的约束类别（登记用，加载时比对漂移）",
+        "participatesInThisPackage": "该要素类是否在 T01 快照的七个要素类中、是否由本包建库"
+      },
+      "entries": [
+        {
+          "layer": "CJDCQ",
+          "featureCode": "1000600400",
+          "code": "11",
+          "participatesInThisPackage": true,
+          "generatedByScript": true
+        },
+        {
+          "layer": "CJDCQJX",
+          "featureCode": "1000600500",
+          "code": "12",
+          "participatesInThisPackage": true,
+          "generatedByScript": true
+        },
+        {
+          "layer": "CJDCQZJ",
+          "featureCode": "1000600800",
+          "code": "13",
+          "participatesInThisPackage": false,
+          "generatedByScript": false,
+          "note": "官方图层字段规范 声明了该要素类，但 T01 实测库中不存在，不建库"
+        },
+        {
+          "layer": "JQDLTB",
+          "featureCode": "2003010100",
+          "code": "21",
+          "participatesInThisPackage": true,
+          "generatedByScript": true
+        },
+        {
+          "layer": "GGJCSSD",
+          "featureCode": "2003010800",
+          "code": "22",
+          "participatesInThisPackage": true,
+          "generatedByScript": true,
+          "note": "设施点层：几何来自人工工作稿，BSM/YSDM 由脚本标准化写入"
+        },
+        {
+          "layer": "DLMCZJ",
+          "featureCode": "2003010900",
+          "code": "23",
+          "participatesInThisPackage": false,
+          "generatedByScript": false,
+          "note": "官方图层字段规范 声明了该要素类，但 T01 实测库中不存在，不建库"
+        },
+        {
+          "layer": "GHDLTB",
+          "featureCode": "2003020210",
+          "code": "31",
+          "participatesInThisPackage": true,
+          "generatedByScript": true
+        },
+        {
+          "layer": "GKBJ",
+          "featureCode": "2003020710",
+          "code": "32",
+          "participatesInThisPackage": true,
+          "generatedByScript": true
+        },
+        {
+          "layer": "GHGGJCSSD",
+          "featureCode": "2003020810",
+          "code": "33",
+          "participatesInThisPackage": true,
+          "generatedByScript": true,
+          "note": "设施点层：几何来自人工工作稿，BSM/YSDM 由脚本标准化写入"
+        },
+        {
+          "layer": "YJJBNTCBQ",
+          "featureCode": "2003020550",
+          "code": "34",
+          "participatesInThisPackage": false,
+          "generatedByScript": false,
+          "note": "官方图层字段规范 声明了该要素类，但 T01 实测库中不存在，不建库"
+        },
+        {
+          "layer": "LSWHBHQ",
+          "featureCode": "2003020910",
+          "code": "35",
+          "participatesInThisPackage": false,
+          "generatedByScript": false,
+          "note": "同上"
+        },
+        {
+          "layer": "GHJSYDBJ",
+          "featureCode": "2003020230",
+          "code": "36",
+          "participatesInThisPackage": false,
+          "generatedByScript": false,
+          "note": "同上"
+        },
+        {
+          "layer": "MZZDXM",
+          "featureCode": "2003020610",
+          "code": "37",
+          "participatesInThisPackage": false,
+          "generatedByScript": false,
+          "note": "同上"
+        },
+        {
+          "layer": "XZZDXM",
+          "featureCode": "2003020630",
+          "code": "38",
+          "participatesInThisPackage": false,
+          "generatedByScript": false,
+          "note": "同上"
+        },
+        {
+          "layer": "DZZDXM",
+          "featureCode": "2003020650",
+          "code": "39",
+          "participatesInThisPackage": false,
+          "generatedByScript": false,
+          "note": "同上"
+        },
+        {
+          "layer": "QT",
+          "featureCode": "2003020990",
+          "code": "3A",
+          "participatesInThisPackage": false,
+          "generatedByScript": false,
+          "note": "第二位含字母的要素类；官方图层字段规范 声明了该要素类但 T01 实测库中不存在，不建库"
+        }
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    "constants": [
+      {
+        "id": "CN-JXLX",
+        "layer": "CJDCQJX",
+        "field": "JXLX",
+        "value": "670500",
+        "valueName": "村界",
+        "verifyAgainst": {
+          "csv": "福建省现行管控边界分类代码值域口径",
+          "codeType": "界线类型",
+          "match": "CodeValue"
+        },
+        "basis": [
+          "C6",
+          "R04"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "id": "CN-JXXZ",
+        "layer": "CJDCQJX",
+        "field": "JXXZ",
+        "value": "600001",
+        "valueName": "已定界",
+        "verifyAgainst": {
+          "csv": "福建省现行管控边界分类代码值域口径",
+          "codeType": "界线性质",
+          "match": "CodeValue"
+        },
+        "basis": [
+          "C6",
+          "R04"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "id": "CN-ZLDWDM-SUFFIX",
+        "layer": "CJDCQ",
+        "field": "ZLDWDM",
+        "value": "0000000",
+        "type": "suffix",
+        "totalLength": 19,
+        "basis": [
+          "C3",
+          "APX1-4-T2-N1"
+        ],
+        "confirmedDate": "2026-10-06"
+      }
+    ],
+    "nameToCodeLookups": [
+      {
+        "id": "LNK-JQDLBM",
+        "target": "JQDLTB.JQDLBM",
+        "input": "JQDLTB.JQDLMC",
+        "matchMode": "EXACT",
+        "caseSensitive": true,
+        "trimWhitespace": false,
+        "csv": {
+          "path": "workflow_rules/规划地类代码表.csv",
+          "matchColumn": "name",
+          "valueColumn": "code"
+        },
+        "expectedRowCount": 175,
+        "onNotFound": "LIST_AND_BLOCK",
+        "onDuplicateMatch": "LOAD_FAIL",
+        "matchRulingRef": "nameMatchRuling",
+        "tool": "T16",
+        "basis": [
+          "B9-2",
+          "R03"
+        ],
+        "confirmedDate": "2026-10-06",
+        "table": "codes03"
+      },
+      {
+        "id": "LNK-GHDLBM",
+        "target": "GHDLTB.GHDLBM",
+        "input": "GHDLTB.GHDLMC",
+        "matchMode": "EXACT",
+        "caseSensitive": true,
+        "trimWhitespace": false,
+        "csv": {
+          "path": "workflow_rules/规划地类代码表.csv",
+          "matchColumn": "name",
+          "valueColumn": "code"
+        },
+        "expectedRowCount": 175,
+        "onNotFound": "LIST_AND_BLOCK",
+        "onDuplicateMatch": "LOAD_FAIL",
+        "matchRulingRef": "nameMatchRuling",
+        "tool": "T16",
+        "basis": [
+          "B9-2",
+          "R03"
+        ],
+        "confirmedDate": "2026-10-06",
+        "table": "codes03"
+      },
+      {
+        "id": "LNK-GKBJLXDM",
+        "target": "GKBJ.GKBJLXDM",
+        "input": "GKBJ.GKBJLXMC",
+        "matchMode": "EXACT",
+        "caseSensitive": true,
+        "trimWhitespace": false,
+        "onNotFound": "LIST_AND_BLOCK",
+        "onDuplicateMatch": "LOAD_FAIL",
+        "matchRulingRef": "nameMatchRuling",
+        "tool": "T16",
+        "note": "不复制 官方管控边界分类口径 的 8 行管控边界类型对照表；查找与唯一性由 CSV 决定。GKBJLXMC 的合法名称集合另由 官方图层字段规范 的范围表达式约束",
+        "basis": [
+          "B9-2",
+          "R04"
+        ],
+        "confirmedDate": "2026-10-06",
+        "table": "gkbjlx",
+        "enum": "GKBJLX"
+      }
+    ],
+    "rulesDataDiscrepancies": [
+      {
+        "id": "RD-01",
+        "title": "官方管控边界分类口径「设施类型」多出一行 29 防护绿地，附表 22 与 官方图层字段规范 值域均无",
+        "facts": [
+          "官方管控边界分类口径 的「设施类型」共 30 行，取值 01–29 与 99，含 `29 防护绿地`",
+          "官方图层字段规范 的 GGJCSSD.SSLXDM 与 GHGGJCSSD.GHSSLXDM 值域为 01–28 与 99，不含 29",
+          "附录 1 附表 22 为 01–28 与 99，不含 29"
+        ],
+        "ruling": "直接当作没有这个设施类型：29 防护绿地视为不存在",
+        "assetHandling": "有效设施类型集合取 官方管控边界分类口径 与 官方图层字段规范 值域的交集（01–28、99）；`29` 查不到即阻断并列出，与其他查不到的情形同一条路径、同一动作。按 FAC-NO-PAIR-CHECK，设施点名称↔代码与值域均不由脚本校验，本差异只登记事实、脚本已不消费",
+        "actionWhenEncountered": "NOT_APPLICABLE（已停用校验，仅记录事实）",
+        "exitCode": 2,
+        "scope": "仅适用于 GGJCSSD.SSLXMC/SSLXDM 与 GHGGJCSSD.GHSSLXMC/GHSSLXDM 的名称↔代码校验；不改变 官方管控边界分类口径 的 30 行内容",
+        "modifyRules": false,
+        "pendingReportToVendor": "保留差异登记，以最新公开标准与官方质检口径为准",
+        "basis": [
+          "D1R",
+          "R04",
+          "R05CSV",
+          "APX1-4-T22",
+          "AGENTS-RULES-AUTHORITY"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "id": "RD-02",
+        "title": "官方图层字段规范 的 SSLXMC / GHSSLXMC 值域列（已定稿：不启用）",
+        "facts": [
+          "现行图层字段规范中 `GGJCSSD.SSLXMC` 与 `GHGGJCSSD.GHSSLXMC` 曾存在历史字符编码差异",
+          "对应值域说明已核对明文，脚本按策略不启用该名称值域",
+          "按 FAC-NO-PAIR-CHECK：设施点名称↔代码不由脚本校验，本值域不启用"
+        ],
+        "assetHandling": "已定稿不启用：设施点名称与代码字段由脚本原样装入、不解析该值域列，由质检软件判断；脚本不据此阻断或改写",
+        "actionWhenEncountered": "NOT_APPLICABLE（已定稿不启用，只记录事实）",
+        "modifyRules": false,
+        "reportTo": "用户",
+        "basis": [
+          "R05CSV",
+          "R04",
+          "AGENTS-RULES-AUTHORITY"
+        ],
+        "confirmedDate": "2026-10-06",
+        "ruling": "不启用 官方图层字段规范 名称值域（FAC-NO-PAIR-CHECK）"
+      },
+      {
+        "id": "RD-03",
+        "title": "官方管控边界分类口径「界线类型」只有 11 项，缺附录 1 附表 18 的 670900 其他",
+        "facts": [
+          "官方管控边界分类口径 的「界线类型」11 项：250200、250201、250202、250203、620200、630200、640200、650200、660200、670402、670500",
+          "附录 1 附表 18 为 12 项，多出 `670900 其他`",
+          "官方图层字段规范 的 JXLX 值域表达式含 12 项（含 670900）"
+        ],
+        "assetHandling": "本包 CJDCQJX 的 JXLX 只用 `670500`（村界），不受影响；仅登记，不为本差异新增任何规则或取值",
+        "actionWhenEncountered": "NOT_APPLICABLE（记录事实，不阻断）",
+        "modifyRules": false,
+        "basis": [
+          "R04",
+          "R05CSV",
+          "APX1-4-T18-19",
+          "AGENTS-RULES-AUTHORITY"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "id": "RD-04",
+        "title": "快照与 官方图层字段规范 的长度/精度差异分布在 4 个要素类共 8 个字段，不止 CJDCQ.JSMJ",
+        "facts": [
+          "CJDCQ.JSMJ（官方图层字段规范 15,2 ↔ 快照 8）",
+          "GHDLTB.GHDLMJ（15,2 ↔ 8）",
+          "GKBJ.MJ（15,2 ↔ 8）",
+          "JQDLTB.TBMJ、TBDLMJ、KCMJ（均 15,2 ↔ 8）、KCXS（6,4 ↔ 4）、SJNF（4 ↔ 2）"
+        ],
+        "assetHandling": "清单 B10 已裁定以实测快照为准，资产 candidateDatabase.structureContract.differencePrecedence 覆盖全部这类差异；仅登记",
+        "actionWhenEncountered": "NOT_APPLICABLE（记录事实，不阻断）",
+        "modifyRules": false,
+        "basis": [
+          "B10",
+          "R05CSV",
+          "SNAP",
+          "AGENTS-RULES-AUTHORITY"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "id": "RD-05",
+        "title": "附录 1 附表 5 / 附表 7 中设施点 BZ 的约束为 O，官方图层字段规范 写 0",
+        "facts": [
+          "附录 1 附表 5/附表 7：设施点 BZ 约束 O",
+          "现行图层字段规范：GGJCSSD.BZ 与 GHGGJCSSD.BZ 的约束类为 0，且无值域表达式"
+        ],
+        "assetHandling": "设施点 BZ 一律留 NULL；`0` 的含义未定义，资产只登记该事实、不对该约束下判断，S06 跳过并在报告注明",
+        "actionWhenEncountered": "NOT_APPLICABLE（记录事实，不阻断）",
+        "modifyRules": false,
+        "basis": [
+          "R05CSV",
+          "APX1-4-T5-T7",
+          "AGENTS-RULES-AUTHORITY"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "id": "RD-06",
+        "title": "JQDLTB.KCXS 的长度三处不同",
+        "facts": [
+          "附录 1 附表 4：7",
+          "官方图层字段规范：6",
+          "T01 快照实测：4"
+        ],
+        "assetHandling": "字段长度走快照（B10），无功能影响（KCXS 为直传字段、float32 舍入比较）；仅登记",
+        "actionWhenEncountered": "NOT_APPLICABLE（记录事实，不阻断）",
+        "modifyRules": false,
+        "basis": [
+          "B10",
+          "R05CSV",
+          "SNAP",
+          "APX1-4-T4",
+          "AGENTS-RULES-AUTHORITY"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "id": "RD-07",
+        "title": "官方质检检查项清单（检查项 3503）是求和口径，而清单 A7 与资产按逐面口径报告",
+        "facts": [
+          "官方质检检查项清单（workflow_rules/质检检查项清单.csv）检查项 3503 原文：「面层是否存在小于1m2的碎片多边形且小于1平米的碎面之和小于1平米。」（求和口径）",
+          "清单 A7 与本资产 GP-04：按层列出小于 1m²、小于 16m² 的面数及定位（逐面口径）"
+        ],
+        "assetHandling": "资产遵循清单 A7 的逐面口径，不改写为求和口径、也不新增汇总口径规则；差异登记，不改官方公开标准",
+        "actionWhenEncountered": "NOT_APPLICABLE（记录事实，不阻断）",
+        "modifyRules": false,
+        "basis": [
+          "A7",
+          "R01",
+          "AGENTS-RULES-AUTHORITY"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "id": "RD-08",
+        "title": "官方图层字段规范 设施点名称值域含尾随空格，官方管控边界分类口径 不带",
+        "facts": [
+          "官方图层字段规范 的 GGJCSSD.SSLXMC 与 GHGGJCSSD.GHSSLXMC 值域中，'公共厕所 '（3 处）与 '村邮站 ' 带尾随空格；官方管控边界分类口径「设施类型」的对应 CodeName 不带空格",
+          "原始口径文本中即存在尾随空格差异，本资产保持原样登记、不做改写"
+        ],
+        "ruling": "只作差异登记，不自行改写公开标准口径",
+        "assetHandling": "仅登记差异，不自行改写公开标准口径（AGENTS-RULES-AUTHORITY）。按 FAC-NO-PAIR-CHECK，脚本不消费设施点名称值域，该空格不影响脚本行为",
+        "actionWhenEncountered": "NOT_APPLICABLE（记录事实，不阻断）",
+        "modifyRules": false,
+        "reportTo": "留档备查，以最新公开标准口径为准",
+        "basis": [
+          "R04",
+          "R05CSV",
+          "AGENTS-RULES-AUTHORITY",
+          "FAC-NO-PAIR-CHECK"
+        ],
+        "confirmedDate": "2026-10-11"
+      }
+    ],
+    "enums": {
+      "GKBJLX": [
+        {
+          "code": "0101",
+          "name": "一般生态空间"
+        },
+        {
+          "code": "0102",
+          "name": "生态保护红线"
+        },
+        {
+          "code": "0201",
+          "name": "一般农业空间"
+        },
+        {
+          "code": "0202",
+          "name": "永久基本农田"
+        },
+        {
+          "code": "0301",
+          "name": "村庄集中建设区"
+        },
+        {
+          "code": "0302",
+          "name": "村庄弹性发展区"
+        },
+        {
+          "code": "0400",
+          "name": "城镇空间"
+        },
+        {
+          "code": "0900",
+          "name": "其他"
+        }
+      ],
+      "JXLX": [
+        {
+          "code": "250200",
+          "name": "海岸线"
+        },
+        {
+          "code": "250201",
+          "name": "大潮平均高潮线"
+        },
+        {
+          "code": "250202",
+          "name": "零米等深线"
+        },
+        {
+          "code": "250203",
+          "name": "江河入海口陆海分界线"
+        },
+        {
+          "code": "620200",
+          "name": "国界"
+        },
+        {
+          "code": "630200",
+          "name": "省、自治区、直辖市界"
+        },
+        {
+          "code": "640200",
+          "name": "地区、自治州、地级市界"
+        },
+        {
+          "code": "650200",
+          "name": "县、区、旗、县级市界"
+        },
+        {
+          "code": "660200",
+          "name": "街道、乡、（镇）界"
+        },
+        {
+          "code": "670402",
+          "name": "开发区、保税区界"
+        },
+        {
+          "code": "670500",
+          "name": "村界"
+        }
+      ],
+      "JXXZ": [
+        {
+          "code": "600001",
+          "name": "已定界"
+        },
+        {
+          "code": "600002",
+          "name": "未定界"
+        },
+        {
+          "code": "600003",
+          "name": "争议界"
+        },
+        {
+          "code": "600004",
+          "name": "工作界"
+        },
+        {
+          "code": "600009",
+          "name": "其他"
+        }
+      ]
+    }
+  },
+  "identifierRules": {
+    "BSM": {
+      "appliesTo": [
+        "CJDCQ",
+        "CJDCQJX",
+        "JQDLTB",
+        "GHDLTB",
+        "GKBJ",
+        "GGJCSSD",
+        "GHGGJCSSD"
+      ],
+      "totalLength": 20,
+      "format": "{villageCode12}{layerCode2}{sequence6}",
+      "segments": [
+        {
+          "name": "villageCode12",
+          "width": 12,
+          "pattern": "^[0-9]{12}$",
+          "sourceType": "PARAMETER",
+          "producedBy": "T15",
+          "derivation": "三调来源图层 ZLDWDM 的前 12 位；该前 12 位在整个来源图层中必须唯一，不唯一即阻断交人工",
+          "placeholderExample": "XXXXXXXXXXXX",
+          "uniquenessRequired": true,
+          "propagatedTo": "T16 运行参数",
+          "basis": [
+            "B1",
+            "C3"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "layerCode2",
+          "width": 2,
+          "pattern": "^[0-9A-Z]{2}$",
+          "sourceType": "DERIVED",
+          "producedBy": "T16",
+          "derivation": "按本层要素类名在 codeTables.layerCodes 中查得",
+          "basis": [
+            "B1",
+            "APX1-4-T1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "sequence6",
+          "width": 6,
+          "pattern": "^[0-9]{6}$",
+          "range": [
+            "000001",
+            "999999"
+          ],
+          "sourceType": "DERIVED",
+          "producedBy": "T16",
+          "derivation": "str(装载后该要素的 OBJECTID).zfill(6)",
+          "perLayerIndependentFrom": 1,
+          "basis": [
+            "B1"
+          ],
+          "confirmedDate": "2026-10-06"
+        }
+      ],
+      "renumberedForAllGeneratedLayers": true,
+      "thirdSurveyValueReused": false,
+      "uniquenessScope": "LAYER",
+      "uniquenessBasis": "官方图层字段规范 中 BSM 的 FIELD_UNIQUE=1 按层内唯一理解",
+      "renumberAfterMultipartExplode": "多部件拆开后按装载后 OBJECTID 重新编号，仍层内唯一",
+      "stability": {
+        "stableAcrossRuns": false,
+        "policy": "每次运行一律按装载后的 OBJECTID 重新编号，不试图与上一版产物保持一致",
+        "appliesToRuns": [
+          "首次建库",
+          "对人工修改后的图层重跑",
+          "整库重跑（从旧候选库搬运其他五层并重新选入设施点工作稿）"
+        ],
+        "reason": "稳定编号需要额外的跨库持久化状态（如旧 BSM↔要素的对应表），复杂度与收益不匹配；本包所有编号都由装载顺序决定，可复现即可追溯",
+        "consumerNote": "跨版本引用上一版 BSM 的用法不受支持；需要引用时应按几何与属性定位，而不是按 BSM",
+        "basis": [
+          "D1R",
+          "B1",
+          "D3"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      "basis": [
+        "B1",
+        "A5",
+        "R05CSV"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    "TBBH": {
+      "appliesTo": [
+        "JQDLTB",
+        "GHDLTB"
+      ],
+      "totalLength": 8,
+      "format": "{sequence8}",
+      "segments": [
+        {
+          "name": "sequence8",
+          "width": 8,
+          "pattern": "^[0-9]{8}$",
+          "sourceType": "DERIVED",
+          "producedBy": "T16",
+          "derivation": "str(装载后该要素的 OBJECTID).zfill(8)",
+          "perLayerIndependentFrom": 1
+        }
+      ],
+      "thirdSurveyValueReused": false,
+      "uniquenessRequired": false,
+      "stability": {
+        "stableAcrossRuns": false,
+        "policy": "同 identifierRules.BSM.stability：每次运行按装载后 OBJECTID 重新编号，不保证与上一版一致",
+        "reason": "见 BSM.stability.reason",
+        "basis": [
+          "D1R",
+          "B2",
+          "D3"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      "basis": [
+        "B2",
+        "APX1-4-T4-N1"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    "YSDM": {
+      "appliesTo": [
+        "CJDCQ",
+        "CJDCQJX",
+        "JQDLTB",
+        "GHDLTB",
+        "GKBJ",
+        "GGJCSSD",
+        "GHGGJCSSD"
+      ],
+      "sourceType": "CONSTANT",
+      "producedBy": "T16",
+      "derivation": "取现行图层字段规范中对应图层的要素代码，逐层登记并在加载时校验一致",
+      "values": [
+        {
+          "layer": "JQDLTB",
+          "value": "2003010100",
+          "length": 10
+        },
+        {
+          "layer": "GHDLTB",
+          "value": "2003020210",
+          "length": 10
+        },
+        {
+          "layer": "GKBJ",
+          "value": "2003020710",
+          "length": 10
+        },
+        {
+          "layer": "CJDCQ",
+          "value": "1000600400",
+          "length": 10
+        },
+        {
+          "layer": "CJDCQJX",
+          "value": "1000600500",
+          "length": 10
+        },
+        {
+          "layer": "GGJCSSD",
+          "value": "2003010800",
+          "length": 10,
+          "writtenByScript": true,
+          "note": "设施点层：YSDM 由脚本写，不随来源复制"
+        },
+        {
+          "layer": "GHGGJCSSD",
+          "value": "2003020810",
+          "length": 10,
+          "writtenByScript": true,
+          "note": "同上"
+        }
+      ],
+      "verifyAgainst": {
+        "csv": "福建省现行村庄规划图层字段规范",
+        "filterColumn": "TABLE_NAME",
+        "valueColumn": "要素代码",
+        "rowTypeColumn": "FIELD_TYPE",
+        "rowTypeValue": "FEATURECLASS"
+      },
+      "basis": [
+        "B9-1",
+        "R05CSV"
+      ],
+      "confirmedDate": "2026-10-06"
+    }
+  },
+  "areaRules": [
+    {
+      "target": "GHDLTB.GHDLMJ",
+      "derivation": "finalLibrary.Shape_Area",
+      "round": false,
+      "computedAfterLoad": true,
+      "tool": "T16",
+      "rules05RangeExpressionCheck": "round(GHDLMJ,2) = round(Shape_Area,2)",
+      "knownDeviationRef": "KD-02",
+      "basis": [
+        "B9-3"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "target": "GKBJ.MJ",
+      "derivation": "finalLibrary.Shape_Area",
+      "round": false,
+      "computedAfterLoad": true,
+      "tool": "T16",
+      "rules05RangeExpressionCheck": "round(MJ,2) = round(Shape_Area,2)",
+      "knownDeviationRef": "KD-02",
+      "basis": [
+        "B9-3"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "target": "CJDCQ.JSMJ",
+      "derivation": "finalLibrary.Shape_Area",
+      "round": false,
+      "computedAfterLoad": true,
+      "tool": "T16",
+      "targetFieldTypePerSnapshot": "esriFieldTypeDouble",
+      "rules05DeclaredType": "DOUBLE(15,2)",
+      "typeDeviationBasis": "B10",
+      "rules05RangeExpressionCheck": "JSMJ>0",
+      "knownDeviationRef": "KD-02",
+      "basis": [
+        "C4",
+        "B10",
+        "B9-3"
+      ],
+      "confirmedDate": "2026-10-06"
+    }
+  ],
+  "knownDeviations": [
+    {
+      "id": "KD-01",
+      "title": "JQDLTB 的权属与坐落代码原样直传三调",
+      "standardSays": "附录 1 附表 4 注 3：权属单位代码/座落单位代码归一为村级代码 + 0000000",
+      "assetDoes": "JQDLTB.QSDWDM、QSDWMC、ZLDWDM、ZLDWMC 按 B5 全部同名原样直传三调值，不做归一",
+      "reason": "设计口径：基期取 T06 产物、图斑粒度与三调一致（B2/A2-a），权属事实应保真",
+      "userAccepted": true,
+      "blocking": false,
+      "evaluationEffect": "成果库不评估 JQDLTB 这些字段的 官方图层字段规范 约束（T16 无此门，由质检软件把关）",
+      "basis": [
+        "B5",
+        "APX1-4-T4-N3"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "KD-02",
+      "title": "面积字段不做两位小数取整",
+      "standardSays": "附录 1 附表 2/附表 4 字面为 Double(15,2)；官方图层字段规范 的范围表达式为 round(面积,2)=round(Shape_Area,2)",
+      "assetDoes": "GHDLMJ / MJ / JSMJ 直接取最终库中该要素的 Shape_Area，不 round(2)",
+      "reason": "设计口径：直接等于最终库实测值更可核对，round 等式仍自动满足",
+      "userAccepted": true,
+      "blocking": false,
+      "evaluationEffect": "成果库不评估 官方图层字段规范 的 round 等式（T16 无此门，由质检软件把关）；等式本身仍满足，不因缺两位小数而阻断",
+      "basis": [
+        "B9-3",
+        "C4",
+        "R05CSV"
+      ],
+      "confirmedDate": "2026-10-06"
+    }
+  ],
+  "layers": {
+    "JQDLTB": {
+      "displayName": "基期地类图斑",
+      "producedBy": [
+        "T16"
+      ],
+      "geometrySource": {
+        "from": "T06 产物（T05 三调底稿经 T06 名称转换后的要素类），只读",
+        "dissolve": false,
+        "multipartPolicy": "SINGLE_PART",
+        "multipartAction": "EXPLODE_IN_T16",
+        "tool": "T16",
+        "note": "多部件图斑按 A5-a 在 T16 装载时拆为单部件；拆后 BSM 按装载后 OBJECTID 重编号、仍层内唯一。三调面积与扣除字段不随拆分重算（B4）",
+        "basis": [
+          "A2",
+          "A5",
+          "B4",
+          "PLAN"
+        ]
+      },
+      "fusion": {
+        "applicable": false,
+        "reason": "清单 A2 定为 (a)：JQDLTB 取 T06 产物，不在 T14 融合；T14 范围内不含本层",
+        "basis": [
+          "A2"
+        ]
+      },
+      "adjacency": {
+        "applicable": false,
+        "reason": "无融合，相邻定义不适用",
+        "basis": [
+          "A2"
+        ]
+      },
+      "valueNormalization": [
+        {
+          "ref": "GP-01-null-semantics",
+          "note": "仅 BZ 一项"
+        }
+      ],
+      "mustFullCover": false,
+      "allowMultipartPerRules05": false,
+      "container": "JQXZ",
+      "shapeType": "esriGeometryPolygon",
+      "requiredInputFields": [
+        "JQDLMC",
+        "QSXZ",
+        "QSDWDM",
+        "QSDWMC",
+        "ZLDWDM",
+        "ZLDWMC",
+        "TBMJ",
+        "KCDLBM",
+        "KCXS",
+        "KCMJ",
+        "TBDLMJ",
+        "GDLX",
+        "GDPDJB",
+        "SJNF",
+        "BZ"
+      ],
+      "preconditions": [
+        {
+          "id": "PC-JQDLTB-01",
+          "check": "源要素类存在、可读、几何类型为面",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "PLAN"
+          ],
+          "note": "来源存在按发现位置区分：容器不存在在 py3 侧发现（退出码 2）；要素类缺失/不可读在 ArcGIS worker 内发现（退出码 3）"
+        },
+        {
+          "id": "PC-JQDLTB-02",
+          "check": "requiredInputFields 全部存在（缺一即阻断，不以空值代替）",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "PLAN",
+            "B5"
+          ]
+        },
+        {
+          "id": "PC-JQDLTB-03",
+          "check": "各要素的 JQDLMC 能在 规划地类代码表（workflow_rules/规划地类代码表.csv） 中唯一查到代码",
+          "action": "LIST_AND_BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "B9-2",
+            "R03"
+          ]
+        },
+        {
+          "id": "PC-JQDLTB-04",
+          "check": "12 位村级代码参数已给出且为 12 位数字",
+          "action": "BLOCK",
+          "exitCode": 2,
+          "basis": [
+            "B1"
+          ]
+        }
+      ],
+      "automaticFields": [
+        "OBJECTID",
+        "Shape",
+        "Shape_Length",
+        "Shape_Area"
+      ],
+      "fields": [
+        {
+          "name": "YSDM",
+          "sourceType": "CONSTANT",
+          "tool": "T16",
+          "ruleRef": "identifierRules.YSDM",
+          "targetNullable": false,
+          "basis": [
+            "B9-1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "TBBH",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "identifierRules.TBBH",
+          "targetNullable": false,
+          "basis": [
+            "B2"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "QSXZ",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 QSXZ",
+          "targetNullable": false,
+          "overflowPolicyRef": "GP-02-overflow",
+          "basis": [
+            "B5"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "QSDWDM",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 QSDWDM",
+          "targetNullable": false,
+          "overflowPolicyRef": "GP-02-overflow",
+          "knownDeviationRef": "KD-01",
+          "basis": [
+            "B5"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "QSDWMC",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 QSDWMC",
+          "targetNullable": false,
+          "overflowPolicyRef": "GP-02-overflow",
+          "note": "三调长 255、目标长 60；超长按 GP-02 整体阻断，不截断",
+          "knownDeviationRef": "KD-01",
+          "basis": [
+            "B5",
+            "B6"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "ZLDWDM",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 ZLDWDM",
+          "targetNullable": false,
+          "overflowPolicyRef": "GP-02-overflow",
+          "note": "不归一为村级代码 + 0000000",
+          "knownDeviationRef": "KD-01",
+          "basis": [
+            "B5"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "ZLDWMC",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 ZLDWMC",
+          "targetNullable": false,
+          "overflowPolicyRef": "GP-02-overflow",
+          "note": "取值来自三调，与 CJDCQ.ZLDWMC（运行参数）不是同一来源，不得混用",
+          "knownDeviationRef": "KD-01",
+          "basis": [
+            "B5",
+            "C3"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "TBMJ",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 TBMJ",
+          "targetNullable": false,
+          "overflowPolicyRef": "GP-02-overflow",
+          "note": "原样沿用三调值，不重算、不分摊",
+          "basis": [
+            "B4"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "KCDLBM",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 KCDLBM",
+          "targetNullable": true,
+          "overflowPolicyRef": "GP-02-overflow",
+          "basis": [
+            "B4"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "KCXS",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 KCXS",
+          "targetNullable": true,
+          "overflowPolicyRef": "GP-02-overflow",
+          "note": "双精度 → 单精度，比对与评估按 float32 舍入，不算溢出",
+          "basis": [
+            "B4",
+            "B6"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "KCMJ",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 KCMJ",
+          "targetNullable": true,
+          "overflowPolicyRef": "GP-02-overflow",
+          "basis": [
+            "B4"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "TBDLMJ",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 TBDLMJ",
+          "targetNullable": false,
+          "overflowPolicyRef": "GP-02-overflow",
+          "basis": [
+            "B4"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "GDLX",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 GDLX",
+          "targetNullable": true,
+          "overflowPolicyRef": "GP-02-overflow",
+          "basis": [
+            "B5"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "GDPDJB",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 GDPDJB",
+          "targetNullable": true,
+          "overflowPolicyRef": "GP-02-overflow",
+          "basis": [
+            "B5"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "SJNF",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 SJNF",
+          "targetNullable": false,
+          "overflowPolicyRef": "GP-02-overflow",
+          "note": "整型 → 短整型，越界按 GP-02 阻断",
+          "basis": [
+            "B5",
+            "B6"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "BZ",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "三调同名字段 BZ",
+          "targetNullable": true,
+          "nullHandling": "NULL → 空串 ''（含 'Z' 的原值原样保留）",
+          "basis": [
+            "B3",
+            "R02"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "BSM",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "identifierRules.BSM",
+          "targetNullable": true,
+          "note": "五层全部重编号，不沿用三调 BSM（实测长 18）",
+          "basis": [
+            "B1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "JQDLBM",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "codeTables.nameToCodeLookups#LNK-JQDLBM",
+          "targetNullable": true,
+          "onNotFound": "LIST_AND_BLOCK",
+          "basis": [
+            "B9-2",
+            "R03"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "JQDLMC",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "T06 产物同名字段 JQDLMC（三调基期名称）",
+          "targetNullable": true,
+          "note": "按 T02 契约只进 JQDLTB；底稿阶段的名称转换由 T06 完成",
+          "basis": [
+            "T02-FO",
+            "A2"
+          ],
+          "confirmedDate": "2026-10-06"
+        }
+      ],
+      "excludedDraftFields": [
+        {
+          "name": "规划调整",
+          "basis": [
+            "T02-FO"
+          ]
+        },
+        {
+          "name": "永久基本农田",
+          "basis": [
+            "T02-FO"
+          ]
+        },
+        {
+          "name": "生态红线",
+          "basis": [
+            "T02-FO"
+          ]
+        },
+        {
+          "name": "城镇开发边界",
+          "basis": [
+            "T02-FO"
+          ]
+        },
+        {
+          "name": "GHDLMC",
+          "basis": [
+            "T02-FO"
+          ]
+        },
+        {
+          "name": "SSBJLX",
+          "basis": [
+            "T02-FO"
+          ]
+        },
+        {
+          "name": "GKBJLXMC",
+          "basis": [
+            "T02-FO"
+          ]
+        }
+      ]
+    },
+    "GHDLTB": {
+      "displayName": "规划地类图斑",
+      "producedBy": [
+        "T14",
+        "T16"
+      ],
+      "geometrySource": {
+        "from": "T11 产物（经人工设计定版的底稿要素类），只读",
+        "dissolve": true,
+        "dissolveTool": "T14",
+        "multipartPolicy": "SINGLE_PART",
+        "multipartAction": "EXPLODE_AFTER_DISSOLVE_IN_T14",
+        "tool": "T14",
+        "basis": [
+          "A1",
+          "A3",
+          "A5"
+        ]
+      },
+      "fusion": {
+        "applicable": true,
+        "tool": "T14",
+        "keys": [
+          "GHDLMC",
+          "SSBJLX"
+        ],
+        "keyNormalizationBeforeDissolve": [
+          {
+            "field": "SSBJLX",
+            "rule": "'' 与 NULL 统一按 NULL 归一，不拆成两个键",
+            "basis": [
+              "B7"
+            ]
+          }
+        ],
+        "keyNonNullRequired": [
+          "GHDLMC"
+        ],
+        "adjacency": {
+          "mergeRule": "SHARED_EDGE_POSITIVE_LENGTH",
+          "pointTouchMerges": false,
+          "lineTouchMerges": false,
+          "basis": [
+            "A6"
+          ]
+        },
+        "crossesOtherBoundaries": "允许跨三区三线边界合并（成果层只表达规划用途与城镇归属）",
+        "notSeparatedBy": [
+          "原三调图斑 BSM",
+          "权属单位字段"
+        ],
+        "basis": [
+          "A3",
+          "A6",
+          "B7"
+        ]
+      },
+      "adjacency": {
+        "mergeRule": "SHARED_EDGE_POSITIVE_LENGTH",
+        "pointTouchMerges": false,
+        "basis": [
+          "A6"
+        ]
+      },
+      "valueNormalization": [
+        {
+          "ref": "GP-01-null-semantics",
+          "note": "SSBJLX 的 '' → NULL；BZ 留 NULL"
+        }
+      ],
+      "mustFullCover": true,
+      "allowMultipartPerRules05": false,
+      "container": "MBNGH",
+      "shapeType": "esriGeometryPolygon",
+      "requiredInputFields": [
+        "GHDLMC",
+        "SSBJLX"
+      ],
+      "preconditions": [
+        {
+          "id": "PC-GHDLTB-01",
+          "check": "输入为面要素类且可读",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "PLAN"
+          ],
+          "note": "来源存在按发现位置区分：容器不存在在 py3 侧发现（退出码 2）；要素类缺失/不可读在 ArcGIS worker 内发现（退出码 3）"
+        },
+        {
+          "id": "PC-GHDLTB-02",
+          "check": "融合键字段 GHDLMC、SSBJLX 均存在；GHDLMC 逐要素非空",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "A3",
+            "PLAN"
+          ]
+        },
+        {
+          "id": "PC-GHDLTB-03",
+          "check": "三个切分标识中任两同为「是」的面片不存在",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "classification": "上一步完成度前提（非输入数据质量门，见 GP-08.exemptions）",
+          "basis": [
+            "PKA-2-4-1",
+            "R07"
+          ]
+        }
+      ],
+      "automaticFields": [
+        "OBJECTID",
+        "Shape",
+        "Shape_Length",
+        "Shape_Area"
+      ],
+      "fields": [
+        {
+          "name": "BSM",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "identifierRules.BSM",
+          "targetNullable": true,
+          "note": "长度必须恰好 20（官方图层字段规范 范围表达式）",
+          "basis": [
+            "B1",
+            "R05CSV"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "YSDM",
+          "sourceType": "CONSTANT",
+          "tool": "T16",
+          "ruleRef": "identifierRules.YSDM",
+          "targetNullable": true,
+          "basis": [
+            "B9-1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "TBBH",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "identifierRules.TBBH",
+          "targetNullable": true,
+          "note": "不沿用三调值",
+          "basis": [
+            "B2"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "GHDLBM",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "codeTables.nameToCodeLookups#LNK-GHDLBM",
+          "targetNullable": true,
+          "onNotFound": "LIST_AND_BLOCK",
+          "basis": [
+            "B9-2",
+            "R03"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "GHDLMC",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T14",
+          "from": "底稿同名字段 GHDLMC（融合键值，融合后各碎片取值必须一致）",
+          "targetNullable": true,
+          "note": "值由 T14 融合确定，T16 只装载；合法名称集合由 官方图层字段规范 的 GHDLMC 范围表达式约束",
+          "basis": [
+            "A3",
+            "T02-FO",
+            "R05CSV"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "GHDLMJ",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "areaRules#GHDLTB.GHDLMJ",
+          "targetNullable": true,
+          "knownDeviationRef": "KD-02",
+          "basis": [
+            "B9-3"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "SSBJLX",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T14",
+          "from": "底稿同名字段 SSBJLX（融合键值）",
+          "targetNullable": true,
+          "nullHandling": "融合前 '' 与 NULL 归一为 NULL；成果层取值只有 NULL 与 'Z'",
+          "basis": [
+            "B7",
+            "T02-FO"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "BZ",
+          "sourceType": "NULL",
+          "tool": "T16",
+          "targetNullable": true,
+          "note": "一律留 NULL，不写空串",
+          "basis": [
+            "B8"
+          ],
+          "confirmedDate": "2026-10-06"
+        }
+      ]
+    },
+    "GKBJ": {
+      "displayName": "管控边界",
+      "producedBy": [
+        "T14",
+        "T16"
+      ],
+      "geometrySource": {
+        "from": "T11 产物（经人工设计定版的底稿要素类），只读",
+        "dissolve": true,
+        "dissolveTool": "T14",
+        "dissolveKey": [
+          "GKBJLXMC"
+        ],
+        "multipartPolicy": "SINGLE_PART",
+        "multipartAction": "EXPLODE_AFTER_DISSOLVE_IN_T14",
+        "tool": "T14",
+        "basis": [
+          "A1",
+          "A4",
+          "A5"
+        ]
+      },
+      "fusion": {
+        "applicable": true,
+        "tool": "T14",
+        "keys": [
+          "GKBJLXMC"
+        ],
+        "keyNonNullRequired": [
+          "GKBJLXMC"
+        ],
+        "keyNonEmptyNote": "GKBJLXMC 为空说明 T11 未完成，属开工前提不满足，不是数据质量问题",
+        "adjacency": {
+          "mergeRule": "SHARED_EDGE_POSITIVE_LENGTH",
+          "pointTouchMerges": false,
+          "lineTouchMerges": false,
+          "basis": [
+            "A6"
+          ]
+        },
+        "crossesOtherBoundaries": "允许跨三区三线边界与跨规划用途边界合并（本层只表达管控类型）",
+        "notSeparatedBy": [
+          "GHDLMC",
+          "SSBJLX",
+          "原三调图斑 BSM"
+        ],
+        "basis": [
+          "A4",
+          "A6"
+        ]
+      },
+      "adjacency": {
+        "mergeRule": "SHARED_EDGE_POSITIVE_LENGTH",
+        "pointTouchMerges": false,
+        "basis": [
+          "A6"
+        ]
+      },
+      "valueNormalization": [
+        {
+          "ref": "GP-01-null-semantics",
+          "note": "BZ 留 NULL；无其他归一"
+        }
+      ],
+      "mustFullCover": true,
+      "allowMultipartPerRules05": false,
+      "container": "MBNGH",
+      "shapeType": "esriGeometryPolygon",
+      "requiredInputFields": [
+        "GKBJLXMC"
+      ],
+      "preconditions": [
+        {
+          "id": "PC-GKBJ-01",
+          "check": "输入为面要素类且可读",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "PLAN"
+          ],
+          "note": "来源存在按发现位置区分：容器不存在在 py3 侧发现（退出码 2）；要素类缺失/不可读在 ArcGIS worker 内发现（退出码 3）"
+        },
+        {
+          "id": "PC-GKBJ-02",
+          "check": "GKBJLXMC 字段存在且逐要素非空非空串",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "A4",
+            "R07"
+          ]
+        },
+        {
+          "id": "PC-GKBJ-03",
+          "check": "三个切分标识中任两同为「是」的面片不存在（适用于正式 GKBJ 生成）",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "classification": "上一步完成度前提（非输入数据质量门，见 GP-08.exemptions）",
+          "basis": [
+            "PKA-2-4-1",
+            "R07"
+          ]
+        }
+      ],
+      "automaticFields": [
+        "OBJECTID",
+        "Shape",
+        "Shape_Length",
+        "Shape_Area"
+      ],
+      "fields": [
+        {
+          "name": "BSM",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "identifierRules.BSM",
+          "targetNullable": true,
+          "basis": [
+            "B1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "YSDM",
+          "sourceType": "CONSTANT",
+          "tool": "T16",
+          "ruleRef": "identifierRules.YSDM",
+          "targetNullable": true,
+          "basis": [
+            "B9-1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "GKBJLXMC",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T14",
+          "from": "底稿同名字段 GKBJLXMC（唯一融合键）",
+          "targetNullable": true,
+          "note": "由 R07 判定链写入，T14 只融合不重新分类",
+          "basis": [
+            "A4",
+            "R07"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "GKBJLXDM",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "codeTables.nameToCodeLookups#LNK-GKBJLXDM",
+          "targetNullable": true,
+          "onNotFound": "LIST_AND_BLOCK",
+          "basis": [
+            "B9-2",
+            "R04"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "MJ",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "areaRules#GKBJ.MJ",
+          "targetNullable": true,
+          "knownDeviationRef": "KD-02",
+          "basis": [
+            "B9-3"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "BZ",
+          "sourceType": "NULL",
+          "tool": "T16",
+          "targetNullable": true,
+          "note": "一律留 NULL，不写空串",
+          "basis": [
+            "B8"
+          ],
+          "confirmedDate": "2026-10-06"
+        }
+      ]
+    },
+    "CJDCQ": {
+      "displayName": "村级调查区",
+      "producedBy": [
+        "T15",
+        "T16"
+      ],
+      "geometrySource": {
+        "from": "T05 使用的三调提取图层（只读来源）",
+        "operation": "全部图斑合并（Dissolve）后按部件拆为单部件",
+        "dissolve": true,
+        "dissolveKey": [],
+        "keyNote": "合并全部图斑，不按任何属性分组（村域范围即全部图斑的并集）",
+        "multipartPolicy": "SINGLE_PART",
+        "multipartAction": "EXPLODE_AFTER_DISSOLVE_IN_T15",
+        "recordsPerPart": true,
+        "tool": "T15",
+        "basis": [
+          "C1",
+          "C2"
+        ]
+      },
+      "fusion": {
+        "applicable": false,
+        "reason": "本层不是按属性分组的融合，而是全部图斑合并后拆单部件；键为空",
+        "basis": [
+          "C1",
+          "C2"
+        ]
+      },
+      "adjacency": {
+        "applicable": false,
+        "reason": "无按键融合，相邻定义不适用",
+        "basis": [
+          "C1",
+          "C2"
+        ]
+      },
+      "valueNormalization": [
+        {
+          "ref": "GP-01-null-semantics",
+          "note": "CZLX/MSSM/BZ 留 NULL"
+        }
+      ],
+      "mustFullCover": false,
+      "allowMultipartPerRules05": false,
+      "container": "JJYZQ",
+      "shapeType": "esriGeometryPolygon",
+      "requiredInputFields": [
+        "ZLDWDM"
+      ],
+      "preconditions": [
+        {
+          "id": "PC-CJDCQ-01",
+          "check": "来源图层存在、可读、为面要素类且要素数大于 0",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "C1",
+            "PLAN"
+          ],
+          "note": "来源存在按发现位置区分：容器不存在在 py3 侧发现（退出码 2）；要素类缺失/不可读在 ArcGIS worker 内发现（退出码 3）"
+        },
+        {
+          "id": "PC-CJDCQ-02",
+          "check": "三调 ZLDWDM 前 12 位在整个来源图层中唯一；不唯一即阻断交人工（属业务待决，不是数据质量门）",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "B1",
+            "C3"
+          ]
+        },
+        {
+          "id": "PC-CJDCQ-03",
+          "check": "村级调查区名称运行参数已给出且非空串",
+          "action": "BLOCK",
+          "exitCode": 2,
+          "basis": [
+            "C3"
+          ],
+          "note": "参数缺失与空串都在 py3 CLI 拦截（退出码 2；CLI 入口对空串即 Blocked）"
+        },
+        {
+          "id": "PC-CJDCQ-04",
+          "check": "12 位村级代码参数与来源推出的前 12 位一致（同时提供本层时）",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "B1",
+            "C3"
+          ]
+        }
+      ],
+      "automaticFields": [
+        "OBJECTID",
+        "SHAPE",
+        "SHAPE_Length",
+        "SHAPE_Area"
+      ],
+      "fields": [
+        {
+          "name": "BSM",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "identifierRules.BSM",
+          "targetNullable": true,
+          "basis": [
+            "B1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "YSDM",
+          "sourceType": "CONSTANT",
+          "tool": "T16",
+          "ruleRef": "identifierRules.YSDM",
+          "targetNullable": true,
+          "basis": [
+            "B9-1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "ZLDWDM",
+          "sourceType": "DERIVED",
+          "tool": "T15",
+          "rule": "三调来源 ZLDWDM 前 12 位 + '0000000'，长度恰好 19",
+          "targetNullable": true,
+          "note": "本包不建「乡镇界线内未覆盖区域」记录（乡镇代码 + 9990000000）",
+          "basis": [
+            "C3",
+            "APX1-4-T2-N1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "ZLDWMC",
+          "sourceType": "PARAMETER",
+          "tool": "T15",
+          "rule": "村级调查区名称，由运行参数给出并随本层进入 T16",
+          "targetNullable": true,
+          "note": "与 JQDLTB.ZLDWMC（三调直传）不是同一来源，不得混用",
+          "basis": [
+            "C3"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "JSMJ",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "areaRules#CJDCQ.JSMJ",
+          "targetNullable": true,
+          "knownDeviationRef": "KD-02",
+          "basis": [
+            "C4",
+            "B10"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "CZLX",
+          "sourceType": "NULL",
+          "tool": "T16",
+          "targetNullable": true,
+          "note": "值域为附录 1 附表 2 注 2 的四类中文，具体属哪一类属业务判断，脚本不猜",
+          "basis": [
+            "C5",
+            "APX1-4-T2-N2"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "MSSM",
+          "sourceType": "NULL",
+          "tool": "T16",
+          "targetNullable": true,
+          "basis": [
+            "C5"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "BZ",
+          "sourceType": "NULL",
+          "tool": "T16",
+          "targetNullable": true,
+          "basis": [
+            "C5"
+          ],
+          "confirmedDate": "2026-10-06"
+        }
+      ]
+    },
+    "CJDCQJX": {
+      "displayName": "村级调查区界线",
+      "producedBy": [
+        "T15",
+        "T16"
+      ],
+      "geometrySource": {
+        "from": "CJDCQ 的部件边界（面转线）",
+        "operation": "面转线后按部件分段：每个村域部件一条线；飞地部件单独成线且该线不闭合",
+        "oneLinePerPart": true,
+        "tool": "T15",
+        "basis": [
+          "C6",
+          "APX1-4-T3",
+          "APX1-4-T18-19"
+        ]
+      },
+      "fusion": {
+        "applicable": false,
+        "reason": "线要素层，无融合",
+        "basis": [
+          "C6"
+        ]
+      },
+      "adjacency": {
+        "applicable": false,
+        "reason": "线要素层，无融合",
+        "basis": [
+          "C6"
+        ]
+      },
+      "valueNormalization": [
+        {
+          "ref": "GP-01-null-semantics",
+          "note": "JXSM/BZ 留 NULL"
+        }
+      ],
+      "mustFullCover": false,
+      "allowMultipartPerRules05": false,
+      "container": "JJYZQ",
+      "shapeType": "esriGeometryPolyline",
+      "requiredInputFields": [],
+      "preconditions": [
+        {
+          "id": "PC-CJDCQJX-01",
+          "check": "CJDCQ（本工具同批产物或已存在的源图层）可用，部件数与界线要素数一一对应",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "C6",
+            "PLAN"
+          ],
+          "note": "来源存在按发现位置区分：容器不存在在 py3 侧发现（退出码 2）；要素类缺失/不可读在 ArcGIS worker 内发现（退出码 3）"
+        }
+      ],
+      "automaticFields": [
+        "OBJECTID",
+        "SHAPE",
+        "SHAPE_Length"
+      ],
+      "fields": [
+        {
+          "name": "BSM",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "identifierRules.BSM",
+          "targetNullable": true,
+          "basis": [
+            "B1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "YSDM",
+          "sourceType": "CONSTANT",
+          "tool": "T16",
+          "ruleRef": "identifierRules.YSDM",
+          "targetNullable": true,
+          "basis": [
+            "B9-1"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "JXLX",
+          "sourceType": "CONSTANT",
+          "tool": "T15",
+          "ruleRef": "codeTables.constants#CN-JXLX",
+          "value": "670500",
+          "valueName": "村界",
+          "targetNullable": true,
+          "basis": [
+            "C6",
+            "R04"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "JXXZ",
+          "sourceType": "CONSTANT",
+          "tool": "T15",
+          "ruleRef": "codeTables.constants#CN-JXXZ",
+          "value": "600001",
+          "valueName": "已定界",
+          "targetNullable": true,
+          "basis": [
+            "C6",
+            "R04"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "JXSM",
+          "sourceType": "NULL",
+          "tool": "T15",
+          "targetNullable": true,
+          "basis": [
+            "C6"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "BZ",
+          "sourceType": "NULL",
+          "tool": "T15",
+          "targetNullable": true,
+          "basis": [
+            "C6"
+          ],
+          "confirmedDate": "2026-10-06"
+        }
+      ]
+    },
+    "GGJCSSD": {
+      "displayName": "公共服务设施和基础设施点",
+      "producedBy": [
+        "T16"
+      ],
+      "scriptGenerated": false,
+      "geometryOrigin": "HUMAN_DRAFT",
+      "standardizedBy": "T16",
+      "standardizationNote": "几何由人工绘制；工具对人工给出的已有要素做标准化，使其满足入库规范。要素的增删仍由人工负责，脚本不生成也不删除设施点要素",
+      "sourcePolicy": {
+        "mode": "HUMAN_DRAFT_STANDARDIZED_OR_EMPTY",
+        "sourceRole": "可选的只读设施点工作稿（工作流 a：随工作底稿设计同步画出；工作流 b：先留空，之后补画再重跑）",
+        "onDraftProvided": "从工作稿只读装载全部设施点要素，并按本层字段规则标准化（BSM 重编号、YSDM 由脚本写、BZ 留 NULL；名称与代码原样装入，不做成对校验或值域检查，交官方质检软件判断）",
+        "onDraftNotProvided": "建立空要素类，并在私有报告中显式注明「该层未生成，其 M 字段（BSM、YSDM、类型名称、类型代码）无法满足」；不阻断，其余五层照常产出",
+        "sourceModified": false,
+        "basis": [
+          "D1",
+          "D1R"
+        ]
+      },
+      "fusion": {
+        "applicable": false,
+        "reason": "点要素层，无融合",
+        "basis": [
+          "D1"
+        ]
+      },
+      "adjacency": {
+        "applicable": false,
+        "reason": "点要素层，无融合",
+        "basis": [
+          "D1"
+        ]
+      },
+      "valueNormalization": [
+        {
+          "ref": "GP-01-null-semantics",
+          "note": "BZ 留 NULL"
+        },
+        {
+          "ref": "GP-09-facility-standardization",
+          "note": "名称与代码原样装入，不做成对校验或值域检查，交官方质检软件判断"
+        }
+      ],
+      "mustFullCover": false,
+      "allowMultipartPerRules05": false,
+      "container": "JQXZ",
+      "shapeType": "esriGeometryPoint",
+      "requiredInputFields": [
+        "SSLXMC",
+        "SSLXDM"
+      ],
+      "preconditions": [
+        {
+          "id": "PC-GGJCSSD-01",
+          "check": "若提供了设施点工作稿，工作空间须存在（py3 CLI 拦截，退出码 2——防止路径写错时两层被误当成「未提供」建成空层照常发布），其可读、几何类型为点，且坐标系与固定坐标系一致或按参数等价；工作稿可只含两层中的一层，缺层按「未提供」处理",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "D2",
+            "D1R",
+            "CRS-PARAM-EQUIV",
+            "FAC-SINGLE-LAYER"
+          ],
+          "note": "工作空间不存在：py3 侧发现，退出码 2；可读/几何类型/坐标系：worker 内发现，退出码 3"
+        },
+        {
+          "id": "PC-GGJCSSD-02",
+          "check": "已取消（FAC-NO-PAIR-CHECK）：设施点名称与代码由质检软件判断，脚本原样装入，不做成对校验或值域检查",
+          "action": "NONE",
+          "exitCode": null,
+          "basis": [
+            "FAC-NO-PAIR-CHECK"
+          ],
+          "classification": "已取消的前提，保留条目以说明口径变化"
+        },
+        {
+          "id": "PC-GGJCSSD-03",
+          "check": "12 位村级代码参数已给出且为 12 位数字（供本层 BSM 第一段）",
+          "action": "BLOCK",
+          "exitCode": 2,
+          "basis": [
+            "B1"
+          ]
+        }
+      ],
+      "automaticFields": [
+        "OBJECTID",
+        "Shape"
+      ],
+      "fields": [
+        {
+          "name": "BSM",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "identifierRules.BSM",
+          "targetNullable": true,
+          "layerCode": "22",
+          "note": "按 B1 重编号，不沿用工作稿中的任何 BSM 值；无工作稿时该层为空，BSM 无从生成",
+          "basis": [
+            "B1",
+            "D1R"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "YSDM",
+          "sourceType": "CONSTANT",
+          "tool": "T16",
+          "ruleRef": "identifierRules.YSDM",
+          "targetNullable": true,
+          "basis": [
+            "B9-1",
+            "D1R"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "SSLXMC",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "设施点工作稿同名字段 SSLXMC",
+          "targetNullable": true,
+          "note": "Char 60；设施点名称与代码由脚本原样装入，不由代码反推名称、不由名称覆盖代码。按 FAC-NO-PAIR-CHECK 不启用该字段名称值域校验，交官方质检软件把关",
+          "overflowPolicyRef": "GP-02-overflow",
+          "s06Evaluation": "SKIP_NAME_DOMAIN（见 GP-09-facility-standardization.s06Evaluation）",
+          "basis": [
+            "D1R",
+            "R04",
+            "APX1-4-T5-T7"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "SSLXDM",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "设施点工作稿同名字段 SSLXDM",
+          "targetNullable": true,
+          "crossCheckRef": "官方图层字段规范.GGJCSSD.SSLXDM 值域（01–28、99）",
+          "note": "Char 4；名称与代码原样装入，不做成对校验或值域检查，交官方质检软件判断",
+          "overflowPolicyRef": "GP-02-overflow",
+          "basis": [
+            "D1R",
+            "R04",
+            "R05CSV",
+            "APX1-4-T5-T7"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "BZ",
+          "sourceType": "NULL",
+          "tool": "T16",
+          "targetNullable": true,
+          "note": "一律留 NULL。官方图层字段规范 的约束类为 `0`（既非 M 也非 O，含义未定义），本资产只登记该事实、不下判断；成果库不评估该字段的 官方图层字段规范 约束，由质检软件把关",
+          "basis": [
+            "D1R",
+            "R05CSV"
+          ],
+          "confirmedDate": "2026-10-06"
+        }
+      ]
+    },
+    "GHGGJCSSD": {
+      "displayName": "规划公共服务设施和基础设施点",
+      "producedBy": [
+        "T16"
+      ],
+      "scriptGenerated": false,
+      "geometryOrigin": "HUMAN_DRAFT",
+      "standardizedBy": "T16",
+      "standardizationNote": "同 GGJCSSD：几何由人工绘制，工具只做标准化，不生成也不删除要素",
+      "sourcePolicy": {
+        "mode": "HUMAN_DRAFT_STANDARDIZED_OR_EMPTY",
+        "sourceRole": "可选的只读设施点工作稿",
+        "onDraftProvided": "从工作稿只读装载全部要素，并按本层字段规则标准化（BSM 重编号、YSDM 由脚本写、BZ 留 NULL；名称与代码原样装入，不做成对校验或值域检查，交官方质检软件判断）",
+        "onDraftNotProvided": "建立空要素类，并在私有报告中显式注明「该层未生成，其 M 字段（BSM、YSDM、类型名称、类型代码）无法满足」；不阻断",
+        "sourceModified": false,
+        "basis": [
+          "D1",
+          "D1R"
+        ]
+      },
+      "fusion": {
+        "applicable": false,
+        "reason": "点要素层，无融合",
+        "basis": [
+          "D1"
+        ]
+      },
+      "adjacency": {
+        "applicable": false,
+        "reason": "点要素层，无融合",
+        "basis": [
+          "D1"
+        ]
+      },
+      "valueNormalization": [
+        {
+          "ref": "GP-01-null-semantics",
+          "note": "BZ 留 NULL"
+        },
+        {
+          "ref": "GP-09-facility-standardization",
+          "note": "名称与代码原样装入，不做成对校验或值域检查，交官方质检软件判断"
+        }
+      ],
+      "mustFullCover": false,
+      "allowMultipartPerRules05": false,
+      "container": "MBNGH",
+      "shapeType": "esriGeometryPoint",
+      "requiredInputFields": [
+        "GHSSLXMC",
+        "GHSSLXDM"
+      ],
+      "preconditions": [
+        {
+          "id": "PC-GHGGJCSSD-01",
+          "check": "若提供了设施点工作稿，工作空间须存在（py3 CLI 拦截，退出码 2——防止路径写错时两层被误当成「未提供」建成空层照常发布），其可读、几何类型为点，且坐标系与固定坐标系一致或按参数等价；工作稿可只含两层中的一层，缺层按「未提供」处理",
+          "action": "BLOCK",
+          "exitCode": 3,
+          "basis": [
+            "D2",
+            "D1R",
+            "CRS-PARAM-EQUIV",
+            "FAC-SINGLE-LAYER"
+          ],
+          "note": "工作空间不存在：py3 侧发现，退出码 2；可读/几何类型/坐标系：worker 内发现，退出码 3"
+        },
+        {
+          "id": "PC-GHGGJCSSD-02",
+          "check": "已取消（FAC-NO-PAIR-CHECK），同 PC-GGJCSSD-02",
+          "action": "NONE",
+          "exitCode": null,
+          "basis": [
+            "FAC-NO-PAIR-CHECK"
+          ],
+          "classification": "已取消的前提，保留条目以说明口径变化"
+        },
+        {
+          "id": "PC-GHGGJCSSD-03",
+          "check": "12 位村级代码参数已给出且为 12 位数字（供本层 BSM 第一段）",
+          "action": "BLOCK",
+          "exitCode": 2,
+          "basis": [
+            "B1"
+          ]
+        }
+      ],
+      "automaticFields": [
+        "OBJECTID",
+        "Shape"
+      ],
+      "fields": [
+        {
+          "name": "BSM",
+          "sourceType": "DERIVED",
+          "tool": "T16",
+          "ruleRef": "identifierRules.BSM",
+          "targetNullable": true,
+          "layerCode": "33",
+          "note": "按 B1 重编号，不沿用工作稿中的任何 BSM 值",
+          "basis": [
+            "B1",
+            "D1R"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "YSDM",
+          "sourceType": "CONSTANT",
+          "tool": "T16",
+          "ruleRef": "identifierRules.YSDM",
+          "targetNullable": true,
+          "basis": [
+            "B9-1",
+            "D1R"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "BZ",
+          "sourceType": "NULL",
+          "tool": "T16",
+          "targetNullable": true,
+          "note": "一律留 NULL。官方图层字段规范 的约束类为 `0`（既非 M 也非 O，含义未定义），本资产只登记该事实、不下判断；成果库不评估该字段的 官方图层字段规范 约束，由质检软件把关",
+          "basis": [
+            "D1R",
+            "R05CSV"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "GHSSLXMC",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "设施点工作稿同名字段 GHSSLXMC",
+          "targetNullable": true,
+          "note": "Char 60；设施点名称与代码由脚本原样装入。按 FAC-NO-PAIR-CHECK 不启用该字段名称值域校验，交官方质检软件把关",
+          "overflowPolicyRef": "GP-02-overflow",
+          "s06Evaluation": "SKIP_NAME_DOMAIN（见 GP-09-facility-standardization.s06Evaluation）",
+          "basis": [
+            "D1R",
+            "R04",
+            "APX1-4-T7"
+          ],
+          "confirmedDate": "2026-10-06"
+        },
+        {
+          "name": "GHSSLXDM",
+          "sourceType": "PASSTHROUGH",
+          "tool": "T16",
+          "from": "设施点工作稿同名字段 GHSSLXDM",
+          "targetNullable": true,
+          "crossCheckRef": "官方图层字段规范.GHGGJCSSD.GHSSLXDM 值域（01–28、99）",
+          "note": "Char 4；名称与代码原样装入，不做成对校验或值域检查，交官方质检软件判断",
+          "overflowPolicyRef": "GP-02-overflow",
+          "basis": [
+            "D1R",
+            "R04",
+            "R05CSV",
+            "APX1-4-T7"
+          ],
+          "confirmedDate": "2026-10-06"
+        }
+      ]
+    }
+  },
+  "candidateDatabase": {
+    "outputKind": "ESRI Personal GeoDatabase (.mdb)",
+    "createdBy": "T16",
+    "mustNotExistBeforeRun": true,
+    "overwriteExisting": false,
+    "inPlaceModification": false,
+    "inPlaceModificationBasis": "D3",
+    "basis": [
+      "D3"
+    ],
+    "topLevelDatasets": [
+      {
+        "name": "JJYZQ",
+        "type": "esriDTFeatureDataset",
+        "featureClasses": [
+          "CJDCQ",
+          "CJDCQJX"
+        ],
+        "basis": [
+          "SNAP",
+          "D1"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "name": "JQXZ",
+        "type": "esriDTFeatureDataset",
+        "featureClasses": [
+          "JQDLTB",
+          "GGJCSSD"
+        ],
+        "basis": [
+          "SNAP",
+          "D1"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "name": "MBNGH",
+        "type": "esriDTFeatureDataset",
+        "featureClasses": [
+          "GHDLTB",
+          "GKBJ",
+          "GHGGJCSSD"
+        ],
+        "basis": [
+          "SNAP",
+          "D1"
+        ],
+        "confirmedDate": "2026-10-06"
+      }
+    ],
+    "featureClassCount": 7,
+    "scriptGeneratedFeatureClasses": [
+      "JQDLTB",
+      "GHDLTB",
+      "GKBJ",
+      "CJDCQ",
+      "CJDCQJX"
+    ],
+    "standardizedFromHumanDraftFeatureClasses": [
+      "GGJCSSD",
+      "GHGGJCSSD"
+    ],
+    "facilityLayersMayBeEmpty": true,
+    "facilityEmptyLayerPolicyRef": "globalPolicies#GP-09-facility-standardization.whenNoDraftProvided",
+    "standardFieldsOnly": true,
+    "standardFieldsOnlyBasis": "B9-4、D1",
+    "extraFieldsAllowed": false,
+    "structureContract": {
+      "source": "workflow_rules/标准图层结构快照.json",
+      "comparedAttributes": [
+        "数据集归属",
+        "要素类名",
+        "几何类型",
+        "字段顺序",
+        "字段名",
+        "字段类型",
+        "字段长度",
+        "可空性",
+        "别名"
+      ],
+      "differencePrecedence": "快照优先于 官方图层字段规范（如 CJDCQ.JSMJ 的长度/精度）",
+      "aliasPrecedence": "建库时要素类的别名一律取 T01 快照的 alias 原值，不取 layers.*.displayName。快照中只有 CJDCQ/CJDCQJX 带中文别名（村级调查区、村级调查区界线），其余五层的 alias 等于要素类名；displayName 是给人看的中文名（附录 1 附表 1 的图层别名），与结构契约无关。字段别名同理：只在快照中出现的字段别名才写入，本资产不推断",
+      "basis": [
+        "B9-4",
+        "SNAP",
+        "B10",
+        "APX1-4-T1"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    "spatialReference": {
+      "fixed": true,
+      "name": "CGCS2000_3_Degree_GK_Zone_40",
+      "geographicDatum": "CGCS2000",
+      "projection": "Gauss-Kruger（高斯-克吕格）",
+      "zoneWidth": 3,
+      "centralMeridianParameter": 40,
+      "centralMeridianDerivation": "3 度带第 40 带 → 中央经线 120°E（40×3）",
+      "linearUnit": "Meter",
+      "matchesSnapshotFactoryCode": 4528,
+      "inputConsistency": {
+        "assert": true,
+        "onMismatch": "BLOCK",
+        "reproject": false,
+        "onMismatchExitCode": 3,
+        "equivalencePass": "factoryCode==0 时逐项比对 GCS.datumName、projectionName、中央经线、东偏移、北偏移、比例因子、原点纬度、线性单位与 4528 是否相同（浮点 1e-9 绝对容差）；全部相同即放行并记私有报告（CRS-PARAM-EQUIV）",
+        "note": "位于其他带或参数不等价的项目会被阻断（worker 内发现，退出码 3），这是既定业务口径，不是脚本缺陷；CRS-PARAM-EQUIV 只放宽「等价判断」，不改目标坐标系"
+      },
+      "basis": [
+        "D2",
+        "APX1-2",
+        "SNAP"
+      ],
+      "confirmedDate": "2026-10-12"
+    },
+    "loadOrder": [
+      {
+        "step": 1,
+        "action": "新建 MDB、三个要素数据集与七个要素类（结构按快照）",
+        "basis": [
+          "D1",
+          "SNAP"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "step": 2,
+        "action": "装载几何与直传字段（JQDLTB 先拆单部件再装；B3/B8/C5 的 NULL 口径在此生效）",
+        "basis": [
+          "A5",
+          "B3",
+          "B8",
+          "C5"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "step": 3,
+        "action": "在最终库内计算派生字段（名称转代码、YSDM、BSM、TBBH、面积）",
+        "basis": [
+          "B1",
+          "B2",
+          "B9-1",
+          "B9-2",
+          "B9-3",
+          "C4"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "step": 4,
+        "action": "设施点两层：对工作稿要素做标准化（BSM 重编号、YSDM 常量、BZ 留 NULL，名称与代码原样装入不校验，FAC-NO-PAIR-CHECK）；未提供工作稿或只含一层时（FAC-SINGLE-LAYER），缺的层建空要素类并列入报告 emptyFacilityLayers，不阻断",
+        "basis": [
+          "D1",
+          "D1R",
+          "FAC-NO-PAIR-CHECK",
+          "FAC-SINGLE-LAYER"
+        ],
+        "confirmedDate": "2026-10-06"
+      },
+      {
+        "step": 5,
+        "action": "计算全部门（T16 实为 S01–S05）",
+        "basis": [
+          "PLAN"
+        ],
+        "confirmedDate": "2026-10-06"
+      }
+    ],
+    "loadOrderRationale": "面积与编号都依赖装载后的 Shape_Area 与 OBJECTID，因此装载顺序即编号顺序，必须确定且可复现；重跑时对人工修改后的图层同样适用（D3）",
+    "rerunPolicy": {
+      "inputMayBe": [
+        "T14/T15 产物",
+        "T06 产物（JQDLTB，A2-a）",
+        "人工在 ArcMap 修改过的上一版候选库中的图层",
+        "设施点工作稿（可选）"
+      ],
+      "outputAlwaysNewLibrary": true,
+      "inPlaceModification": false,
+      "identifierStability": "整库重跑时 BSM/TBBH 一律按装载后 OBJECTID 重新编号，不保证与上一版一致",
+      "basis": [
+        "D3",
+        "D1R"
+      ],
+      "confirmedDate": "2026-10-06"
+    }
+  },
+  "crossLayerConsistency": [
+    {
+      "id": "XL-01",
+      "rule": "五层 BSM 的 12 位村级代码必须与同一运行参数一致；提供的 CJDCQ.ZLDWDM 前 12 位也须与该参数一致",
+      "action": "BLOCK",
+      "basis": [
+        "B1",
+        "C3",
+        "PLAN"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "XL-02",
+      "rule": "BSM 层内唯一、长度 20；TBBH 长度 8。唯一性范围是层内，不是整库",
+      "action": "BLOCK",
+      "basis": [
+        "B1",
+        "B2",
+        "R05CSV"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "XL-03",
+      "rule": "同一库内 GHDLTB、GKBJ、CJDCQ 的并集两两比较，差集面积列入报告；生产运行仅提示，合成验收（M4）必须通过。设计保持在村域内是业务口径，由报告与官方质检 5111 把关",
+      "action": "REPORT_ONLY",
+      "basis": [
+        "A1",
+        "A1R-DERIV",
+        "PLAN"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "XL-04",
+      "rule": "同容器 GDB 内，按官方质检容差 0.001 米测量：T14 F02 分组键集合一致；F03 底稿图斑与不同键的成果无正面积重叠；F05 双向差集无正面积；F06 层内无正面积重叠；各组及全层面积差仅记录。T15 V02 源与输出总面积均为正，无正面积缺口、多出或输出内部重叠，面积绝对差和相对差仅记录；V04 面边界与线总长度相对差 ≤ 1e-8 且双向无剩余长度。",
+      "action": "BLOCK",
+      "toleranceBasis": [
+        "PLAN",
+        "T04-THRESHOLD",
+        "PLAN-MANUAL"
+      ],
+      "scope": "T14 的 F02/F03/F05/F06 与 T15 的 V02/V04（同为 GDB 内比较）",
+      "confirmedDate": "2026-12-23"
+    },
+    {
+      "id": "XL-05",
+      "rule": "跨容器（GDB→MDB）的面积变化只写入报告，不阻断：手工在 ArcMap 中把 Shape_Area 写进 MDB 字段时同样发生精度舍入（快照面积字段为 Double 长度 8 精度 0，即 float64，MDB 写入按位精度截断；官方图层字段规范 声明 DOUBLE(15,2)，见 RD-04），而手工流程没有人比对这一差异，脚本不得把手工不存在的比较变成阻断。T16 只阻断同容器自相矛盾：写入的面积字段 ≠ 该要素在最终库中的 Shape_Area",
+      "action": "REPORT_ONLY",
+      "scope": "T16 的 S03 报告项；其阻断项仅为同容器相等性",
+      "basis": [
+        "PLAN-MANUAL",
+        "B10"
+      ],
+      "confirmedDate": "2026-10-06"
+    }
+  ],
+  "reportRequirements": [
+    {
+      "id": "RP-01",
+      "consumer": "F01 / V01 / S01",
+      "mustRecord": [
+        "本资产 ruleVersion 与 schemaVersion",
+        "规划地类代码表（workflow_rules/规划地类代码表.csv）、官方管控边界分类口径、官方图层字段规范 的 MD5",
+        "结构快照 schemaVersion",
+        "各层所用融合键",
+        "12 位村级代码（脱敏）",
+        "村级调查区名称参数",
+        "固定坐标系",
+        "各源图层来源与可选的输入版本声明"
+      ],
+      "basis": [
+        "PLAN"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "RP-02",
+      "consumer": "F08 / V06 / S05",
+      "mustRecord": [
+        "各层要素数与面积合计",
+        "键值组合面积表",
+        "跨层差集面积（S05 实际记录）",
+        "门结果",
+        "碎面提示（仅 T14 F08：GHDLTB/GKBJ 的 <1m²、<16m² 按层列出）",
+        "查表失败的名称与要素数（仅私有报告；终端只给数量，RP-03）",
+        "设施点层留空或缺层的原因（emptyFacilityLayers）"
+      ],
+      "basis": [
+        "A7",
+        "PLAN"
+      ],
+      "confirmedDate": "2026-10-06"
+    },
+    {
+      "id": "RP-03",
+      "consumer": "全部",
+      "mustRecord": [
+        "终端只输出状态、退出码与门结论；属性值、坐标、统计等数据内容只进仓库外私有报告"
+      ],
+      "basis": [
+        "PLAN",
+        "AGENTS-BOTTOMLINE"
+      ],
+      "confirmedDate": "2026-10-06"
+    }
+  ],
+  "assetSelfCheck": {
+    "purpose": "本节供加载器与测试代码使用的自检声明；加载器按 GP-07 执行，失败即退出码 2",
+    "noHiddenDefaults": "本资产的每条规则都带 basis（指向 basisCatalog 中的条目编号、CSV、快照或附录 1 章节）与 confirmedDate；没有 basis 的规则项不得进入本文件",
+    "knownDeviationsRecorded": [
+      "KD-01",
+      "KD-02"
+    ],
+    "rulesDataDiscrepanciesRecorded": [
+      "RD-01",
+      "RD-02",
+      "RD-03",
+      "RD-04",
+      "RD-05",
+      "RD-06",
+      "RD-07",
+      "RD-08"
+    ],
+    "rulesModifiedByThisAsset": false,
+    "revision": "v0.1.0 生效：含手工等价门禁原则（PLAN-MANUAL，XL-04 同容器几何检查与 XL-05 跨容器仅报告）、设施点免成对校验与单层建空（FAC-NO-PAIR-CHECK / FAC-SINGLE-LAYER）、T14 免空几何预检（T14-NO-EMPTY-PRECHECK）、4528 坐标系参数等价放行（CRS-PARAM-EQUIV）、T16 查表直读最终要素类（T16-READ-FINAL），以及 RD-01–RD-08 差异登记",
+    "unresolvedAtDraftTime": []
+  }
+}

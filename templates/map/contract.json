@@ -1,0 +1,323 @@
+{
+  "schema_version": 8,
+  "note": "出图资产契约（schema 8）：规划图不叠管控分区、管控边界使用专用渲染器、表格宽度与右栏对齐锁定、数据框 extent 语义固定。规划地类/现状地类渲染器采用规划地类代码表（workflow_rules/规划地类代码表.csv）的 175 类（2023 印发版口径），图例条目名按类别名合并并受建设用地深度约束（legend.name_policy / legend.construction_groups；条目名解析表运行时从 workflow_rules/规划地类代码表.csv 读取）。basemap 块登记自备影像底图图层名与添加语义；三图村界统一配置为红色 #FF0000 4 pt 虚线并置顶，规划图叠加永久基本农田与生态保护红线单符号层（MBNGH\\GKBJ 按标准代码过滤）；三图主图层（规划地类/管控边界/现状地类）透明度 10%（ArcMap Transparency 10，色块 90% 不透明，由 layers[].transparency_pct 校验）；table.box_cm_x0y0x1y1 底边取 2.745 cm 以消除表格底线与底栏横线间 4 px 白缝；picture 块登记内嵌风玫瑰（SavePictureInDocument=True，元素名 WINDROSE，8.749 cm 正方形且可见图形水平中心与比例尺对齐，由 G1f_picture 与 picture_ink 检验）。图例采用单次直出（框坐标直接沿用 legend.range_cm，按 legend.rows_per_col=11 自动算栏，已退役多轮试排与水平/垂直对齐门禁），保留 inside_range/j1/j2/entries_drawn/pitch 五项硬判据。字段与数值均基于 templates/map/ 三个模板的实测清点，运行时脚本据此校验模板，不符即停。",
+  "page": {
+    "width_cm": 59.409,
+    "height_cm": 84.102
+  },
+  "export": {
+    "dpi": 106,
+    "pixels": [
+      2479,
+      3510
+    ],
+    "jfif_dpi": 300
+  },
+  "dataframe": {
+    "name": "图层"
+  },
+  "extent": {
+    "layer": "CJDCQJX",
+    "layer_note": "数据集名。模板里的图层名是「村界」。运行时两种写法都认：先按图层名找，再按 templates.*.layers 里的 dataset 匹配。按名找不到时取范围会抛错——这一步的失败不许被「只汇总门禁」的 ok 吞掉（曾因此出过白图）。",
+    "margin_pct": 5,
+    "scale_snap": "100"
+  },
+  "demo_db": "demo.mdb",
+  "carrier": {
+    "layer": "图例载体",
+    "dataset": "LEGEND_CARRIER",
+    "feature_dataset": null,
+    "field": "LEG_LABEL",
+    "role": "图例唯一挂载点；空要素类，本身不作于图面",
+    "rules": [
+      "不得删除该图层，否则图例全部丢失",
+      "不参与换源（真实村库无此要素类）",
+      "运行时图例重建 = 重写该层渲染器的类（classValues / classLabels / 符号）"
+    ]
+  },
+  "templates": {
+    "plan": {
+      "file": "plan.mxd",
+      "title_suffix": "村庄规划",
+      "subtitle": "村域综合规划图",
+      "layers": [
+        {
+          "name": "规划地类",
+          "dataset": "GHDLTB",
+          "feature_dataset": "MBNGH",
+          "field": "GHDLMC",
+          "kind": "unique",
+          "classes": 175,
+          "transparency_pct": 10
+        },
+        {
+          "name": "永久基本农田",
+          "dataset": "GKBJ",
+          "feature_dataset": "MBNGH",
+          "field": null,
+          "kind": "single",
+          "definition_query": "GKBJLXDM = '0202'"
+        },
+        {
+          "name": "生态保护红线",
+          "dataset": "GKBJ",
+          "feature_dataset": "MBNGH",
+          "field": null,
+          "kind": "single",
+          "definition_query": "GKBJLXDM = '0102'"
+        },
+        {
+          "name": "村界",
+          "dataset": "CJDCQJX",
+          "feature_dataset": "JJYZQ",
+          "field": null,
+          "kind": "single"
+        }
+      ],
+      "layers_note": "规划图不体现管控分区：模板里已删除「管控边界」层，运行时不重建。管控分区只在管控边界图上出现。两个叠加层「永久基本农田」「生态保护红线」= 管控边界图同一要素类 MBNGH\\GKBJ 按现行管控边界分类标准代码过滤（0202 / 0102，用代码不用中文名，避免中文进查询字符串），保留模板预置叠加符号样式；它们与管控边界图上的同名类**故意不同**（那边是用户 .lyr 的实心黄 / 实心绿，见 control 的 layers_note）。`definition_query` = 该层在模板里必须带的定义查询，**只供模板自检**（arcmap_export_p3.py 的 precheck 逐层比对），运行时不改写它；缺这个字段 = 该层无查询要求。`transparency_pct` = 该层在模板里必须带的图层透明度（0–100，100 = 全透明；10 = 色块 90% 不透明、底图略微透出），与 `definition_query` 同类，**只供模板自检**（precheck 逐层比对，不符即停），运行时不改写它；缺这个字段 = 该层无透明度要求。三个主图层（规划地类 / 管控边界 / 现状地类）为 10%，村界、图例载体、两个叠加层不设。图例条目顺序 = 本数组顺序（唯一值层的合并条目在前、单符号层按本数组顺序在后）。",
+      "tables": true
+    },
+    "control": {
+      "file": "control.mxd",
+      "title_suffix": "村庄规划",
+      "subtitle": "村域国土空间管控边界图",
+      "layers": [
+        {
+          "name": "管控边界",
+          "dataset": "GKBJ",
+          "feature_dataset": "MBNGH",
+          "field": "GKBJLXMC",
+          "kind": "unique",
+          "classes": 8,
+          "transparency_pct": 10
+        },
+        {
+          "name": "村界",
+          "dataset": "CJDCQJX",
+          "feature_dataset": "JJYZQ",
+          "field": null,
+          "kind": "single"
+        }
+      ],
+      "layers_note": "管控边界 8 类 = 标准管控边界样式的 7 类（永久基本农田/一般农业空间/生态保护红线/一般生态空间/城镇空间/村庄集中建设区/其他）+ CZGH 的「村庄弹性发展区」。",
+      "tables": false
+    },
+    "current": {
+      "file": "current.mxd",
+      "title_suffix": "村庄规划",
+      "subtitle": "村域综合现状图",
+      "layers": [
+        {
+          "name": "现状地类",
+          "dataset": "JQDLTB",
+          "feature_dataset": "JQXZ",
+          "field": "JQDLMC",
+          "kind": "unique",
+          "classes": 175,
+          "transparency_pct": 10
+        },
+        {
+          "name": "村界",
+          "dataset": "CJDCQJX",
+          "feature_dataset": "JJYZQ",
+          "field": null,
+          "kind": "single"
+        }
+      ],
+      "tables": false
+    }
+  },
+  "elements": {
+    "title": {
+      "name": "TITLE",
+      "font_pt": 78,
+      "placeholder": "XX县XX镇XX村村庄规划",
+      "design_width_cm": 35.77
+    },
+    "subtitle": {
+      "name": "SUBTITLE",
+      "font_pt": 40
+    },
+    "credit": {
+      "name": "CREDIT",
+      "font_pt": 24,
+      "default": "编制单位：XXXX规划设计单位"
+    },
+    "legend_label": {
+      "name": "LEGEND_LABEL",
+      "font_pt": 36
+    }
+  },
+  "picture": {
+    "element": "WINDROSE",
+    "box_cm": [
+      45.992,
+      5.617,
+      8.749,
+      8.749
+    ],
+    "box_tol_cm": 0.05,
+    "min_ink_pct": 1.0,
+    "centre_ref_cm": 50.982,
+    "centre_tol_cm": 0.1,
+    "note": "风玫瑰 = 版面图片元素，**图片内嵌在 mxd 里**（IPictureElement.SavePictureInDocument=True），不是外部文件引用——若外部引用本地绝对路径，源不存在时 ArcMap 不报错、直接不画，风玫瑰因此空白。box_cm = [x, y, 宽, 高]：正方形 8.749（= 原模板该元素的高度）+ MaintainAspectRatio=True，保证图片不变形；素材 554×555、墨迹 343×552，在 A1 上约 161 dpi（高于 106 dpi 直出）。**框的中心（50.366）故意不等于 centre_ref_cm（50.982 = 比例尺 43.664–58.300 的中心）**：素材的图形在方形画布里偏右 0.6159 cm（左留白 145 px、右 66 px），框整体左移同样的量，让**看得见的图形**水平中心落在比例尺中心上（版面约定：风玫瑰与比例尺水平居中对齐）；换一张内容居中的图时 box_cm 的 x 要跟着回到 46.608（= 50.982 − 8.749/2）。门禁：precheck G1f_picture 查元素在不在、框对不对（arcpy 读不到 SavePictureInDocument）；post 的 picture_ink 在导出图上量墨迹（空白即失败）并核对图形中心与 centre_ref_cm 的偏差。改框要同步改 box_cm，别只改模板。"
+  },
+  "maint_date": {
+    "band_probe_cm": [
+      39.6,
+      1.1994,
+      58.2946,
+      2.7265
+    ],
+    "right_cm": 58.12,
+    "font_pt": 24,
+    "label": "动态维护时间：",
+    "note": "动态维护图在图框**外**补一行「动态维护时间：XXXX年XX月」——位于底栏底线（y 1.1994）与页边线之间那条 0.98 cm 空白带，不在底栏里。**由 scripts/stamp_maint_date.py 画在导出图上，模板无此元素**（设计约定：对比图必须脚本合成，为口径一致全部走脚本；交付目录无 mxd，不存在另存丢字）。band_probe_cm 只用于按实测定位底栏底线；字块带内垂直居中、右对齐 right_cm，24pt 与编制单位同号，墨迹右缘落在 57.97。开关是 export_maps.py --maint-date，不传则一字不画（新编村规不加）。使用方式见 skills/fujian-cungui-assistant/references/06-maps-and-assemble.md。"
+  },
+  "legend": {
+    "label_pt": 9.5,
+    "patch_pt": [
+      40,
+      20
+    ],
+    "vgap_pt": 6,
+    "hgap_pt": 8,
+    "column_gap_cm": 0.2,
+    "max_columns": 3,
+    "rows_per_col": 11,
+    "dedup": "按符号指纹合并（同符号的地类合并为一条）",
+    "name_policy": "合并后的条目名取「覆盖全部成员的最深类别名」（2023 口径，规划地类代码表（workflow_rules/规划地类代码表.csv）），不再列出成员名。深度约束：非建设用地可并到一级类（如 林地 / 园地 / 耕地 / 陆地水域 / 农业设施建设用地）；建设用地最多并到二级类——同符号但公共上级只是一级类时不合并，各自成条（如 公路用地 与 铁路用地 同为 #B7B7B7 却分两条，不会并成「交通运输用地」）。推不出唯一类别名（成员无 2023 对应类、或成员跨一级类没有公共上级）时回落成「、」连接的原成员名，并计入报告的 unresolved_groups，不中断出图，交用户决策。单符号层（村界）保持层名。逐条「成员 → 类别名(级别)」打印在 ps_layout.txt 与 run_report.json 的 entry_detail 里。",
+    "construction_groups": {
+      "rule": "某类为建设用地 ⟺ 本类或其任一上级落在 tops + exact 里。06 农业设施建设用地不在集合内——指南附录 C 把它列在农用地，本包地类转换口径亦明确排除，故 农村道路 / 设施农用地 可并到一级类。",
+      "tops": [
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "tops_note": "居住用地 / 公共管理与公共服务用地 / 商业服务业用地 / 工矿用地 / 仓储用地 / 交通运输用地 / 公用设施用地 / 绿地与开敞空间用地 / 特殊用地 / 留白用地",
+      "exact": [
+        "2301"
+      ],
+      "exact_note": "空闲地：挂在 23 其他土地下，本身即建设用地",
+      "authority": "官方三调与规划地类口径 的建设用地行集"
+    },
+    "carrier_layer": "图例载体",
+    "range_cm": {
+      "plan": [
+        4.6,
+        3.68,
+        17.6,
+        10.57
+      ],
+      "control": [
+        4.6,
+        3.68,
+        37.0,
+        10.57
+      ],
+      "current": [
+        4.6,
+        3.68,
+        37.0,
+        10.57
+      ]
+    },
+    "range_note": "每个图种一组 [左, 下, 宽, 高]（cm，页面坐标）。这就是范围框：运行时直接将该框赋给图例元素，图例内容必须整块落在它里面；栏数按 clamp(ceil(条目数 / rows_per_col), 1, max_columns) 一次算定，单次直出不满足五项硬判据即 fail-closed 停机隔离。框本身没有可见边框，宽只影响 ArcMap 内部怎么排（实测框比内容宽只多留白、不拉伸内容）。",
+    "require": {
+      "label_gap_cm": 1.0,
+      "bottom_gap_cm": 0.2,
+      "fit_tol_px": 2
+    },
+    "require_note": "判据（fail-closed，全部在导出图上按像素量）：label_gap_cm = J1 下限（内容左缘 − 「图例」标题右缘，1.0）；bottom_gap_cm = J2 下限（内容底缘 − 底栏横线上缘，0.2 为用户最终值）；fit_tol_px = 越界判定的像素容差（2 px）。另在导出图上校验画全条目（entries_drawn）与行距未压缩（pitch）。",
+    "reference_cm": {
+      "legend_title_right": 3.283,
+      "bottom_rule_y": 2.8
+    },
+    "reference_note": "版面固定家具（不随数据变）。导出图上实测：竖排「图例」标题墨迹 x 2.085–3.283、底栏横线墨迹 y 2.70–2.80（早期按含灰边的粗线量；这条线现在只有 1 px、落在约 y≈2.71–2.72，取上缘 2.80 作**保守上界**，比线本身高 0.08–0.10 cm，所以 J2 偏保守）。旧值 2.695 / 2.73 是早期版面或工具里的旧常数，**已作废**（2.695 会把 J1 高估 0.59 cm）。J1 = 内容左缘 − 前者；J2 = 内容底缘 − 后者。注意这里取的是**墨迹上缘**（保守），实测该线在导出图上只有 1 px、位置约 y≈2.72（像素↔cm 两种换算口径差约 0.015 cm）；表格对齐用的是 `table.bottom_rule_cm`（同一位置的标称值），两者不是同一口径，**不要互相替换**。",
+    "window_pad_cm": 0.4,
+    "window_pad_note": "度量窗口 = 范围框四周各外扩这么多（cm）。外扩有两个用处：内容溢出时仍量得到它（判越界靠几何比较，不靠「碰到窗口边」）；同时不伸进邻居元素（规划图右侧表格带 23.5、其余两图右侧图廓线 42.73 与编制单位文字 43.5、下方底栏横线上缘 2.80、上方数据框 15.4、左侧「图例」标题右缘 3.283 —— 0.4 对三张图都留有余量）。",
+    "estimate": {
+      "measured": {
+        "plan": {
+          "2": {
+            "col_width_cm": 6.95,
+            "row_pitch_cm": 0.923,
+            "entries": 22
+          }
+        },
+        "control": {
+          "1": {
+            "col_width_cm": 4.0,
+            "row_pitch_cm": 0.917,
+            "entries": 9
+          }
+        },
+        "current": {
+          "2": {
+            "col_width_cm": 6.81,
+            "row_pitch_cm": 0.899,
+            "entries": 24
+          }
+        }
+      },
+      "note": "默认经验参考值：entries 与 row_pitch_cm 为典型村域图例布局下的参考常数；col_width_cm 是保守参考常数，运行时不读（运行时栏数按 rows_per_col 与 max_columns 确定性计算）。列宽随该图最长标签变、行距随字号变，换村或换数据要重取。"
+    }
+  },
+  "basemap": {
+    "layer": "BASEMAP",
+    "role": "用户自备影像底图。运行时经 --basemap 传一个 ArcMap 可读的栅格数据集路径（单个路径，不要求设计人员转格式或写配置），三张图都加在数据框最底层，不进图例。",
+    "placement": "BOTTOM",
+    "in_legend": false,
+    "source_ref": "交付 mxd 引用用户原数据集（绝对路径）；移动或改名来源后由用户修复引用，不声称已把影像打包或换机自包含",
+    "rules": [
+      "不设扩展名白名单：能否读由 ArcMap 的栅格读取能力决定（运行时按数据集描述判断，不按后缀）",
+      "不转换格式、不重投影、不裁切、不重采样、不建金字塔、不算统计——只读用户数据集",
+      "不设分辨率/覆盖率/空值比例等数据质量门槛；位置、套合与观感由用户确认",
+      "请求了影像却添加失败即整步失败，不静默退回无影像出图；未请求时 figures.<fig>.basemap 各标志为 null（不适用），不伪造成已加载",
+      "加在换源与范围自适应之后、另存工作副本之前；添加前后核对数据框范围、比例尺、坐标系与图幅尺寸不变"
+    ]
+  },
+  "table": {
+    "font_pt": 7.5,
+    "font_pt_floor": 7.0,
+    "fmt": "%.2f",
+    "unit_note": "面积单位：公顷",
+    "tables": [
+      "GHZBB",
+      "KJGNJGTZB"
+    ],
+    "plan_only": true,
+    "box_cm_x0y0x1y1": [
+      23.5,
+      2.745,
+      42.73,
+      15.25
+    ],
+    "fit": "fixed",
+    "pad_cm": 0.12,
+    "pad_cm_min": 0.09,
+    "gap_cm": 0.3,
+    "bottom_rule_cm": 2.72,
+    "seam_tol_px": 2,
+    "note": "框右缘 42.73 = 右栏框线（比例尺框左缘），表格右缘与它对齐（表格宽度与右栏对齐锁定）。表宽钉死为框宽：列宽先按内容算，再收内边距（下限 pad_cm_min）使总宽进框，余量按列宽比例分配，令总宽恰好等于框宽；仍放不下则降字号，低于 font_pt_floor 即停并报数（fail-closed）。表高按框高拉满：行高 =（框高 − 表名高 − 0.06 − 表头高）/ 最大行数。**框底 2.745 cm**：底栏横线在导出图上只有 1 px、约 y≈2.72，图形线在 106 dpi 下还要再下偏约 1 px（约 0.025 cm），故框底取 2.745，令「空间功能结构调整表」最后一条横线（其他海域下方那条）与底栏横线重合、消掉原先 2.84→2.72 约 4 px 的白缝；行数少的「规划指标表」底部随之略有下移（约 0.036 cm），其大面积留白保持原状不作裁切。`bottom_rule_cm` = 底栏横线的实测位置（对齐目标；像素↔cm 两种换算口径会差约 0.015 cm，判定由 `seam_tol_px` 吸收），`seam_tol_px` = 表格底线与底栏线各自允许的定位误差（像素），两者只供后处理自检（arcmap_export_p3_post.py 的 table_seam），不参与绘图。"
+  },
+  "style_source": "规划地类 / 现状地类：按 workflow_rules/规划地类代码表.csv 的 175 类（2023 印发版口径）配置唯一值渲染器——在 2020 试行版 169 类基础上保留 162 个同名类，移除 7 个 2020 旧名（乡村道路用地 / 村庄内部道路用地 / 城镇道路用地 / 橡胶园 / 娱乐康体用地 / 康体用地 / 干渠），新增 13 类按「继承父类符号」取色（父类若也是新增类则继续上溯），唯一例外是 城镇村道路用地 1207 使用 #B7B7B7（继承 12 交通运输用地）。2023 版规划标准正文与附录未另行规定色标，故在既有惯例配色体系上按 2023 分类结构补齐差异。管控边界：按 8 类管控分区配置专用唯一值渲染器（含村庄弹性发展区）。村界（三张图）与规划图两个叠加层（永久基本农田 / 生态保护红线）直接保留模板预置符号（虚线模板参数通过模板符号对象持久化），两个叠加层的斜线填充与管控边界图上的同名类（实心黄 / 实心绿）**故意不同**。",
+  "known_gaps": [
+    "规划地类 / 现状地类渲染器已升级为 workflow_rules/规划地类代码表.csv 的 175 类，改造走 arcmap_template_edit.ps1 的 setClasses 模式（删名 + 按父类克隆符号），SaveAs 落在模板目录内",
+    "无 2023 对应类的旧名值落渲染器默认符号 #E1E1E1（轮廓 #6E6E6E 0.4 pt）、图例里以原名出现（例如旧名 村庄内部道路用地 / 城镇道路用地），待输入数据升版到 2023 地类名称后自动匹配",
+    "管控边界层已无缺口：8 个标准管控边界值全部有对应类（其他 / 城镇空间 可由用户样式覆盖，村庄弹性发展区 使用预设符号 #A87000 + #6E6E6E 0.4 pt 轮廓）"
+  ],
+  "out_dir_rule": "成果库父目录下新建 <村名>村庄规划出图/，与成果库文件夹同级。重跑前把同名旧产物移入该目录下 历史版本/ 并加时间戳，再写新图（现行版面约定：重跑高频，要备份不要覆盖拒绝）。",
+  "filenames": {
+    "plan": "_规划",
+    "control": "_管控边界",
+    "current": "_现状"
+  }
+}

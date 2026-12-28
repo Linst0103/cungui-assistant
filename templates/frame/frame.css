@@ -1,0 +1,735 @@
+/* 共同框架样式：区域骨架、工具条、地图与图面符号、目标层与红点、三组断点。
+   任务专属样式（页头文字、列表行、卡片与选项、理由、审批红框／绿边）在任务样式表里，
+   装入顺序在本文件之后。两份文件的选择器互不重叠，跨文件的先后不参与级联；
+   各自文件内保留拆分前的规则先后。 */
+
+:root {
+  color-scheme: light;
+  --ink: #1f2a2e;
+  --ink-soft: #4d5c63;
+  --muted: #7a868a;
+  --line: #d5dcdd;
+  --line-soft: #e4e9e6;
+  --paper: #ffffff;
+  --paper-2: #f8faf7;
+  --accent: #0b5d3a;
+  --accent-soft: #e8f0e6;
+  --warn: #8a1b2e;
+  --warn-bg: #fff7e9;
+  --warn-line: #d7ae64;
+  --frame: #c8102e;
+  --cand: #0b7a3b;
+  --pin: #7a1030;
+  /* 目标外观的两处尺寸只有这一个来源：frame.js 读它、写回它，审批台与看台同值。
+     线宽 0.6px 是为了整村视图不挤；可点宽度另由透明命中线保持（3.5px，见下）。 */
+  --wb-target-w: 0.6px;
+  --wb-pin-size: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper-2);
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; }
+button:hover { background: #f0f5f1; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #80b99a; outline-offset: 1px;
+}
+button[disabled] { cursor: not-allowed; color: #a2aaa5; }
+h1, h2, p { margin: 0; }
+small, .muted { color: var(--muted); }
+[hidden] { display: none !important; }
+.mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+/* ---------------------------------------------------------------- 骨架 */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: clamp(132px, 24vw, 208px) minmax(0, 1fr);
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.batch-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--paper-2);
+  border-right: 1px solid var(--line);
+}
+
+.detail-workspace { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+
+.review-main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- 左栏与列表区 */
+
+.batch-info { flex: none; padding: 8px 8px 6px; }
+
+.queue { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; padding: 0 4px; }
+
+.queue-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #b3c2b4 transparent;
+}
+
+/* ------------------------------------------------ 通用列表与详情（各任务共用）
+   页头摘要、筛选、列表行与当前对象详情的最基本外形。审批专属的计数提示、
+   选项、理由、警告与状态标记仍留在各自任务样式表。 */
+
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+.brand h1 { font-size: 11px; font-weight: 400; letter-spacing: .3px; color: #718074; }
+.batch-sub { font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+
+.wb-counts {
+  margin-top: 5px;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.filterbar {
+  display: flex;
+  flex: none;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.filterbar button {
+  flex: 1;
+  padding: 3px 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 10px;
+  white-space: nowrap;
+  color: #78867b;
+}
+.filterbar button.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.filterbar span { font-variant-numeric: tabular-nums; }
+
+.queue-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 3px;
+  padding: 5px 6px;
+  text-align: left;
+  font-size: 11.5px;
+  border-color: transparent;
+  background: transparent;
+}
+.queue-item:hover { background: #eef3ee; }
+.queue-item.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+.queue-tip { flex: none; margin: 2px 2px 0; font-size: 10px; color: #8a969a; line-height: 1.4; }
+
+.current-head { display: flex; align-items: flex-start; gap: 6px; min-height: 20px; }
+.current-head h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 名称／值两栏详情。间距由任务按区域自定（这里不写 margin，免得改动审批卡片）。 */
+.wb-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 10px; font-size: 12px; }
+.wb-facts dt { color: var(--ink-soft); }
+.wb-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- 交办区 */
+
+.handoff {
+  flex: none;
+  max-height: 44%;
+  overflow: auto;
+  padding: 8px;
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+  scrollbar-width: thin;
+}
+.handoff:has(.payload-preview[open]) { max-height: 64%; }
+.copy-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.copy { border: 0; background: var(--accent); color: #fff; font-size: 12px; padding: 5px 10px; white-space: nowrap; }
+.copy:hover { background: #08472d; }
+.save { font-size: 10px; color: #728774; line-height: 1.5; }
+.save.bad { color: #a15225; }
+.copy-status { margin-top: 6px; font-size: 11px; color: var(--accent); }
+.copy-status.bad { color: #a34829; }
+/* 答复区未就绪（body[data-reply="off"]）：复制行、复制状态、预览整块不显示；
+   页脚里只有这三样，整块一并收起，免得窄屏留下一条空的粘底栏。
+   只有调用 __wbReply.setReply("") 的任务页带这个属性；审批页不带，外观不变。 */
+body[data-reply="off"] .copy-row,
+body[data-reply="off"] #copy-status,
+body[data-reply="off"] .payload-preview,
+body[data-reply="off"] .handoff { display: none; }
+.payload-preview { margin-top: 5px; font-size: 10px; color: #7f8b80; }
+.payload-preview summary { cursor: pointer; }
+.payload-preview textarea {
+  display: block;
+  width: 100%;
+  height: 88px;
+  margin-top: 5px;
+  padding: 6px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: 10px/1.5 ui-monospace, Consolas, monospace;
+  white-space: pre;
+}
+.preview-caption { margin-top: 4px; font-size: 10px; color: #9b7549; }
+
+/* 无地图任务（body[data-map="off"] 由任务页 bootstrap 按内嵌 map 设置）：工具条与
+   地图整块收起，列表／详情与独立复制照常可用。审批页不设这个属性，外观不变。 */
+body[data-map="off"] .map-tools,
+body[data-map="off"] .wb-map-wrap { display: none; }
+/* 收起地图后不再留一条空白行：详情区占满余下空间（窄屏是 flex 布局，本规则无影响）。 */
+body[data-map="off"] .review-main { grid-template-rows: minmax(0, 1fr); }
+body[data-map="off"] .current { max-height: none; }
+
+/* ---------------------------------------------------------------- 工具条 */
+
+.map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  flex: none;
+  min-height: 30px;
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  font-size: 11px;
+  z-index: 600;
+}
+
+.wb-themes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+.wb-themes label { display: flex; align-items: center; gap: 3px; font-size: 11px; white-space: nowrap; }
+.wb-themes input { margin: 0; accent-color: var(--accent); }
+
+.tool-btn { font-size: 11px; padding: 3px 7px; }
+.tool-btn[aria-expanded="true"] { background: var(--accent-soft); border-color: #9dc0ac; }
+
+.map-actions { display: flex; gap: 4px; flex: none; }
+.map-actions button { border: 0; background: transparent; font-size: 11px; padding: 3px 4px; color: #687e6c; }
+.map-actions button:hover { background: #f0f5f1; }
+
+.zoom-line { display: flex; align-items: center; gap: 2px; width: 96px; flex: none; }
+.zoom-line button { border: 0; background: transparent; padding: 0 3px; font-size: 15px; line-height: 1.4; color: #687e6c; }
+.zoom-line input { flex: 1; width: 0; min-width: 0; margin: 0; accent-color: var(--accent); }
+
+.wb-res {
+  margin-left: auto;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fbfcfb;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- 地图 */
+
+.wb-map-wrap {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: #f7f6ee;
+}
+#map { position: absolute; inset: 0; background: #f7f6ee; z-index: 0; }
+#map:focus { outline: none; }
+
+.north {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 500;
+  font-size: 11px;
+  color: #52654f;
+  pointer-events: none;
+}
+
+.wb-legend-dock {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: calc(100% - 16px);
+  pointer-events: none;
+}
+
+.wb-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: min(320px, 100%);
+  max-height: min(60vh, 340px);
+  overflow: auto;
+  padding: 6px 9px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #2c3a3f;
+  background: #fffffff5;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  pointer-events: auto;
+}
+.wb-legend[hidden] { display: none; }
+.wb-legend .lg-head { font-weight: 700; font-size: 10.5px; color: #43565c; }
+.wb-legend .lg-items { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 8px; }
+.wb-legend .lg-item { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.wb-legend .lg-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 继承／未取得配色这类说明不能只藏进 title：窄屏也要读得到，允许换行 */
+.wb-legend .lg-item.lg-note { align-items: flex-start; }
+.wb-legend .lg-item.lg-note span { white-space: normal; overflow: visible; }
+.wb-legend .lg-swatch { flex: none; width: 15px; height: 10px; border: 1px solid #6e6e6e; border-radius: 1px; }
+.wb-legend .lg-marks { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; }
+.wb-legend .lg-marks span { display: flex; align-items: center; gap: 5px; }
+.wb-legend .lg-marks .lg-swatch { height: 0; border: 0; border-top: 3px solid var(--frame); border-radius: 0; }
+.wb-legend .lg-marks span:nth-child(2) .lg-swatch { border-top-color: var(--cand); }
+.wb-legend .lg-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  border-radius: 50%;
+  background: var(--pin);
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 0 1px #c8102e40;
+}
+/* 线符号：用上边框画，宽度按材料给的 strokePx（缺省 2）。 */
+.wb-legend .lg-line { flex: none; width: 15px; height: 0; border-top: 2px solid #5c6a70; }
+.wb-legend .lg-gap {
+  padding-top: 2px;
+  color: var(--warn);
+  border-top: 1px dashed #d8b7bd;
+  font-size: 10px;
+}
+
+.wb-info {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 520;
+  max-width: min(340px, calc(100% - 60px));
+  max-height: 62%;
+  overflow: hidden;
+  padding: 6px 9px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  background: #fffffff2;
+  border: 1px solid #b9c6ca;
+  border-left: 3px solid #2c6b8a;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px #00000014;
+  /* 浮层只展示、不吃地图鼠标事件：否则它出现在鼠标下面就会反复触发离开／进入 */
+  pointer-events: none;
+}
+.wb-info[hidden] { display: none; }
+.wb-info b { color: #14405c; }
+/* 关闭按钮：宽屏不显示（点空白或 Esc 就撤），窄屏当面板用才需要。
+   卡片本身 pointer-events:none，按钮要单独收回来才点得动。 */
+.wb-info-close {
+  display: none;
+  pointer-events: auto;
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 20px;
+  color: #4a5a62;
+  background: #ffffffcc;
+  border: 0;
+  border-radius: 3px;
+}
+.wb-info-close:hover { color: #14405c; background: #eef3f5; }
+
+/* 窄屏（手机）：左上的浮层会压掉半张图，改成底部面板并给一个关闭按钮。 */
+@media (max-width: 640px) {
+  .wb-info {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    max-width: none;
+    max-height: 46%;
+    padding: 6px 30px 8px 9px;
+    overflow-y: auto;
+    border-left-width: 1px;
+    border-top: 3px solid #2c6b8a;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 -2px 8px #0000001f;
+    pointer-events: auto;
+  }
+  .wb-info-close { display: block; }
+  /* 底部面板自己滚动就够了：内层再滚一层会把长列表卡在两个滚动条中间。 */
+  .info-body .link-list { max-height: none; overflow: visible; pointer-events: auto; }
+}
+
+/* 悬停说明框：跟着光标走的轻提示，和左上角的点击信息框不是一回事。
+   左上的框表示「我点了这块」，这里只表示「光标下是这一块」。 */
+.wb-hover-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 530;
+  max-width: min(300px, calc(100% - 20px));
+  max-height: 62%;
+  overflow: hidden;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: #fffffff2;
+  border: 1px solid #8a9ba1;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px #00000026;
+  pointer-events: none;
+}
+.wb-hover-tip[hidden] { display: none; }
+/* 悬停在目标框内时首行说清是哪个目标；下面几行才讲框下的地类。 */
+.wb-hover-tip .tip-target { color: #8a1b2e; font-size: 10.5px; }
+.wb-hover-tip .tip-head { display: flex; align-items: baseline; gap: 6px; }
+.wb-hover-tip .tip-head b { color: #14405c; }
+.wb-hover-tip .tip-code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 10.5px;
+  color: #5c6a70;
+}
+.wb-hover-tip .tip-body { color: #3c4a50; }
+
+/* 对应地类／对应分区：一条一行，名称与占比两栏，多条也不糊成一句。 */
+.link-head { margin-top: 4px; color: #43565c; }
+.link-list { margin-top: 1px; }
+.link-row { display: flex; align-items: baseline; gap: 8px; }
+.link-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.link-share {
+  flex: 0 0 auto;
+  color: #14405c;
+  font-variant-numeric: tabular-nums;
+}
+.link-count { flex: 0 0 auto; color: #6c7a80; font-size: 10.5px; }
+.link-empty { color: #5c6a70; }
+.link-partial { margin-top: 2px; color: #8a5a1a; }
+/* 合并后正常只有一两行，但条目多时不许藏掉后半截：宽屏让列表自己滚动
+   （只这一段收回鼠标事件，卡片其余部分仍不吃地图事件），窄屏由底部面板整体滚动。 */
+.info-body .link-list { max-height: 40vh; overflow-y: auto; pointer-events: auto; }
+.info-body .face-note { color: #5c6a70; }
+
+/* 图例里的「样式调节」：只改这一页的呈现，不改数据。所有图示调节项集中在这一节。 */
+.lg-tune {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--line);
+}
+.lg-tune-head { font-weight: 700; font-size: 10.5px; color: #43565c; }
+.lg-tune-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #43565c;
+}
+.lg-tune-row label, .lg-tune-row > span:first-child { flex: none; min-width: 48px; }
+.lg-tune-row input[type="range"] { flex: 1 1 auto; min-width: 60px; height: 14px; margin: 0; }
+.lg-tune-val {
+  min-width: 26px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #14405c;
+}
+.lg-tune-switch { display: flex; gap: 0; }
+.lg-tune-switch button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 0;
+  padding: 0 6px;
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+.lg-tune-switch button:first-child { border-radius: 3px 0 0 3px; }
+.lg-tune-switch button:last-child { border-radius: 0 3px 3px 0; border-left: 0; }
+.lg-tune-switch button.active { background: var(--accent-soft); border-color: #9dc0ac; color: var(--accent); }
+
+/* 图例里的淡化滑块：只改这一页的呈现，不改数据。 */
+.lg-dim {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 11px;
+  color: #43565c;
+}
+.lg-dim input[type="range"] { flex: 1 1 auto; min-width: 60px; height: 14px; margin: 0; }
+.lg-dim .lg-dim-val {
+  min-width: 26px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #14405c;
+}
+
+.wb-menu {
+  position: absolute;
+  z-index: 540;
+  min-width: 200px;
+  max-width: min(320px, calc(100% - 16px));
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #8a9ba1;
+  border-radius: 5px;
+  box-shadow: 0 3px 12px #0000002e;
+}
+.wb-menu[hidden] { display: none; }
+.wb-menu p { margin: 0 0 4px; font-size: 11px; color: #43565c; }
+.wb-menu button { display: block; width: 100%; margin-bottom: 3px; padding: 4px 6px; text-align: left; font-size: 11.5px; border-color: var(--line); }
+.wb-menu button[data-act="merge"] { border-color: #9ad0b0; }
+.wb-menu .wb-menu-cancel { color: #5c6a70; }
+
+/* ---------------------------------------------------------------- 当前块区域 */
+
+.current {
+  position: relative;
+  flex: none;
+  max-height: 46vh;
+  max-height: 46dvh;
+  overflow: auto;
+  overflow-x: hidden;
+  padding: 6px 8px 8px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  scrollbar-width: thin;
+}
+
+/* 前后切换条：详情区右上角固定位置（自 workbench.css 移入）。页面没有目标时收起，
+   标题也就不必为它让位。 */
+.step-buttons {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: 10px;
+  color: #849087;
+  background: linear-gradient(to left, #fff 70%, #ffffff00);
+}
+.step-buttons span { font-variant-numeric: tabular-nums; }
+.step-buttons button { border: 0; background: transparent; padding: 0 5px; font-size: 16px; line-height: 1.2; }
+/* 让位宽度：本节的值只在框架脚本还没跑过时兜底——`updateSteps()` 会按切换条的
+   实际宽度写 `.current-head` 的行内 `padding-right`（进度到「123 / 456」时条变宽，
+   写死 60px 会盖住标题末尾）。 */
+body[data-steps="on"] .current-head { padding-right: 60px; }
+
+/* ---------------------------------------------------------------- 图面符号（共同） */
+
+.leaflet-container { font-family: inherit; font-size: 12px; }
+.leaflet-control-attribution { display: none; }
+.leaflet-interactive { outline: none; }
+.leaflet-interactive.wb-face { cursor: pointer; }
+path.wb-face { vector-effect: non-scaling-stroke; }
+path.wb-topic { vector-effect: non-scaling-stroke; pointer-events: none; }
+path.wb-village { vector-effect: non-scaling-stroke; pointer-events: none; }
+/* 线与点只按材料样式画，不参与面入口与面恢复；圆点用 SVG 半径表达大小。
+   Leaflet 默认把所有非交互 path 设成 pointer-events:none；这里只把线与点收回
+   可见命中，让「点到的是这个要素」能被浏览器自己证实（它们没有 data-entry，
+   不会变成可选对象，也不进恢复区）。 */
+.leaflet-pane > svg path.wb-line,
+.leaflet-pane > svg path.wb-point { pointer-events: visiblePainted; }
+path.wb-line { vector-effect: non-scaling-stroke; }
+path.wb-focus { vector-effect: non-scaling-stroke; pointer-events: none; }
+/* 斜纹是叠在平涂之上的辅助层：不接收点击，不产生第二个要素入口 */
+path.wb-hatch { vector-effect: non-scaling-stroke; pointer-events: none; }
+/* 只读浏览的蓝边与光晕：纯视觉，不接收点击，也不作为答复 */
+/* 点选的底图面：用它自己的描边色、按「选中加粗倍数」画；不再自带蓝色光晕。 */
+path.wb-browse {
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- 目标层（关注对象）
+
+   默认档：只描边、不填色；线宽与红点大小由「样式调节」统一改（CSS 变量唯一来源）。
+   看得见的线很细，可点的是另画的透明命中层：审批台只认描边（3.5px 命中线），
+   看台的框内也算选中（透明填充）。当前项按线宽 ×「选中加粗倍数」描边（默认 2，
+   面／线／点同一口径，点选的底图面同一条路），另有红点加圈与框内恢复底图原色。
+   .wb-pin 从 workbench.css 原样移入共用。 */
+.leaflet-interactive.wb-target { cursor: pointer; pointer-events: stroke; }
+path.wb-target { vector-effect: non-scaling-stroke; }
+/* 透明命中线：宽度固定 3.5px（等于旧线宽），不随「目标线宽」变。 */
+.leaflet-interactive.wb-target-hit { pointer-events: stroke; cursor: pointer; }
+path.wb-target-hit { vector-effect: non-scaling-stroke; }
+/* 点目标的命中圆：整个圆都算点得到，不只 1px 的环（半径 9 不变）。 */
+.leaflet-interactive.wb-target-dot { pointer-events: all; }
+/* 框内命中：透明填充（fillOpacity 0）；不进淡化、不进 MAP_FOCUS_FILLED 校验。 */
+.leaflet-interactive.wb-target-area { pointer-events: fill; cursor: pointer; }
+path.wb-target-area { vector-effect: non-scaling-stroke; }
+/* 当前项：线宽由 JS 取线宽 × 选中加粗倍数（面／线／点同一口径），无光晕。 */
+.leaflet-interactive.wb-target-current { cursor: default; }
+.wb-focus-note { padding: 6px 8px; color: var(--warn); }
+
+.wb-pin { background: none; border: 0; }
+.wb-pin .dot {
+  position: absolute;
+  left: calc(-1 * var(--wb-pin-size) / 2);
+  top: calc(-1 * var(--wb-pin-size) / 2);
+  width: var(--wb-pin-size);
+  height: var(--wb-pin-size);
+  background: var(--pin);
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #00000045;
+  cursor: pointer;
+}
+/* 可点范围不随可见圆点变：22px 的透明命中区，圆心始终对齐（不按 10px 写死偏移）。 */
+.wb-pin .dot::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 11px);
+  top: calc(50% - 11px);
+  width: 22px;
+  height: 22px;
+}
+.wb-pin[data-current="1"] .dot { box-shadow: 0 0 0 3px #ffd9df, 0 1px 3px #00000045; }
+
+.wb-label { background: none; border: 0; pointer-events: none; }
+/* 带 entry 的标注（块号）是图上入口：手形光标，点击走与红点相同的消歧路径。 */
+.wb-label[data-label-entry] { pointer-events: auto; cursor: pointer; }
+.wb-label span {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  line-height: 1.1;
+  padding: 0 2px;
+  paint-order: stroke;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff;
+}
+.wb-label-land span { font-size: 11px; color: #22402a; }
+.wb-label-zone span { font-size: 12px; font-weight: 700; color: #4a2c73; }
+.wb-label-off { display: none !important; }
+
+/* ---------------------------------------------------------------- 断点 */
+
+@media (min-width: 900px) {
+  .app-shell { grid-template-columns: 208px minmax(0, 1fr); }
+  .batch-info { padding: 10px 10px 7px; }
+  .copy-row { flex-direction: row; align-items: center; justify-content: space-between; }
+  .handoff { padding: 9px 10px; }
+  .current { padding: 8px 12px 10px; max-height: 40dvh; }
+  .step-buttons { right: 12px; top: 8px; }
+  .zoom-line { width: 150px; }
+  .map-tools { gap: 6px 10px; padding: 4px 12px; }
+  .filterbar button { font-size: 11px; }
+  .current-head h2 { font-size: 13.5px; }
+}
+
+@media (max-height: 620px) {
+  .current { max-height: 42dvh; }
+  .handoff { max-height: 46%; }
+  .batch-sub { display: none; }
+  .queue-tip { display: none; }
+}
+
+/* 手机：上下布局。
+   560px 以下不再左右分栏——132px 的左栏把地图挤到 250px 宽，图上的对象只有指甲盖大，
+   清单里的字也一直在裁。改成单列：图面在上，任务内容依次在下。
+   左栏与右栏两个包裹层用 `display: contents` 拆掉（盒子不生成，子元素直接成为列的子项），
+   这样「图在上、内容在下」只用 `order` 就够，不用为手机另建一套 DOM。 */
+@media (max-width: 560px) {
+  html, body { height: auto; overflow: visible; }
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .batch-sidebar, .detail-workspace, .review-main { display: contents; }
+
+  /* 一屏顺序：工具条 → 摘要 → 图 → 当前块 → 清单 → 复制条 */
+  .map-tools { order: 1; padding: 5px 8px; gap: 5px 8px; }
+  .batch-info { order: 2; padding: 5px 10px 6px; border-bottom: 1px solid var(--line-soft); }
+  .wb-map-wrap { order: 3; flex: none; height: clamp(200px, 38dvh, 380px); }
+  .current { order: 4; flex: none; max-height: none; overflow: visible; padding: 8px 10px 10px; }
+  .queue { order: 5; flex: none; padding: 0 10px; }
+  .queue-list { overflow: visible; }
+  /* 复制条钉在底部：手机上一屏看不到页脚，复制不该靠下滑去够 */
+  .handoff {
+    order: 6;
+    position: sticky;
+    bottom: 0;
+    z-index: 650;
+    max-height: 50dvh;
+    padding: 7px 10px;
+    box-shadow: 0 -2px 8px #00000014;
+  }
+
+  .copy-row { flex-direction: row; align-items: center; justify-content: space-between; }
+  .copy { font-size: 13.5px; padding: 9px 14px; }
+  .payload-preview { font-size: 11px; }
+
+  .zoom-line { width: 108px; }
+  .map-actions button { font-size: 12px; padding: 6px 6px; }
+  .tool-btn { font-size: 12px; padding: 6px 10px; }
+  .wb-themes label { font-size: 12.5px; }
+
+  .brand h1, .batch-sub { display: none; }
+  .wb-counts { font-size: 11.5px; }
+  .filterbar button { font-size: 12px; padding: 7px 4px; }
+  .queue-item { font-size: 12.5px; }
+  .queue-tip { font-size: 11px; }
+  .current-head h2 { font-size: 14.5px; }
+  .step-buttons { font-size: 11px; right: 10px; top: 8px; }
+  .step-buttons button { padding: 4px 9px; font-size: 19px; }
+  body[data-steps="on"] .current-head { padding-right: 96px; }
+}

@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 1,
+  "assetId": "R06-delivery-directory-spec",
+  "profiles": {
+    "NORMAL": {
+      "rootCode": "N",
+      "rootTemplate": "[XZQDM]*村庄规划成果",
+      "folders": [
+        {
+          "code": "N_WB",
+          "name": "1.规划文本",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "N_WB_1",
+              "nameTemplate": "管控规则",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_WB_2",
+              "nameTemplate": "规划文本",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "N_TJ",
+          "name": "2.规划图件",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "N_TJ_1",
+              "nameTemplate": "*村域综合规划图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_TJ_2",
+              "nameTemplate": "*村域综合现状图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_TJ_3",
+              "nameTemplate": "*近期实施项目图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_TJ_4",
+              "nameTemplate": "*农村居民点规划布局图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_TJ_5",
+              "nameTemplate": "*主要农村居民点总平面示意图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_TJ_6",
+              "nameTemplate": "*历史文化保护规划图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "N_TJ_99",
+              "nameTemplate": "*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "N_TJ_9",
+              "nameTemplate": "THUMBS",
+              "extensions": [
+                ".DB"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "N_BG",
+          "name": "3.规划表格",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "N_BG_1",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".MDB"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_BG_2",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "N_BG_3",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".LDB"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "N_BG_4",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".CGCG"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "N_SJK",
+          "name": "4.规划数据库",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "N_SJK_1",
+              "nameTemplate": "村庄规划数据库",
+              "extensions": [
+                ".MDB"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_SJK_2",
+              "nameTemplate": "村庄规划数据库",
+              "extensions": [
+                ".LDB"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "N_SJK_3",
+              "nameTemplate": "村庄规划数据库",
+              "extensions": [
+                ".CGCG"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "N_QT",
+          "name": "5.其他文件",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "N_QT_1",
+              "nameTemplate": "公示文件",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_QT_2",
+              "nameTemplate": "[XZQDM][XZQMC]质量检查报告",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "N_QT_3",
+              "nameTemplate": "[XZQDM][XZQMC]质量检查记录",
+              "extensions": [
+                ".XLS"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "N_QT_4",
+              "nameTemplate": "村民委员会审议意见",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_QT_5",
+              "nameTemplate": "村民会议或村民代表会议审议讨论通过的决议",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_QT_6",
+              "nameTemplate": "县级自然资源部门审查通过意见（附专家论证通过意见）",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_QT_7",
+              "nameTemplate": "项目负责人和参与人员职称证",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_QT_8",
+              "nameTemplate": "驻村工作记录表",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_QT_9",
+              "nameTemplate": "村庄规划村民版成果",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_QT_99",
+              "nameTemplate": "*",
+              "extensions": [
+                ".JPG",
+                ".PDF",
+                ".XLS",
+                ".XLSX",
+                ".DOC",
+                ".DOCX",
+                ".MDB",
+                ".ZIP",
+                ".RAR",
+                ".CGCG"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "N_QT_19",
+              "nameTemplate": "THUMBS",
+              "extensions": [
+                ".DB"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "N_YG",
+          "name": "6.阳光系统公开材料文件",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "N_YG_1",
+              "nameTemplate": "*村域综合规划图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_YG_2",
+              "nameTemplate": "*主要农村居民点总平面示意图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_YG_3",
+              "nameTemplate": "*历史文化保护规划图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "N_YG_4",
+              "nameTemplate": "基本信息表",
+              "extensions": [
+                ".XLS",
+                ".XLSX"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "N_YG_99",
+              "nameTemplate": "*",
+              "extensions": [
+                ".JPG",
+                ".PDF",
+                ".XLS",
+                ".XLSX",
+                ".DOC",
+                ".DOCX",
+                ".MDB",
+                ".ZIP",
+                ".RAR"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "N_YG_9",
+              "nameTemplate": "THUMBS",
+              "extensions": [
+                ".DB"
+              ],
+              "necessity": "O"
+            }
+          ]
+        }
+      ]
+    },
+    "SIMPLE": {
+      "rootCode": "S",
+      "rootTemplate": "[XZQDM]*村庄规划成果",
+      "folders": [
+        {
+          "code": "S_WB",
+          "name": "1.规划文本",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "S_WB_99",
+              "nameTemplate": "*",
+              "extensions": [
+                ".PDF",
+                ".DOC",
+                ".XLS",
+                ".DOCX",
+                ".XLSX"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "S_TJ",
+          "name": "2.规划图件",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "S_TJ_99",
+              "nameTemplate": "*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "S_TJ_9",
+              "nameTemplate": "THUMBS",
+              "extensions": [
+                ".DB"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "S_BG",
+          "name": "3.规划表格",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "S_BG_1",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".MDB"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "S_BG_2",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "S_BG_3",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".LDB"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "S_BG_4",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".CGCG"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "S_SJK",
+          "name": "4.规划数据库",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "S_SJK_1",
+              "nameTemplate": "村庄规划数据库",
+              "extensions": [
+                ".MDB"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "S_SJK_2",
+              "nameTemplate": "村庄规划数据库",
+              "extensions": [
+                ".LDB"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "S_SJK_3",
+              "nameTemplate": "村庄规划数据库",
+              "extensions": [
+                ".CGCG"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "S_QT",
+          "name": "5.其他文件",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "S_QT_1",
+              "nameTemplate": "公示文件",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "S_QT_2",
+              "nameTemplate": "[XZQDM][XZQMC]质量检查报告",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "S_QT_3",
+              "nameTemplate": "[XZQDM][XZQMC]质量检查记录",
+              "extensions": [
+                ".XLS"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "S_QT_4",
+              "nameTemplate": "县政府经评估可继续使用的文件",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "S_QT_99",
+              "nameTemplate": "*",
+              "extensions": [
+                ".JPG",
+                ".PDF",
+                ".XLS",
+                ".XLSX",
+                ".DOC",
+                ".DOCX",
+                ".MDB",
+                ".ZIP",
+                ".RAR",
+                ".CGCG"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "S_QT_9",
+              "nameTemplate": "THUMBS",
+              "extensions": [
+                ".DB"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "S_YG",
+          "name": "6.阳光系统公开材料文件",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "S_YG_1",
+              "nameTemplate": "基本信息表",
+              "extensions": [
+                ".XLS",
+                ".XLSX"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "S_YG_99",
+              "nameTemplate": "*",
+              "extensions": [
+                ".JPG",
+                ".PDF",
+                ".XLS",
+                ".XLSX",
+                ".DOC",
+                ".DOCX",
+                ".MDB",
+                ".ZIP",
+                ".RAR"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "S_YG_9",
+              "nameTemplate": "THUMBS",
+              "extensions": [
+                ".DB"
+              ],
+              "necessity": "O"
+            }
+          ]
+        }
+      ]
+    },
+    "UPDATE": {
+      "rootCode": "U",
+      "rootTemplate": "[XZQDM]*村庄规划成果（动态维护*）",
+      "folders": [
+        {
+          "code": "U_BG",
+          "name": "3.规划表格",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "U_BG_1",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".MDB"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_BG_2",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_BG_3",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".LDB"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_BG_4",
+              "nameTemplate": "规划表格",
+              "extensions": [
+                ".CGCG"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "U_QT",
+          "name": "5.其他文件",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "U_QT_1",
+              "nameTemplate": "村庄规划动态维护公示文件",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_QT_19",
+              "nameTemplate": "THUMBS",
+              "extensions": [
+                ".DB"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_QT_2",
+              "nameTemplate": "[XZQDM][XZQMC]质量检查报告",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_QT_3",
+              "nameTemplate": "[XZQDM][XZQMC]质量检查记录",
+              "extensions": [
+                ".XLS"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_QT_4",
+              "nameTemplate": "村民委员会审议意见",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_QT_5",
+              "nameTemplate": "村民会议或村民代表会议动态维护讨论通过决议",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_QT_6",
+              "nameTemplate": "县级自然资源部门关于村庄规划动态维护审查通过意见",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_QT_7",
+              "nameTemplate": "乡镇人民政府关于村庄规划动态维护申请书",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_QT_8",
+              "nameTemplate": "规划说明书",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_QT_9",
+              "nameTemplate": "*",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_QT_99",
+              "nameTemplate": "*",
+              "extensions": [
+                ".JPG",
+                ".PDF",
+                ".XLS",
+                ".XLSX",
+                ".DOC",
+                ".DOCX",
+                ".MDB",
+                ".ZIP",
+                ".RAR",
+                ".CGCG"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "U_SJK",
+          "name": "4.规划数据库",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "U_SJK_1",
+              "nameTemplate": "村庄规划数据库",
+              "extensions": [
+                ".MDB"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_SJK_2",
+              "nameTemplate": "村庄规划数据库",
+              "extensions": [
+                ".LDB"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_SJK_3",
+              "nameTemplate": "村庄规划数据库",
+              "extensions": [
+                ".CGCG"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "U_TJ",
+          "name": "2.规划图件",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "U_TJ_1",
+              "nameTemplate": "*村域综合规划图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_TJ_2",
+              "nameTemplate": "*村域综合现状图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_TJ_3",
+              "nameTemplate": "*近期实施项目图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_TJ_4",
+              "nameTemplate": "*农村居民点规划布局图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_TJ_5",
+              "nameTemplate": "*主要农村居民点总平面示意图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_TJ_6",
+              "nameTemplate": "*历史文化保护规划图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_TJ_9",
+              "nameTemplate": "THUMBS",
+              "extensions": [
+                ".DB"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_TJ_99",
+              "nameTemplate": "*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "U_WB",
+          "name": "1.规划文本",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "U_WB_1",
+              "nameTemplate": "管控规则",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_WB_2",
+              "nameTemplate": "规划文本",
+              "extensions": [
+                ".PDF"
+              ],
+              "necessity": "O"
+            }
+          ]
+        },
+        {
+          "code": "U_YG",
+          "name": "6.阳光系统公开材料文件",
+          "necessity": "M",
+          "files": [
+            {
+              "code": "U_YG_1",
+              "nameTemplate": "*村域综合规划图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_YG_2",
+              "nameTemplate": "*农村居民点规划布局图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_YG_3",
+              "nameTemplate": "*历史文化保护规划图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_YG_4",
+              "nameTemplate": "基本信息表",
+              "extensions": [
+                ".XLS",
+                ".XLSX"
+              ],
+              "necessity": "M"
+            },
+            {
+              "code": "U_YG_9",
+              "nameTemplate": "THUMBS",
+              "extensions": [
+                ".DB"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_YG_99",
+              "nameTemplate": "*",
+              "extensions": [
+                ".JPG",
+                ".PDF",
+                ".XLS",
+                ".XLSX",
+                ".DOC",
+                ".DOCX",
+                ".MDB",
+                ".ZIP",
+                ".RAR"
+              ],
+              "necessity": "O"
+            },
+            {
+              "code": "U_YG_5",
+              "nameTemplate": "*动态维护前后对比图*",
+              "extensions": [
+                ".JPG"
+              ],
+              "necessity": "M"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

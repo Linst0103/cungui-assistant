@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全隐患或误传敏感数据（私密通道）
+    url: https://github.com/Linst0103/cungui-assistant/security/advisories/new
+    about: 如发现安全隐患或意外包含敏感路径/真实业务信息，请勿公开提交 Issue，通过私密安全通道联系维护者。

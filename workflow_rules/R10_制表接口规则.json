@@ -1,0 +1,839 @@
+{
+  "schemaVersion": 1,
+  "assetId": "T17-R10-tabulator-interface",
+  "assetTitle": "R10 制表接口规则（T17 成稿）",
+  "ruleVersion": "2026-10-12-r4",
+  "revisionNote": "v0.1.0 现行口径与已知实测边界：①行政区参数显式入参优先于空间库推导，参数与推导值不一致时在报告中提醒；推导失败且无参数时退出码为 2；②PC-10 写前结构门仅比对制表器生成的 GHZBB/KJGNJGTZB 两张表，不校验人工填报的 JQJSXMJHB；③三张表结构均内置于本契约（源于官方图层字段规范），其中 JQJSXMJHB.BZ 显式定为 50（官方规范未定长度，取手工模板实测值），JQJSXMJHB.GDCS 特例建为 SHORT（官方质检软件仅对表格库报类型错，空间库 JQDLTB.SJNF 同为 LONG 未报；规范中 FIELD_LENGTH=4 与 2 字节的表面矛盾保留观察）；④制表自检项 4201/4202/4304 维持阻断，4401/2301 仅输出提示报告不改退出码；⑤GHZBB.ZBMC 官方值域实测 15 项（骨架取 11 项子集），解析外部官方 CSV 时注意不要用 universal-newline 吞掉字段内 0x0D。",
+  "status": "v0.1.0 生效",
+  "confirmedDate": "2026-10-10",
+  "scope": {
+    "stage": "T17（R10）",
+    "consumers": [
+      "T18 制表器 generate_planning_tables.py"
+    ],
+    "object": "制表器对空间库的输入假设、行政区划推导口径、参数语义、GHZBB 指标骨架、表格库自建结构与运行时前置校验",
+    "purpose": "把输入假设固化成机器可读规则，制表器开工时按它自检（D5）：空间库将来变了，坏在开工而不是坏在错数",
+    "notInScope": [
+      "KJGNJGTZB 29 行的取数 SQL 与归类常量（KJ_VILLAGE/KJ_URBAN/KJ_JCQS 与 GHZBB 各指标的面积公式属制表器逻辑，由 官方三调与规划地类口径 把关，本资产不复制）",
+      "质检规则本身（官方公开标准 CSV 为唯一权威，本资产只引用）",
+      "JQJSXMJHB 内容填报（人工数据，D9）",
+      "目录层级/报表/工程文件检查（D6，质检软件职责）"
+    ]
+  },
+  "factSources": {
+    "executionPlan": {
+      "path": "现行设计约定（制表规则口径）",
+      "role": "T17 内容清单与 D1–D5 规则约定",
+      "readOnly": true
+    },
+    "structureSnapshot": {
+      "path": "workflow_rules/标准图层结构快照.json",
+      "role": "空间库七个要素类字段类型/长度的实测基准（T01）",
+      "readOnly": true
+    },
+    "tabulator": {
+      "path": "scripts/generate_planning_tables.py",
+      "role": "制表器现状行为的事实源；R10 不得与之矛盾",
+      "readOnly": true
+    },
+    "emptyTemplateProbe": {
+      "date": "2026-10-08",
+      "method": "ACE adSchemaColumns 只读探针（TEMP 副本）",
+      "findings": "模板为个人 GDB 容器，三表 0 行；GHZBB/KJGNJGTZB 主键为必填非自增 OBJECTID_1，JQJSXMJHB 主键为 GDB 管理的 OBJECTID；Char 字段长度与 官方图层字段规范 一致；JQJSXMJHB.BZ 实测长度 50；YDMJ 模板实测为单精度，与 官方图层字段规范 的 DOUBLE 冲突——按 D1 以 官方图层字段规范 为准",
+      "readOnly": true
+    }
+  },
+  "spatialInputs": {
+    "note": "制表器读取的图层与字段（清单复制自其 dump 查询）；类型以快照为权威，加载时逐项比对，漂移即加载失败。Shape_Area 是容器管理的几何面积字段，不在快照业务字段之列，故单独标注 managedSource。",
+    "GHDLTB": {
+      "fields": [
+        {
+          "name": "GHDLBM",
+          "esriType": "String",
+          "role": "规划地类代码，KJGNJGTZB 取数分组键"
+        },
+        {
+          "name": "SSBJLX",
+          "esriType": "String",
+          "role": "设施标志类型，INSTR(BZ,'Z') 等价判定用"
+        },
+        {
+          "name": "GHDLMC",
+          "esriType": "String",
+          "role": "规划地类名称，4401 对照"
+        },
+        {
+          "name": "GHDLMJ",
+          "esriType": "Double",
+          "role": "图斑面积，2301 一致性自检"
+        }
+      ],
+      "managedFields": [
+        {
+          "name": "Shape_Area",
+          "role": "几何面积，汇总取数"
+        }
+      ]
+    },
+    "JQDLTB": {
+      "fields": [
+        {
+          "name": "JQDLBM",
+          "esriType": "String",
+          "role": "基期地类代码，取数分组键"
+        },
+        {
+          "name": "BZ",
+          "esriType": "String",
+          "role": "备注，INSTR(BZ,'Z')>0 判城镇归属"
+        },
+        {
+          "name": "TBDLMJ",
+          "esriType": "Double",
+          "role": "图斑地类面积（dump 读取，汇总备用）"
+        },
+        {
+          "name": "KCMJ",
+          "esriType": "Double",
+          "role": "扣除面积（dump 读取，汇总备用）"
+        },
+        {
+          "name": "ZLDWMC",
+          "esriType": "String",
+          "role": "权利人名称，行政区名称推导源"
+        }
+      ],
+      "managedFields": [
+        {
+          "name": "Shape_Area",
+          "role": "几何面积，汇总取数"
+        }
+      ]
+    },
+    "GKBJ": {
+      "fields": [
+        {
+          "name": "GKBJLXDM",
+          "esriType": "String",
+          "role": "管控边界类型代码，GHZBB 红线/永基取数键"
+        }
+      ],
+      "managedFields": [
+        {
+          "name": "Shape_Area",
+          "role": "几何面积，汇总取数"
+        }
+      ]
+    },
+    "CJDCQ": {
+      "fields": [
+        {
+          "name": "ZLDWDM",
+          "esriType": "String",
+          "role": "权利人代码，行政区代码推导源（前 12 位）"
+        }
+      ],
+      "managedFields": [
+        {
+          "name": "Shape_Area",
+          "role": "几何面积，村域总面积对照"
+        }
+      ]
+    }
+  },
+  "derivations": {
+    "xzqdm": {
+      "basis": "D4（实测 CJDCQ.ZLDWDM 前 12 位）",
+      "source": "CJDCQ.ZLDWDM 前 12 位（去重后必须唯一）",
+      "priority": [
+        "显式参数 --xzqdm 优先；与空间库推导值不一致时在报告中提醒（退出码不变，已采用参数）",
+        "未提供参数时用空间库推导值；名称来自推导时报告注明“由 JQDLTB.ZLDWMC 推导，请核对；不对时用 --xzqmc 指定”",
+        "两者皆无 -> 阻断（退出码 2，按代码事实 block_exit），不静默、不沿用旧表格库值"
+      ]
+    },
+    "xzqmc": {
+      "basis": "D4（JQDLTB.ZLDWMC 去最后一个县/市/区/镇/乡/街道前缀；不得用 QSDWMC）",
+      "source": "JQDLTB.ZLDWMC 去重后唯一 -> 去前缀；多值即推导失败",
+      "priority": "同 xzqdm（显式参数优先）"
+    }
+  },
+  "parameters": {
+    "currentPop": {
+      "cli": "--current-pop",
+      "required": true,
+      "constraint": "正整数",
+      "basis": "D3：全表唯一不能从图上算出的数（人均村庄建设用地面积一行要用）；不提供即拒绝运行",
+      "replaces": "旧版『不提供则静默少一行继续』"
+    },
+    "planPop": {
+      "cli": "--plan-pop",
+      "required": true,
+      "constraint": "正整数",
+      "basis": "同 currentPop"
+    },
+    "spatialDb": {
+      "cli": "--spatial-db",
+      "required": true,
+      "constraint": "只读（ACE Mode=Read 打开）；与 --table-db 同路径即拒绝"
+    },
+    "tableDb": {
+      "cli": "--table-db",
+      "required": true,
+      "constraint": "生成目标：不存在时经 ArcPy worker 自建空库（D1）；已存在时按工作流 A 先同目录备份再更新 GHZBB/KJGNJGTZB 两表，JQJSXMJHB 不动",
+      "note": "--no-write 试运行不要求目标文件预先存在"
+    },
+    "rulesDir": {
+      "fixed": "内置规则目录 workflow_rules/",
+      "constraint": "计算与 r10_r11_rules 校验固定使用同一份内置规则目录 workflow_rules/"
+    },
+    "noWrite": {
+      "cli": "--no-write",
+      "constraint": "只计算与自检，不写库、不建库"
+    }
+  },
+  "ghzbbSkeleton": {
+    "basis": "D2：从制表器代码常量迁入，代码只读本资产；名称/约束性/单位与标准合规表格库逐字一致",
+    "note": "骨架是 官方图层字段规范 GHZBB.ZBMC 值域（实测 15 项）的子集——制表器只写这 11 行；值域中其余 4 项（大陆自然海岸线保有率、自然和文化遗产、村庄户籍数、村庄户籍人口）无图上来源，不在制表器职责内。加载断言：骨架全部落入值域、约束性/单位全部落入各自值域，重复名即失败。",
+    "indicators": [
+      {
+        "name": "村域建设用地总面积",
+        "zbsx": "约束性",
+        "zbdw": "公顷"
+      },
+      {
+        "name": "村域城乡建设用地面积",
+        "zbsx": "约束性",
+        "zbdw": "公顷"
+      },
+      {
+        "name": "村庄建设用地规模",
+        "zbsx": "预期性",
+        "zbdw": "公顷"
+      },
+      {
+        "name": "公共管理与公共服务用地规模",
+        "zbsx": "预期性",
+        "zbdw": "公顷"
+      },
+      {
+        "name": "公用设施用地规模",
+        "zbsx": "预期性",
+        "zbdw": "公顷"
+      },
+      {
+        "name": "人均村庄建设用地面积",
+        "zbsx": "预期性",
+        "zbdw": "平方米/人"
+      },
+      {
+        "name": "生态保护红线面积",
+        "zbsx": "约束性",
+        "zbdw": "公顷"
+      },
+      {
+        "name": "永久基本农田保护面积",
+        "zbsx": "约束性",
+        "zbdw": "公顷"
+      },
+      {
+        "name": "耕地保有量",
+        "zbsx": "约束性",
+        "zbdw": "公顷"
+      },
+      {
+        "name": "林地保有量",
+        "zbsx": "约束性",
+        "zbdw": "公顷"
+      },
+      {
+        "name": "湿地面积",
+        "zbsx": "约束性",
+        "zbdw": "公顷"
+      }
+    ]
+  },
+  "tableCreation": {
+    "basis": "D1：三张表结构全部按 官方图层字段规范 从权威 CSV 建，二进制空模板已退役且不再随包提供；JQJSXMJHB 建 0 行空表（人工数据）",
+    "method": "ArcPy CreatePersonalGDB（个人地理数据库容器，与模板同形态）+ CreateTable + AddField，经 py2.7 worker 在 ASCII TEMP 暂存建库，py3 侧无替换搬移到 --table-db（ArcGIS 10.8 不能直写 WSL UNC）",
+    "structureAuthority": "福建省现行规划表格库标准字段规范（运行时经加载器解析，代码不留结构副本）",
+    "varcharLengthRule": "官方图层字段规范 中 VARCHAR 不带长度；默认建库长度取 255（Jet TEXT 上限；T01 快照中所有可测 VARCHAR/BZ 均为 255）。例外按 varcharLengthOverrides 显式登记。JQJSXMJHB.BZ=50 的出处：2026-10-09 现行口径 R3——官方图层字段规范 未定该字段长度，取手工实际在用模板的实测值 50，不自创 255",
+    "containerFields": "OBJECTID 由 GDB 管理（符合规划表格库主键规范）；不建 OBJECTID_1——它是模板旧表的手工键，自建库不复制。写入通路回读已兼容两种键名",
+    "nullable": "所有业务字段按 GDB 默认 NULLABLE 建立：模板实测 Jet 层全部可空（官方图层字段规范 的 M 约束在 Jet 层不落地），M/O 只记录、不阻断（沿用 T16 S02 口径：别名/可空性是容器细节）",
+    "structureSelfCheck": "建库后 worker 侧回读字段清单与 官方图层字段规范 解析结果逐字段比对（名称/类型/文本长度），不一致即失败不发布；对已存在的 --table-db，写库前做同一结构门"
+  },
+  "runtimeChecks": {
+    "basis": "D5：R10 是运行时门卫；以下为制表器开工时逐项校验项，任一失败即拒绝运行并明确报错（退出码 2，按代码事实 block_exit），不进入计算",
+    "items": [
+      {
+        "id": "PC-01",
+        "check": "--spatial-db 文件存在"
+      },
+      {
+        "id": "PC-02",
+        "check": "--spatial-db 与 --table-db 不同路径"
+      },
+      {
+        "id": "PC-03",
+        "check": "ACE 只读通路能打开空间库（dump 前置）"
+      },
+      {
+        "id": "PC-04",
+        "check": "空间库含 GHDLTB/JQDLTB/GKBJ/CJDCQ 四个图层"
+      },
+      {
+        "id": "PC-05",
+        "check": "四图层含 spatialInputs 登记的全部字段，类型与快照一致（经 ACE adSchemaColumns）"
+      },
+      {
+        "id": "PC-06",
+        "check": "CJDCQ.ZLDWDM 可唯一推导 12 位行政区代码，或用户已显式传参（D4）；两者皆无即阻断"
+      },
+      {
+        "id": "PC-07",
+        "check": "JQDLTB.ZLDWMC 可唯一推导行政区名称，或用户已显式传参（D4）；两者皆无即阻断"
+      },
+      {
+        "id": "PC-08",
+        "check": "--current-pop/--plan-pop 均已提供且为正整数（D3）"
+      },
+      {
+        "id": "PC-09",
+        "check": "内置的官方三调与规划地类口径（KJGNJGTZB）必须为 29 行且与内置表结构中的 KJGNJGTZB.YDLXMC 值域一致：不符时 R10 资产加载即失败（加载器 _check_rules02_matches_ydlxmc_domain，RuleError -> 退出码 2），不是只警告"
+      },
+      {
+        "id": "PC-10",
+        "check": "写库前：目标表格库（存在时）与内置官方表结构逐字段一致（D1 自检）；只比对制表器生成的 GHZBB 与 KJGNJGTZB 两张表，JQJSXMJHB 等非生成表不进结构门",
+        "tables": [
+          "GHZBB",
+          "KJGNJGTZB"
+        ]
+      }
+    ]
+  },
+  "tableSchemas": {
+    "GHZBB": {
+      "key": "OBJECTID",
+      "fields": [
+        {
+          "name": "XZQDM",
+          "esriType": "TEXT",
+          "length": 12,
+          "constraint": "M"
+        },
+        {
+          "name": "XZQMC",
+          "esriType": "TEXT",
+          "length": 100,
+          "constraint": "M"
+        },
+        {
+          "name": "ZBMC",
+          "esriType": "TEXT",
+          "length": 100,
+          "constraint": "M"
+        },
+        {
+          "name": "ZBSX",
+          "esriType": "TEXT",
+          "length": 10,
+          "constraint": "M"
+        },
+        {
+          "name": "ZBDW",
+          "esriType": "TEXT",
+          "length": 10,
+          "constraint": "M"
+        },
+        {
+          "name": "XZJQN",
+          "esriType": "DOUBLE",
+          "length": null,
+          "constraint": "M"
+        },
+        {
+          "name": "GHMBN",
+          "esriType": "DOUBLE",
+          "length": null,
+          "constraint": "M"
+        }
+      ]
+    },
+    "KJGNJGTZB": {
+      "key": "OBJECTID",
+      "fields": [
+        {
+          "name": "XZQDM",
+          "esriType": "TEXT",
+          "length": 12,
+          "constraint": "M"
+        },
+        {
+          "name": "XZQMC",
+          "esriType": "TEXT",
+          "length": 100,
+          "constraint": "M"
+        },
+        {
+          "name": "YDLXBM",
+          "esriType": "TEXT",
+          "length": 20,
+          "constraint": "O"
+        },
+        {
+          "name": "YDLXMC",
+          "esriType": "TEXT",
+          "length": 60,
+          "constraint": "M"
+        },
+        {
+          "name": "JQXZNMJ",
+          "esriType": "DOUBLE",
+          "length": null,
+          "constraint": "M"
+        },
+        {
+          "name": "JQXZNBZ",
+          "esriType": "FLOAT",
+          "length": null,
+          "constraint": "M"
+        },
+        {
+          "name": "GHMBNMJ",
+          "esriType": "DOUBLE",
+          "length": null,
+          "constraint": "M"
+        },
+        {
+          "name": "GHMBNBZ",
+          "esriType": "FLOAT",
+          "length": null,
+          "constraint": "M"
+        },
+        {
+          "name": "GHQNMJZJ",
+          "esriType": "DOUBLE",
+          "length": null,
+          "constraint": "O"
+        }
+      ]
+    },
+    "JQJSXMJHB": {
+      "key": "OBJECTID",
+      "fields": [
+        {
+          "name": "XZQDM",
+          "esriType": "TEXT",
+          "length": 12,
+          "constraint": "M"
+        },
+        {
+          "name": "XZQMC",
+          "esriType": "TEXT",
+          "length": 100,
+          "constraint": "M"
+        },
+        {
+          "name": "XMLX",
+          "esriType": "TEXT",
+          "length": 20,
+          "constraint": "M"
+        },
+        {
+          "name": "XMMC",
+          "esriType": "TEXT",
+          "length": 100,
+          "constraint": "M"
+        },
+        {
+          "name": "YDMJ",
+          "esriType": "DOUBLE",
+          "length": null,
+          "constraint": "M"
+        },
+        {
+          "name": "GDCS",
+          "esriType": "SHORT",
+          "length": null,
+          "constraint": "O"
+        },
+        {
+          "name": "FMGK",
+          "esriType": "TEXT",
+          "length": 100,
+          "constraint": "O"
+        },
+        {
+          "name": "JSNX",
+          "esriType": "TEXT",
+          "length": 20,
+          "constraint": "O"
+        },
+        {
+          "name": "TZE",
+          "esriType": "DOUBLE",
+          "length": null,
+          "constraint": "O"
+        },
+        {
+          "name": "JYZJLY",
+          "esriType": "TEXT",
+          "length": 100,
+          "constraint": "O"
+        },
+        {
+          "name": "BZ",
+          "esriType": "TEXT",
+          "length": 50,
+          "constraint": "O"
+        }
+      ]
+    }
+  },
+  "kjgnjgtzbRows": [
+    {
+      "rowIndex": 4,
+      "ydlx": "耕地",
+      "ydlxbm": "01",
+      "prefixes": [
+        "01"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 5,
+      "ydlx": "园地",
+      "ydlxbm": "02",
+      "prefixes": [
+        "02"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 6,
+      "ydlx": "林地",
+      "ydlxbm": "03",
+      "prefixes": [
+        "03"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 7,
+      "ydlx": "草地",
+      "ydlxbm": "04",
+      "prefixes": [
+        "04"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 8,
+      "ydlx": "湿地",
+      "ydlxbm": "05",
+      "prefixes": [
+        "05"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 9,
+      "ydlx": "农业设施建设用地",
+      "ydlxbm": "06",
+      "prefixes": [
+        "06"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 10,
+      "ydlx": "城镇用地",
+      "ydlxbm": "",
+      "prefixes": [
+        "0701"
+      ],
+      "exact": [
+        "0702"
+      ],
+      "exclude": [],
+      "urbanSplit": false,
+      "isUrbanBucket": true
+    },
+    {
+      "rowIndex": 11,
+      "ydlx": "居住用地",
+      "ydlxbm": "0703-0704",
+      "prefixes": [
+        "0703"
+      ],
+      "exact": [
+        "0704"
+      ],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 12,
+      "ydlx": "公共管理与公共服务用地",
+      "ydlxbm": "08",
+      "prefixes": [
+        "08"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 13,
+      "ydlx": "商业服务业用地",
+      "ydlxbm": "09",
+      "prefixes": [
+        "09"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 14,
+      "ydlx": "工业用地",
+      "ydlxbm": "1001",
+      "prefixes": [
+        "1001"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 15,
+      "ydlx": "仓储用地",
+      "ydlxbm": "11",
+      "prefixes": [
+        "11"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 16,
+      "ydlx": "城镇村道路用地",
+      "ydlxbm": "1207",
+      "prefixes": [],
+      "exact": [
+        "1207"
+      ],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 17,
+      "ydlx": "交通场站用地",
+      "ydlxbm": "1208",
+      "prefixes": [
+        "1208"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 18,
+      "ydlx": "其他交通设施用地",
+      "ydlxbm": "1209",
+      "prefixes": [],
+      "exact": [
+        "1209"
+      ],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 19,
+      "ydlx": "公用设施用地",
+      "ydlxbm": "1301-1310,1312",
+      "prefixes": [],
+      "exact": [
+        "1301",
+        "1302",
+        "1303",
+        "1304",
+        "1305",
+        "1306",
+        "1307",
+        "1308",
+        "1309",
+        "1310",
+        "1312"
+      ],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 20,
+      "ydlx": "绿地与开敞空间用地",
+      "ydlxbm": "14",
+      "prefixes": [
+        "14"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 21,
+      "ydlx": "留白用地",
+      "ydlxbm": "16",
+      "prefixes": [],
+      "exact": [
+        "16"
+      ],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 22,
+      "ydlx": "空闲地",
+      "ydlxbm": "2301",
+      "prefixes": [],
+      "exact": [
+        "2301"
+      ],
+      "exclude": [],
+      "urbanSplit": true
+    },
+    {
+      "rowIndex": 25,
+      "ydlx": "区域基础设施用地",
+      "ydlxbm": "1201-1206,1311",
+      "prefixes": [],
+      "exact": [
+        "1201",
+        "1202",
+        "1203",
+        "1204",
+        "1205",
+        "1206",
+        "1311"
+      ],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 26,
+      "ydlx": "其他建设用地",
+      "ydlxbm": "15,1002,1003",
+      "prefixes": [
+        "15"
+      ],
+      "exact": [
+        "1002",
+        "1003"
+      ],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 28,
+      "ydlx": "陆地水域",
+      "ydlxbm": "17",
+      "prefixes": [
+        "17"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 29,
+      "ydlx": "渔业用海",
+      "ydlxbm": "18",
+      "prefixes": [
+        "18"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 30,
+      "ydlx": "工矿通信用海",
+      "ydlxbm": "19",
+      "prefixes": [
+        "19"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 31,
+      "ydlx": "交通运输用海",
+      "ydlxbm": "20",
+      "prefixes": [
+        "20"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 32,
+      "ydlx": "游憩用海",
+      "ydlxbm": "21",
+      "prefixes": [
+        "21"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 33,
+      "ydlx": "特殊用海",
+      "ydlxbm": "22",
+      "prefixes": [
+        "22"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 34,
+      "ydlx": "其他土地",
+      "ydlxbm": "23",
+      "prefixes": [
+        "23"
+      ],
+      "exact": [],
+      "exclude": [
+        "2301"
+      ],
+      "urbanSplit": false
+    },
+    {
+      "rowIndex": 35,
+      "ydlx": "其他海域",
+      "ydlxbm": "24",
+      "prefixes": [
+        "24"
+      ],
+      "exact": [],
+      "exclude": [],
+      "urbanSplit": false
+    }
+  ]
+}

@@ -1,0 +1,4704 @@
+{
+ "source_mxd": "templates/map/plan.mxd",
+ "read_only": true,
+ "map": {
+  "name": "图层",
+  "reference_scale": 0,
+  "map_units_int": 9,
+  "map_units": "esriMeters",
+  "layer_count": 5,
+  "layer_order_enumerated": [
+   "村界",
+   "永久基本农田",
+   "生态保护红线",
+   "规划地类",
+   "图例载体"
+  ],
+  "layer_order_note": "IMap.get_Layers enumerates top-of-map first; draw order is the reverse of this list"
+ },
+ "layers": [
+  {
+   "name": "规划地类",
+   "kind": "unique",
+   "transparency_pct": 10,
+   "visible": true,
+   "renderer": "__ComObject",
+   "field_count": 1,
+   "fields": [
+    "GHDLMC"
+   ],
+   "default_symbol": {
+    "type": "SimpleFill",
+    "color": "#E1E1E1",
+    "style": 0,
+    "outline": {
+     "type": "SimpleLine",
+     "color": "#6E6E6E",
+     "width_pt": 0.4,
+     "simple_style": 0,
+     "dash_template": {
+      "readable": false,
+      "present": false,
+      "error": "no ILineProperties"
+     }
+    }
+   },
+   "use_default_symbol": false,
+   "value_count": 175,
+   "classes": [
+    {
+     "value": "一类农村宅基地",
+     "label": "一类农村宅基地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFD966",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "一类城镇住宅用地",
+     "label": "一类城镇住宅用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFFF66",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "一类工业用地",
+     "label": "一类工业用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C49169",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "一类物流仓储用地",
+     "label": "一类物流仓储用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D0B3D4",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "三类城镇住宅用地",
+     "label": "三类城镇住宅用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFFF66",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "三类工业用地",
+     "label": "三类工业用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C49169",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "三类物流仓储用地",
+     "label": "三类物流仓储用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D0B3D4",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "中小学用地",
+     "label": "中小学用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFBF7F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "中等职业教育用地",
+     "label": "中等职业教育用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFBF7F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "乔木林地",
+     "label": "乔木林地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#4C983A",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "二类农村宅基地",
+     "label": "二类农村宅基地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFD966",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "二类城镇住宅用地",
+     "label": "二类城镇住宅用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFFF66",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "二类工业用地",
+     "label": "二类工业用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C49169",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "二类物流仓储用地",
+     "label": "二类物流仓储用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D0B3D4",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "交通场站用地",
+     "label": "交通场站用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "交通运输用地",
+     "label": "交通运输用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "交通运输用海",
+     "label": "交通运输用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#0099CC",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "人工牧草地",
+     "label": "人工牧草地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#A4C179",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "仓储用地",
+     "label": "仓储用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D0B3D4",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "体育场馆用地",
+     "label": "体育场馆用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#DF7FFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "体育用地",
+     "label": "体育用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#DF7FFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "体育训练用地",
+     "label": "体育训练用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#DF7FFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "使领馆用地",
+     "label": "使领馆用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D1CA98",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "供水用地",
+     "label": "供水用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "供热用地",
+     "label": "供热用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "供燃气用地",
+     "label": "供燃气用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "供电用地",
+     "label": "供电用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "储备库用地",
+     "label": "储备库用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9987EB",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "儿童社会福利用地",
+     "label": "儿童社会福利用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF7F9F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "公共交通场站用地",
+     "label": "公共交通场站用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "公共卫生用地",
+     "label": "公共卫生用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF7FBF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "公共管理与公共服务用地",
+     "label": "公共管理与公共服务用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#CD5F84",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "公园绿地",
+     "label": "公园绿地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7AC11B",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "公用设施用地",
+     "label": "公用设施用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "公用设施营业网点用地",
+     "label": "公用设施营业网点用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C74339",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "公路用地",
+     "label": "公路用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他交通设施用地",
+     "label": "其他交通设施用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他公用设施用地",
+     "label": "其他公用设施用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#3D75FF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他商业服务业用地",
+     "label": "其他商业服务业用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF5561",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他园地",
+     "label": "其他园地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7DF49",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他土地",
+     "label": "其他土地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C8CBA7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他教育用地",
+     "label": "其他教育用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFBF7F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他林地",
+     "label": "其他林地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#4C983A",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他沼泽地",
+     "label": "其他沼泽地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#BDE4F9",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他海域",
+     "label": "其他海域",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#94D5EB",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他特殊用地",
+     "label": "其他特殊用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D1CA98",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他特殊用海",
+     "label": "其他特殊用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7F9FFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他社会福利用地",
+     "label": "其他社会福利用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF7F9F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他草地",
+     "label": "其他草地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#A4C179",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "内陆滩涂",
+     "label": "内陆滩涂",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#BDE4F9",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "军事用海",
+     "label": "军事用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7F9FFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "军事设施用地",
+     "label": "军事设施用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D1CA98",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "农业设施建设用地",
+     "label": "农业设施建设用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C7D3D0",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "农村宅基地",
+     "label": "农村宅基地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFD966",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "农村社区服务设施用地",
+     "label": "农村社区服务设施用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFC466",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "冰川及常年积雪",
+     "label": "冰川及常年积雪",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7EBCDF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "医疗卫生用地",
+     "label": "医疗卫生用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF7FBF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "医院用地",
+     "label": "医院用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF7FBF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "可再生能源用海",
+     "label": "可再生能源用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "商业服务业用地",
+     "label": "商业服务业用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C74339",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "商业用地",
+     "label": "商业用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C74339",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "商务金融用地",
+     "label": "商务金融用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF003F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "园地",
+     "label": "园地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7DF49",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "固体矿产用海",
+     "label": "固体矿产用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "图书与展览用地",
+     "label": "图书与展览用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF9F7F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "坑塘水面",
+     "label": "坑塘水面",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7EBCDF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "城市轨道交通用地",
+     "label": "城市轨道交通用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "城镇住宅用地",
+     "label": "城镇住宅用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFFF66",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "城镇社区服务设施用地",
+     "label": "城镇社区服务设施用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#E8BD66",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "基层医疗卫生设施用地",
+     "label": "基层医疗卫生设施用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF7FBF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "增养殖用海",
+     "label": "增养殖用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "天然牧草地",
+     "label": "天然牧草地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#A4C179",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "娱乐用地",
+     "label": "娱乐用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF5500",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "宗教用地",
+     "label": "宗教用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D1CA98",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "对外交通场站用地",
+     "label": "对外交通场站用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "居住用地",
+     "label": "居住用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFD966",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "工业用地",
+     "label": "工业用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C49169",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "工业用海",
+     "label": "工业用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "工矿用地",
+     "label": "工矿用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C29D34",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "工矿通信用海",
+     "label": "工矿通信用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "幼儿园用地",
+     "label": "幼儿园用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFBF7F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "广场用地",
+     "label": "广场用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#32D400",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "广播电视设施用地",
+     "label": "广播电视设施用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "批发市场用地",
+     "label": "批发市场用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C74339",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "捕捞海域",
+     "label": "捕捞海域",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "排水用地",
+     "label": "排水用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "教育用地",
+     "label": "教育用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#FFBF7F",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#F0F0F0",
+       "width_pt": 0.4,
+       "simple_style": 0,
+       "dash_template": {
+        "readable": false,
+        "present": false,
+        "error": "no ILineProperties"
+       }
+      }
+     }
+    },
+    {
+     "value": "文体休闲娱乐用海",
+     "label": "文体休闲娱乐用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#00BFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "文化活动用地",
+     "label": "文化活动用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF9F7F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "文化用地",
+     "label": "文化用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF9F7F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "文物古迹用地",
+     "label": "文物古迹用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D1CA98",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "旅馆用地",
+     "label": "旅馆用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C74339",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "旱地",
+     "label": "旱地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#F5F3C3",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "机关团体用地",
+     "label": "机关团体用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF6BDF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "机场用地",
+     "label": "机场用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "村道用地",
+     "label": "村道用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C7D3D0",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "林地",
+     "label": "林地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#4C983A",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "果园",
+     "label": "果园",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7DF49",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "森林沼泽",
+     "label": "森林沼泽",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#BDE4F9",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "残疾人社会福利用地",
+     "label": "残疾人社会福利用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF7F9F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "殡葬用地",
+     "label": "殡葬用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D1CA98",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "水产养殖设施建设用地",
+     "label": "水产养殖设施建设用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C7D3D0",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "水工设施用地",
+     "label": "水工设施用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#527DFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "水库水面",
+     "label": "水库水面",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7EBCDF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "水浇地",
+     "label": "水浇地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#F5F3C3",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "水田",
+     "label": "水田",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#F5F3C3",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "沙地",
+     "label": "沙地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C8CBA7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "沟渠",
+     "label": "沟渠",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7EBCDF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "河流水面",
+     "label": "河流水面",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7EBCDF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "油气用海",
+     "label": "油气用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "沼泽草地",
+     "label": "沼泽草地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#BDE4F9",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "沿海滩涂",
+     "label": "沿海滩涂",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#BDE4F9",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "海底电缆管道用海",
+     "label": "海底电缆管道用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "消防用地",
+     "label": "消防用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "渔业基础设施用海",
+     "label": "渔业基础设施用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "渔业用海",
+     "label": "渔业用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "港口用海",
+     "label": "港口用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#0099CC",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "港口码头用地",
+     "label": "港口码头用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "游憩用海",
+     "label": "游憩用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#00BFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "湖泊水面",
+     "label": "湖泊水面",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7EBCDF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "湿地",
+     "label": "湿地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#BDE4F9",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "灌丛沼泽",
+     "label": "灌丛沼泽",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#BDE4F9",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "灌木林地",
+     "label": "灌木林地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#4C983A",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "物流仓储用地",
+     "label": "物流仓储用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D0B3D4",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "特殊用地",
+     "label": "特殊用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D1CA98",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "特殊用海",
+     "label": "特殊用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7F9FFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "环卫用地",
+     "label": "环卫用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "田坎",
+     "label": "田坎",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C8CBA7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "田间道",
+     "label": "田间道",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C8CBA7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "留白用地",
+     "label": "留白用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#EBEEE8",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "畜禽养殖设施建设用地",
+     "label": "畜禽养殖设施建设用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C7D3D0",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "盐田",
+     "label": "盐田",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D2A078",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "盐田用海",
+     "label": "盐田用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "盐碱地",
+     "label": "盐碱地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C8CBA7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "监教场所用地",
+     "label": "监教场所用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D1CA98",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "社会停车场用地",
+     "label": "社会停车场用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "社会福利用地",
+     "label": "社会福利用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF7F9F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "种植设施建设用地",
+     "label": "种植设施建设用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C7D3D0",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#E3EFF9",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "科研用地",
+     "label": "科研用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "SimpleFill",
+      "color": "#FFBF7F",
+      "style": 0,
+      "outline": {
+       "type": "SimpleLine",
+       "color": "#F0F0F0",
+       "width_pt": 0.4,
+       "simple_style": 0,
+       "dash_template": {
+        "readable": false,
+        "present": false,
+        "error": "no ILineProperties"
+       }
+      }
+     }
+    },
+    {
+     "value": "空闲地",
+     "label": "空闲地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C8CBA7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "竹林地",
+     "label": "竹林地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#4C983A",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "管道运输用地",
+     "label": "管道运输用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "红树林地",
+     "label": "红树林地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#BDE4F9",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "绿地与开敞空间用地",
+     "label": "绿地与开敞空间用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7AC11B",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "老年人社会福利用地",
+     "label": "老年人社会福利用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FF7F9F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "耕地",
+     "label": "耕地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#F5F3C3",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "航运用海",
+     "label": "航运用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#0099CC",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "茶园",
+     "label": "茶园",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7DF49",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "草地",
+     "label": "草地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#A4C179",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "裸土地",
+     "label": "裸土地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C8CBA7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "裸岩石砾地",
+     "label": "裸岩石砾地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C8CBA7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "路桥隧道用海",
+     "label": "路桥隧道用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#0099CC",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "通信用地",
+     "label": "通信用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "邮政用地",
+     "label": "邮政用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#9D8BC1",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "采矿用地",
+     "label": "采矿用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#D89D34",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "铁路用地",
+     "label": "铁路用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "防护绿地",
+     "label": "防护绿地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#32AA00",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "陆地水域",
+     "label": "陆地水域",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7EBCDF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "零售商业用地",
+     "label": "零售商业用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C74339",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "风景旅游用海",
+     "label": "风景旅游用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#00BFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "餐饮用地",
+     "label": "餐饮用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C74339",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "高等教育用地",
+     "label": "高等教育用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#FFBF7F",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "橡胶园地",
+     "label": "橡胶园地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7DF49",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "油料园地",
+     "label": "油料园地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7DF49",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "农村道路",
+     "label": "农村道路",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C7D3D0",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "设施农用地",
+     "label": "设施农用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C7D3D0",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "城镇村道路用地",
+     "label": "城镇村道路用地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#B7B7B7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "农林牧业用岛",
+     "label": "农林牧业用岛",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7FBFFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "机场用海",
+     "label": "机场用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#0099CC",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "其他交通运输用海",
+     "label": "其他交通运输用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#0099CC",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "科研教育用海",
+     "label": "科研教育用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7F9FFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "海洋保护修复及海岸防护工程用海",
+     "label": "海洋保护修复及海岸防护工程用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7F9FFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "排污倾倒用海",
+     "label": "排污倾倒用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7F9FFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "水下文物保护用海",
+     "label": "水下文物保护用海",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#7F9FFF",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#ECE9D8",
+         "width_pt": 1,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "value": "后备耕地",
+     "label": "后备耕地",
+     "has_symbol": true,
+     "symbol": {
+      "type": "MultiLayerFill",
+      "layers": [
+       {
+        "type": "SimpleFill",
+        "color": "#C8CBA7",
+        "style": 0,
+        "outline": {
+         "type": "SimpleLine",
+         "color": "#6E6E6E",
+         "width_pt": 0,
+         "simple_style": 0,
+         "dash_template": {
+          "readable": false,
+          "present": false,
+          "error": "no ILineProperties"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "missing_symbol_count": 0,
+   "missing_symbol_values": []
+  },
+  {
+   "name": "永久基本农田",
+   "kind": "single",
+   "transparency_pct": 0,
+   "visible": true,
+   "renderer": "__ComObject",
+   "symbol": {
+    "type": "MultiLayerFill",
+    "layers": [
+     {
+      "type": "LineFillSymbol",
+      "color": "#00349C",
+      "angle_deg": 45,
+      "separation_pt": 5,
+      "offset_pt": 0,
+      "line": {
+       "type": "__ComObject",
+       "color": "#00349C",
+       "width_pt": 0.5,
+       "simple_style": null,
+       "dash_template": {
+        "readable": true,
+        "present": false,
+        "parts": [],
+        "note": "Template is null (solid line)"
+       }
+      },
+      "outline": {
+       "type": "__ComObject",
+       "color": "#000000",
+       "width_pt": 0.4,
+       "simple_style": null,
+       "dash_template": {
+        "readable": false,
+        "present": false,
+        "error": "no ILineProperties"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "生态保护红线",
+   "kind": "single",
+   "transparency_pct": 0,
+   "visible": true,
+   "renderer": "__ComObject",
+   "symbol": {
+    "type": "MultiLayerFill",
+    "layers": [
+     {
+      "type": "LineFillSymbol",
+      "color": "#55FF00",
+      "angle_deg": 45,
+      "separation_pt": 5,
+      "offset_pt": 0,
+      "line": {
+       "type": "__ComObject",
+       "color": "#55FF00",
+       "width_pt": 0.5,
+       "simple_style": null,
+       "dash_template": {
+        "readable": true,
+        "present": false,
+        "parts": [],
+        "note": "Template is null (solid line)"
+       }
+      },
+      "outline": {
+       "type": "__ComObject",
+       "color": "#000000",
+       "width_pt": 0.4,
+       "simple_style": null,
+       "dash_template": {
+        "readable": false,
+        "present": false,
+        "error": "no ILineProperties"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "村界",
+   "kind": "single",
+   "transparency_pct": 0,
+   "visible": true,
+   "renderer": "__ComObject",
+   "symbol": {
+    "type": "LineSymbol",
+    "line": {
+     "type": "__ComObject",
+     "color": "#FF0000",
+     "width_pt": 4,
+     "simple_style": null,
+     "dash_template": {
+      "readable": false,
+      "present": true,
+      "error": "RuntimeBinderException: “System.__ComObject”未包含“PatternElementCount”的定义"
+     }
+    }
+   }
+  }
+ ],
+ "notes": [
+  "probe is read-only: MapDocument.Open + property reads, no SaveAs",
+  "layer transparency read via ILayerEffects.Transparency (percent, -1 = unreadable)",
+  "dash template read via ILineProperties.Template; null/readable=false means not readable on this host"
+ ]
+}

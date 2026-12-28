@@ -1,0 +1,289 @@
+/* 碎面审批台专属样式：页头文字、筛选与列表行、当前块卡片与选项、理由与错误，
+   以及红框／绿边／红点等碎面关注对象标记。共同布局与地图样式在 frame.css，
+   装入顺序在本文件之前；同优先级规则的有效先后与拆分前一致。 */
+
+/* ---------------------------------------------------------------- 页头 */
+
+/* 管控段 SC-17 预警（官方 3503 一级硬错）：只在预计留存合计 > 1.0 m² 时亮起。
+   放左栏顶部（桌面）／图上方（窄屏），横幅本身不占地图，也不包住复制区——
+   「复制结果」始终可点，本提示只提醒风险，不锁死任何操作。 */
+.sc17-banner {
+  margin: 5px 0 0;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #6e4700;
+  background: #fff8e1;
+  border: 1px solid #d99b26;
+  border-left-width: 4px;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+.sc17-banner[hidden] { display: none; }
+.sc17-banner strong { font-weight: 700; margin-right: 2px; }
+
+.stage { font-size: 13px; font-weight: 600; margin-top: 2px; overflow-wrap: anywhere; }
+
+/* 「跨三线并入」提示计数：只提示、不拦截，所以用红字点名，不新增筛选按钮。 */
+.wb-counts .hint-count { color: var(--warn); font-weight: 600; }
+
+/* 提示没挂上时的说明：只在 planned > 0 且没挂满时出现。放批次摘要里（桌面在左栏
+   顶部、手机在图上方），不压地图、不遮选项，窄屏靠换行而不是裁切。 */
+.hint-gap {
+  margin-top: 5px;
+  padding: 5px 7px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-left: 2px solid var(--warn-line);
+  overflow-wrap: anywhere;
+}
+.hint-gap[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- 筛选与列表 */
+
+.queue-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  margin: 0 0 1px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  text-align: left;
+  line-height: 1.35;
+}
+.queue-row:hover { background: #eef4ef; }
+.queue-row.active { background: #e7f0e6; box-shadow: inset 2px 0 var(--accent); }
+.queue-row .row-id { font: 600 11px/1.3 ui-monospace, Consolas, monospace; color: #647669; }
+.queue-row.active .row-id { color: var(--accent); font-weight: 700; }
+.queue-row .row-name { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.queue-row .row-meta { display: block; font-size: 10px; color: #849087; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 跨三线并入提示：红左边框 + 浅红底；选中态仍要能一眼认出，所以叠在 `.active` 之上 */
+.queue-row.has-hint { background: #fff4f4; box-shadow: inset 3px 0 var(--warn); }
+.queue-row.has-hint:hover { background: #ffeaea; }
+.queue-row.has-hint.active { background: #ffeaea; box-shadow: inset 3px 0 var(--warn); }
+.queue-row.has-hint .row-id { color: var(--warn); }
+.queue-row .hint-tag {
+  display: inline-block;
+  margin-top: 1px;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: #fbebee;
+  color: var(--warn);
+  font-size: 9.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pill {
+  display: inline-flex;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #f0f3f0;
+  font-size: 10px;
+  font-weight: 400;
+  color: #68756b;
+  white-space: nowrap;
+}
+.pill.required { color: #865a13; background: #fff3dc; }
+.pill.answered { color: var(--accent); background: #e5f2e9; }
+.pill.carried { color: #65618b; background: #f0edf7; }
+.pill.unresolved { color: var(--warn); background: #fbebee; }
+
+/* ---------------------------------------------------------------- 当前块 */
+
+.wb-theme-note {
+  margin: 3px 0 0;
+  padding: 3px 6px;
+  font-size: 10.5px;
+  color: #7a4a12;
+  background: #fdf5e3;
+  border: 1px solid #e6cf9a;
+  border-radius: 4px;
+}
+.wb-theme-note[hidden] { display: none; }
+
+.current-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  margin: 3px 0;
+  font-size: 10.5px;
+  color: #839084;
+}
+.meta-area { font-variant-numeric: tabular-nums; }
+
+.wb-class {
+  padding: 1px 6px;
+  border-radius: 9px;
+  border: 1px solid #c9d2c4;
+  background: #eef3ec;
+  color: #2f4a33;
+  font-size: 10.5px;
+}
+.wb-class[data-kind="readonly"] { border-color: #cfc6b4; background: #f6f1e4; color: #6a5320; }
+.wb-class[data-kind="unresolved"] { border-color: #d8b4bb; background: #fbebee; color: var(--warn); }
+.wb-class[hidden] { display: none; }
+
+/* 「跨三线并入」提示条：压在选项上方，说清代价；只提示，不挡任何操作 */
+.hint-banner {
+  margin: 3px 0 4px;
+  padding: 4px 7px;
+  background: #fff4f4;
+  border-left: 3px solid var(--warn);
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #8f2233;
+  overflow-wrap: anywhere;
+}
+.hint-banner[hidden] { display: none; }
+.hint-banner strong { font-weight: 600; margin-right: 2px; }
+
+.clear-answer { margin-left: auto; border: 0; background: transparent; color: #829084; font-size: 10px; padding: 2px 0; }
+
+.rule-detail { margin-left: auto; font-size: 10px; color: #7b887b; }
+.rule-detail summary { cursor: pointer; list-style: none; }
+.rule-detail[open] { flex-basis: 100%; margin-left: 0; }
+.rule-detail[open] summary { margin-bottom: 2px; }
+.rule-detail .wb-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 8px;
+  max-height: 120px;
+  overflow: auto;
+  font-size: 11px;
+}
+.rule-detail .wb-facts dt { color: var(--ink-soft); }
+.rule-detail .wb-facts dd { margin: 0; overflow-wrap: anywhere; }
+.rule-detail .wb-basis { font-size: 11px; max-height: 96px; overflow: auto; }
+.rule-detail .wb-basis ul { margin: 2px 0 0; padding-left: 15px; }
+.rule-detail .wb-basis .lbl { color: var(--ink-soft); }
+.rule-note { margin-top: 3px; font-size: 11px; color: #7a4a12; }
+
+.optionwrap { margin-top: 4px; }
+.opt-legend { font-size: 10px; color: #8a969a; margin-bottom: 2px; }
+.options { display: flex; flex-direction: column; gap: 1px; }
+.option {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-height: 22px;
+  padding: 1px 2px;
+  cursor: pointer;
+  font-size: 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.option:hover { background: #f4f8f5; }
+.option input { flex: none; margin: 0; accent-color: var(--accent); }
+.option.selected { color: var(--accent); }
+.option .opt-hint { margin-left: 4px; font-size: 10px; color: #8a969a; }
+.option .opt-n { font: 600 11px/1.3 ui-monospace, Consolas, monospace; margin-right: 3px; }
+.option .opt-warn { margin-left: 4px; font-size: 10px; color: #a97a20; }
+
+.warning {
+  margin-top: 4px;
+  padding: 3px 6px;
+  background: var(--warn-bg);
+  border-left: 2px solid var(--warn-line);
+  font-size: 11px;
+  color: #94621c;
+}
+.warning[hidden] { display: none; }
+.warning strong { font-weight: 500; margin-right: 4px; }
+
+.reason-row { display: flex; align-items: flex-start; gap: 6px; margin-top: 5px; }
+.reason-label { width: 40px; flex: none; padding-top: 4px; font-size: 11px; color: #68786b; }
+.reason-label small { display: block; font-size: 9.5px; color: #8c968c; }
+.reason {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 30px;
+  max-height: 88px;
+  padding: 5px 6px;
+  resize: vertical;
+  border: 1px solid #ced8ce;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #fff;
+}
+
+.error { margin-top: 5px; padding: 5px 7px; border-radius: 3px; background: #fff1eb; color: #a23828; font-size: 11px; }
+.error[hidden] { display: none; }
+
+.wb-card-hint { margin-top: 4px; font-size: 10.5px; color: #8a969a; line-height: 1.45; }
+
+/* ---------------------------------------------------------------- 碎面关注对象 */
+
+/* 问题框与红点已全部由框架按目标清单画（templates/frame/frame.css）：审批台这里
+   只留候选邻居（绿边／徽章）与已选候选的完整面轮廓。 */
+.leaflet-interactive.wb-cand-hit { pointer-events: stroke; stroke-opacity: 0; cursor: pointer; }
+/* 已选候选的完整面轮廓：只描边、不接点击 */
+path.wb-cand-face {
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  filter: drop-shadow(0 0 2px rgba(11, 122, 59, 0.35));
+}
+
+.wb-label-pin span { font-size: 10.5px; font-weight: 700; color: var(--pin); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+
+/* 红点 .wb-pin 已移入共用的 frame.css；审批页同时加载两份，取值不变。 */
+
+.wb-badge { background: none; border: 0; }
+.wb-badge span {
+  display: block;
+  transform: translate(-50%, -50%);
+  width: 19px;
+  height: 19px;
+  line-height: 17px;
+  font: 700 10px/17px ui-monospace, Consolas, monospace;
+  text-align: center;
+  color: #fff;
+  background: var(--cand);
+  border: 1px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 1px 2px #00000033;
+}
+.wb-badge[data-sel="1"] span { box-shadow: 0 0 0 3px #a9e0bf; }
+
+/* ---------------------------------------------------------------- 断点 */
+
+@media (min-width: 900px) {
+  .queue-row { padding: 6px 6px; gap: 6px; }
+  .option { font-size: 12.5px; }
+}
+
+@media (max-width: 560px) {
+  /* 指纹与生成方式留在桌面看；手机上只留批次名与计数 */
+  .stage { font-size: 13px; }
+  .hint-gap { font-size: 11.5px; }
+  .sc17-banner { font-size: 12px; }
+
+  /* 手指要够得着的尺寸：行高约 44px、选项 40px 起 */
+  .queue-row { grid-template-columns: 40px minmax(0, 1fr) auto; padding: 9px 8px; gap: 6px; }
+  .queue-row .row-id { font-size: 12.5px; }
+  .queue-row .row-name { font-size: 13.5px; }
+  .queue-row .row-meta { font-size: 11px; }
+  .queue-row .pill { font-size: 10.5px; }
+
+  .current-meta { font-size: 11.5px; gap: 5px 8px; }
+  .meta-area, .wb-class { font-size: 11.5px; }
+  .hint-banner { font-size: 12px; }
+  .opt-legend { font-size: 11px; }
+  .option { min-height: 40px; padding: 8px 6px; font-size: 13.5px; align-items: center; }
+  .option input { width: 18px; height: 18px; }
+  .option .opt-hint, .option .opt-warn { font-size: 11px; }
+  .reason { min-height: 38px; font-size: 13px; }
+  .wb-card-hint { font-size: 11px; }
+}
