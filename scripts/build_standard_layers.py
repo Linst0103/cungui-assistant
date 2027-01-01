@@ -35,6 +35,7 @@ T14_GATE_IDS = ('F01-input-and-version', 'F02-key-area-conservation',
                 'F05-area-coverage', 'F06-no-overlap', 'F07-single-part',
                 'F08-private-traceability')
 LAYERS = ('GHDLTB', 'GKBJ')
+MARKER_YES = '是'
 ISO_8601 = re.compile(r'^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?'
                       r'(Z|[+-]\d{2}:?\d{2})?)?$')
 
@@ -60,6 +61,9 @@ def build_payload(source, staging, contract, meta, resolved, declaration):
     markers = [{'role': role['role'], 'field': role['field']}
                for role in contract['roles']]
     legal = list(contract['legalValues'])
+    if MARKER_YES not in legal:
+        raise host_env.Blocked('T04 contract legalValues lacks the affirmative '
+                               'marker value %r' % MARKER_YES)
     return {
         'source': host_env.host_path(source),
         'staging': host_env.host_path(staging),
@@ -75,7 +79,7 @@ def build_payload(source, staging, contract, meta, resolved, declaration):
             'thresholds': resolved['thresholds'],
             'markers': markers,
             'markerLegal': legal,
-            'markerYes': legal[0],
+            'markerYes': MARKER_YES,
             # 'Z' is the approved code-fixed R05 supplementary-flip value,
             # the same literal the T11 payload carries.
             'ssbjlxDomain': {'zValue': 'Z'},

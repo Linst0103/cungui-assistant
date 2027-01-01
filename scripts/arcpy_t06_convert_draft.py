@@ -172,7 +172,11 @@ def main(path):
         write_json(job['result'], result)
         return 0
     except Exception as exc:
-        write_json(job['result'], {'workerStatus': 'FAIL', 'error': unicode(exc)})
+        try:
+            msg = type(u'')(exc)
+        except UnicodeDecodeError:
+            msg = str(exc).decode('mbcs', 'replace')
+        write_json(job['result'], {'workerStatus': 'FAIL', 'error': msg})
         return 3
 
 

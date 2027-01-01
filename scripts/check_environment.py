@@ -16,7 +16,7 @@ PASS / FAIL / SKIP / ERROR), 顺序即渲染顺序:
   python3        当前解释器是 Windows Python 3 (记录版本与位置)
   runtime-files  所需模块可导入、脚本可读, 按模块/文件区分消费者
   tables-assets  R10 制表接口规则与规划地类代码表能按现有加载器加载
-  verify-assets  R11、标准图层结构快照、R08_R09 版本绑定来源与 schema 契约可加载
+  verify-assets  R11、标准图层结构快照与 R08_R09 版本绑定来源可加载
   temp           实际普通临时目录在工具目录外, 本次独占子目录可创建、写入、读回
   ascii-temp     ArcGIS 10.x py2 作业所需的纯 ASCII 暂存目录 (CUNGUI_ASCII_TEMP 可覆盖)
   powershell     与业务相同的 powershell.exe 可启动并执行受控作业
@@ -603,15 +603,6 @@ def check_verify_assets():
         problems.append("标准图层结构快照解析失败 (%s)" % _kind(exc))
         raw["snapshot"] = str(exc)
     try:
-        # schema 契约是建库/标准图层生成的输入, 与 verify 资产同批核对。
-        schema = TOOL_ROOT / "templates" / "schema_xml" / "schema_templates.canonical.json"
-        with open(schema, encoding="utf-8") as stream:
-            json.load(stream)
-    except (OSError, ValueError) as exc:
-        problems.append("schema_templates.canonical.json 不可解析 (%s)" % _kind(exc))
-        impacts.add(OP_BUILD)
-        raw["schema_templates"] = str(exc)
-    try:
         # T19 版本绑定只引用 R08_R09 的 JSON、ruleVersion 与 SHA-256 指纹;
         # 这里不跑包 B 全量规则加载。
         r08_r09_rules = importlib.import_module("r08_r09_rules")
@@ -631,10 +622,9 @@ def check_verify_assets():
         note_private("verify-assets", raw)
         return item.mark(FAIL, "verify 资产不可加载", sorted(impacts, key=ALL_OPS.index),
                          "检查 workflow_rules/R11_整库验收与版本记录.json、"
-                         "workflow_rules/R08_R09_成果生成规则.json、标准图层结构快照与 "
-                         "templates/schema_xml/schema_templates.canonical.json, "
+                         "workflow_rules/R08_R09_成果生成规则.json 与标准图层结构快照, "
                          "然后重跑 cungui doctor。")
-    item.summary = "R11、标准图层结构快照、R08_R09 版本绑定来源与 schema 契约可加载"
+    item.summary = "R11、标准图层结构快照与 R08_R09 版本绑定来源可加载"
     return item
 
 
@@ -1471,8 +1461,8 @@ tables 近期项目代填、verify、qc-result、draft/build/clean、map-export�
   runtime-files  所需模块可导入、脚本与入口可读 (按模块/文件区分消费者)
   tables-assets  R10 制表接口规则与规划地类代码表能按现有加载器加载
                  (三种 tables 操作; R10 同时影响 verify)
-  verify-assets  R11、标准图层结构快照、R08_R09 版本绑定来源与 schema 契约可加载
-                 (verify; schema 契约缺失同时影响 draft/build/clean)
+  verify-assets  R11、标准图层结构快照与 R08_R09 版本绑定来源可加载
+                 (verify)
   temp           实际普通临时目录在工具目录外, 本次独占子目录可创建、写入、读回 (共同)
   ascii-temp     ArcGIS 10.x py2 作业所需的纯 ASCII 暂存目录
                  (影响 tables 新建库、verify、draft/build/clean、map-export;
@@ -1546,8 +1536,8 @@ tables 近期项目代填、verify、draft/build/clean、map-export、map-compar
   runtime-files  所需模块可导入、脚本与入口可读 (按模块/文件区分消费者)
   tables-assets  R10 制表接口规则与规划地类代码表能按现有加载器加载
                  (三种 tables 操作; R10 同时影响 verify)
-  verify-assets  R11、标准图层结构快照、R08_R09 版本绑定来源与 schema 契约可加载
-                 (verify; schema 契约缺失同时影响 draft/build/clean)
+  verify-assets  R11、标准图层结构快照与 R08_R09 版本绑定来源可加载
+                 (verify)
   temp           实际普通临时目录在工具目录外, 本次独占子目录可创建、写入、读回 (共同)
   ascii-temp     ArcGIS 10.x py2 作业所需的纯 ASCII 暂存目录
                  (影响 tables 新建库、verify、draft/build/clean、map-export;

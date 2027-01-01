@@ -22,7 +22,6 @@ cungui-toolkit/
 │   ├── map/                             # 标准三图 10.x 兼容 .mxd、demo.mdb 图例载体与 contract.json
 │   ├── workbench/                       # 离线碎面审批台静态页与内嵌 Leaflet 1.9.4
 │   ├── frame/                           # 审批台外框静态资产
-│   ├── schema_xml/                      # 标准空间库/表格库结构模板（schema_templates.canonical.json）
 │   └── state/                           # 村庄进度档模板（项目状态模板.md）
 ├── skills/fujian-cungui-assistant/      # 随包交付的纯文本 Skill 源（SKILL.md + references/*.md）
 ├── assets/                              # README 展示图（不纳入 manifest.json 校验）

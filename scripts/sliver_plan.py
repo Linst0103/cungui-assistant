@@ -3,7 +3,7 @@
 
 本模块只做**纯数据**: 块号标签、规范 JSON、决定文件解析与校验、三源并集、
 `decided == applied` 对账。不读 ArcPy、不碰 MDB、不判几何——几何身份由 worker
-在 `review_geometry.geometry_digest` 上算好交进来, 判据仍只有 `sliver_rules`
+在 `geometry_identity.geometry_digest` 上算好交进来, 判据仍只有 `sliver_rules`
 那一份。
 
 py2/py3 双兼容: worker（py2.7）与 CLI（py3）都要 import 同一份常量与解析,

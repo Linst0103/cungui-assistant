@@ -133,23 +133,25 @@ def check_layer(expected, mdb):
             'featureCount': int(arcpy.GetCount_management(fc).getOutput(0))}
 
 
-def coverage_gate(mdb):
+def coverage_gate(mdb, datasets=None):
     """T16 S05 criteria: pairwise union difference areas for the three core
     layers. Blocking decision (difference must be 0) stays with the driver."""
-    present = [layer for layer in COVERAGE_LAYERS
-               if arcpy.Exists(os.path.join(mdb, layer))
-               or arcpy.Exists(os.path.join(mdb, 'JQXZ', layer))]
+    datasets = datasets or {}
+    fcs = {}
+    for layer in COVERAGE_LAYERS:
+        fc = find_fc(mdb, layer, datasets.get(layer))
+        if fc is not None:
+            fcs[layer] = fc
+    present = [layer for layer in COVERAGE_LAYERS if layer in fcs]
     details, counts = {}, {}
     for layer in present:
-        candidates = [os.path.join(mdb, 'JQXZ', layer), os.path.join(mdb, layer)]
-        fc = next(c for c in candidates if arcpy.Exists(c))
-        counts[layer] = int(arcpy.GetCount_management(fc).getOutput(0))
+        counts[layer] = int(arcpy.GetCount_management(fcs[layer]).getOutput(0))
     usable = [layer for layer in present if counts.get(layer, 0) > 0]
     if len(usable) < 2:
         return {'note': 'fewer than two non-empty layers, skipped',
                 'layers': details, 'usable': usable}
     unions = dict((layer, union_of(
-        [row[0] for row in arcpy.da.SearchCursor(fc_of(mdb, layer), ['SHAPE@'])]))
+        [row[0] for row in arcpy.da.SearchCursor(fcs[layer], ['SHAPE@'])]))
         for layer in usable)
     for i in range(len(usable)):
         for j in range(i + 1, len(usable)):
@@ -162,11 +164,6 @@ def coverage_gate(mdb):
     return {'layers': details, 'usable': usable}
 
 
-def fc_of(mdb, layer):
-    candidates = [os.path.join(mdb, 'JQXZ', layer), os.path.join(mdb, layer)]
-    return next(c for c in candidates if arcpy.Exists(c))
-
-
 def execute(job):
     mdb = job['spatialDb']
     layers, passed = {}, True
@@ -174,8 +171,12 @@ def execute(job):
         try:
             detail = check_layer(expected, mdb)
         except Exception as exc:
+            try:
+                msg = type(u'')(exc)
+            except UnicodeDecodeError:
+                msg = str(exc).decode('mbcs', 'replace')
             detail = {'present': None, 'pass': False,
-                      'error': unicode(exc)}
+                      'error': msg}
         layers[expected['name']] = detail
         if detail['pass'] is not True:
             # Absent facility layers are a manual-confirm item, not a
@@ -183,7 +184,9 @@ def execute(job):
             if not (detail.get('present') is False
                     and expected['name'] in ('GGJCSSD', 'GHGGJCSSD')):
                 passed = False
-    coverage = coverage_gate(mdb)
+    datasets = dict((item['name'], item.get('dataset'))
+                    for item in job['layers'])
+    coverage = coverage_gate(mdb, datasets)
     return {'workerStatus': 'PASS' if passed else 'FAIL',
             'layers': layers, 'coverage': coverage}
 
@@ -194,8 +197,11 @@ def main():
         job = read_json(job_path)
         result = execute(job)
     except Exception:
+        tb = traceback.format_exc()
+        if isinstance(tb, bytes):
+            tb = tb.decode('mbcs', 'replace')
         result = {'workerStatus': 'ERROR',
-                  'error': traceback.format_exc()[-2000:]}
+                  'error': tb[-2000:]}
     write_json(result_path, result)
     # FAIL is a result (the driver reads it and decides); ERROR means the worker
     # itself did not run, so it also signals that through the exit code.

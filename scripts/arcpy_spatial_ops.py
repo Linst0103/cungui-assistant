@@ -21,7 +21,7 @@ import re
 import arcpy
 
 import sliver_rules
-import review_geometry
+import geometry_identity
 
 
 FIELD_BSM = 'BSM'
@@ -187,20 +187,20 @@ class ArcpyW3Engine(object):
         return float(geometry.length)
 
     def payload(self, geometry):
-        """ArcPy 几何 → `review_geometry` 认可的 payload（§4.1）。
+        """ArcPy 几何 → `geometry_identity` 认可的 payload（§4.1）。
 
-        构造**只在 `review_geometry.arcpy_payload` 一处**（A12）: 与审阅内核同一份,
+        构造**只在 `geometry_identity.arcpy_payload` 一处**（A12）: 与几何身份原语同一份,
         schema 与空间参考字段不会两边各改一半。
         """
-        return review_geometry.arcpy_payload(geometry)
+        return geometry_identity.arcpy_payload(geometry)
 
     def identity(self, geometry):
-        """实质身份的几何部分: 复用 `review_geometry.geometry_digest`（§4.1）。
+        """实质身份的几何部分: 复用 `geometry_identity.geometry_digest`（§4.1）。
 
         边序／环起点／方向会规范化, 环与洞的嵌套、空间参考、原生曲线表示都保留;
-        不同摘要但拓扑等价的情形由 `ArcPyEngine.equals` 另行判断, 这里**不降精度**。
+        不同摘要但拓扑等价的情形由原生引擎另行判断, 这里**不降精度**。
         """
-        return review_geometry.geometry_digest(self.payload(geometry))
+        return geometry_identity.geometry_digest(self.payload(geometry))
 
     def extent(self, geometry):
         """外接矩形 `(xmin, ymin, xmax, ymax)`; 用于共边判定的廉价前置筛选。"""
@@ -1329,7 +1329,6 @@ def verify_manual_keeps(engine, entries, land_records, boundary_records):
     """
     keeps = []
     problems = []
-    decoder = None
     for item in entries or []:
         label = to_unicode(item.get(u'块号')) or u''
         layer = to_unicode(item.get(u'层')) or u''
@@ -1340,9 +1339,7 @@ def verify_manual_keeps(engine, entries, land_records, boundary_records):
                                        u'人工保留（重出 plan）' % label})
             continue
         try:
-            if decoder is None:
-                decoder = review_geometry.ArcPyEngine()
-            geometry = decoder.decode(payload)
+            geometry = geometry_identity.decode_geometry(payload, arcpy_mod=arcpy)
         except Exception as exc:
             problems.append({'code': 'MANUAL_KEEP_NO_GEOMETRY', u'块号': label,
                              'detail': u'块 %s 的几何 payload 还原失败（%s）: 这份 plan '

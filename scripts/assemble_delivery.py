@@ -1211,6 +1211,8 @@ def main(argv=None):
 
     maintenance_time = args.maintenance_time
     if args.maint_date:
+        if args.maintenance_time:
+            return preflight_exit(["--maint-date 与 --maintenance-time 不能同时传入"])
         if args.profile != "UPDATE":
             return preflight_exit(["--maint-date 只用于 UPDATE 档；新编 (NORMAL) "
                                    "不接维护时间"])

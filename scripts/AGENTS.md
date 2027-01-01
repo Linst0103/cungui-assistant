@@ -18,9 +18,9 @@
 
 - **直接依赖 `arcpy` 的脚本（必须保持 Python 2.7 兼容）**：
   - 全部 `arcpy_*.py` 作业脚本；
-  - `arcmap_export_p3.py`、`review_geometry.py`、`sr_frame.py`、`workbench_display_worker.py`。
+  - `arcmap_export_p3.py`、`sr_frame.py`、`workbench_display_worker.py`。
 - **被 Python 2.7 worker 传递导入的共享模块（必须保持 Python 2.7 / 3 双兼容）**：
-  - `draft_field_rules.py`、`r07_classify.py`、`review_decisions.py`、`sliver_plan.py`、`sliver_rules.py`。
+  - `draft_field_rules.py`、`geometry_identity.py`、`r07_classify.py`、`sliver_plan.py`、`sliver_rules.py`。
   - 双兼容模块与 `arcpy` 脚本**严禁使用** f-string、类型注解、`pathlib`、`os.makedirs(..., exist_ok=True)` 等 Python 3 专属语法或 API；若新增被 Py2.7 脚本 `import` 的共享模块，须同步纳入本节。
 - **PowerShell 辅助脚本（必须 100% 纯 ASCII，全部字节 `< 128`）**：
   - `adodb_mdb.ps1`、`arcmap_layout_p3.ps1`、`arcmap_template_edit.ps1`。
@@ -32,10 +32,10 @@
 具体脚本清单以目录内容与 `cli/cungui.py` 路由表为准，不在此重复枚举。各功能域的入口前缀与强耦合外部资源如下：
 
 - **工作区与宿主探测**（`doctor` / `workspace`）：`check_environment.py`、`workspace.py`、`host_env.py` -> 耦合 `templates/state/项目状态模板.md` 与 `manifest.json`。
-- **空间底稿与标准建库**（`draft` / `build`）：`draft.py`、`build.py` 及 `arcpy_t*` / `initialize_*` -> 耦合 `templates/schema_xml/schema_templates.canonical.json`。
-- **碎面处理与审批工作台**（`clean`）：`clean.py`、`sliver_*`、`review_*`、`workbench_*` -> 耦合 `templates/workbench/` 与 `templates/frame/`。
+- **空间底稿与标准建库**（`draft` / `build`）：`draft.py`、`build.py` 及 `arcpy_t*` / `initialize_*` -> 耦合 `workflow_rules/`（底稿字段契约、三区三线切分标识契约与 `R08_R09` 规则）。
+- **碎面处理与审批工作台**（`clean`）：`clean.py`、`sliver_*`、`geometry_identity.py`、`review_*`、`workbench_*` -> 耦合 `templates/workbench/` 与 `templates/frame/`。
 - **规划表格与规则加载**（`tables`）：`generate_planning_tables.py` 与 `*_rules.py` -> 只读 `workflow_rules/`，严禁写改标准规则或绕过 MD5 锁。
-- **整库质检与送检组装**（`verify` / `assemble`）：`verify_database_pair.py`、`assemble_*.py`、`adodb_mdb.ps1` -> 依赖 `workflow_rules/` 与 `.mdb` 标准结构模板。
+- **整库质检与送检组装**（`verify` / `assemble`）：`verify_database_pair.py`、`assemble_*.py`、`adodb_mdb.ps1` -> 依赖 `workflow_rules/`（其中 `assemble --from-template` 读取用户传入的标准结构模板）。
 - **自动出图与对比拼版**（`maps`）：`export_maps.py`、`arcmap_*` -> 耦合 `templates/map/`（含 `contract.json` 与三张 ArcGIS 10.1 兼容 `.mxd`）。
 - **公共基础设施**：`result_block.py`、`privacy.py`、`fs_publish.py` -> 所有公开命令共用，改动须保证双视图 `--json` 同义与 `_agent/`/`_private/` 物理分区不被破坏。
 

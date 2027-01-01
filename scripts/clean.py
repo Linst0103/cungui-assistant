@@ -680,21 +680,8 @@ def _with_layer(item, layer):
     return copy
 
 
-def carried_keep_facts(input_db, registration, source_run=None,
-                       layer=sliver_plan.LAYER_LANDUSE):
-    """从**上一次运行目录**读已核人工保留事实。
-
-    只读: 读 `执行核对.json` 里的 `manualKeeps.items`, 只取**本段那一层**（地类段的
-    保留属 S1, 管控段的属 S2; 另一段的资料不参与本段）。四条诚实约束:
-
-    * 来源**未登记**（普通 S1 人工输入）时没有承接事实是**允许的空集合**, 不报错;
-    * 已登记来源**引用了** dossier 时, 它必须还在、字节还必须等于来源记录登记的
-      `evidence.executionDossier.sha256`; 缺了或被换过都是**资料失配**, 不是空事实;
-    * 有文件但读不了／不是本工具写的 → 资料不可信, 退 2;
-    * 文件里的输出哈希必须与本次输入一致 → 否则「这份事实不是对这份库做的」, 退 2。
-      这一步与 `registry_match` 同口径, 但保留事实还要求**显式绑定**, 不能只看目录
-      相邻。**校验与 items 是否为空无关**: 空保留集合同样是这份资料的结论。
-    """
+def _carried_keep_facts_for_layers(input_db, registration, source_run, layers):
+    """单次读取并校验上一次运行目录的 `执行核对.json`, 按 `layers` 顺序切分各层保留事实。"""
     base = None
     if source_run is not None:
         try:
@@ -723,10 +710,12 @@ def carried_keep_facts(input_db, registration, source_run=None,
                 '的情况下续跑' % (DOSSIER_NAME, registered_dossier[:12]),
                 EXIT_TECHNICAL, code='KEEPS_DOSSIER_MISMATCH',
                 paths={'dossier': str(dossier_path)})
-        return {'items': [], 'sourceRun': host_env.host_path(base),
-                'dossierPath': None, 'dossierSha256': None,
-                'ledger': None,
-                'note': u'本次没有可承接的已核保留事实（空集合合法）'}
+        source_text = host_env.host_path(base)
+        return tuple({'items': [], 'sourceRun': source_text,
+                      'dossierPath': None, 'dossierSha256': None,
+                      'ledger': None,
+                      'note': u'本次没有可承接的已核保留事实（空集合合法）'}
+                     for _ in layers)
     digest = sha256_file(dossier_path)
     try:
         document = json.loads(dossier_path.read_text(encoding='utf-8'))
@@ -749,10 +738,6 @@ def carried_keep_facts(input_db, registration, source_run=None,
             % (DOSSIER_NAME, registered_dossier[:12], digest[:12]),
             EXIT_TECHNICAL, code='KEEPS_DOSSIER_MISMATCH',
             paths={'dossier': str(dossier_path)})
-    keeps = document.get('manualKeeps') or {}
-    items = [_with_layer(item, layer)
-             for item in (keeps.get('items') or [])
-             if isinstance(item, dict) and _keep_layer(item) == layer]
     bound = (document.get('output') or {}).get('sha256')
     if matched:
         # 绑定核对**不看 items 是否为空**: 「这份资料说得清输出是哪一份库」与「这一层
@@ -764,22 +749,53 @@ def carried_keep_facts(input_db, registration, source_run=None,
                 % ((bound or '')[:12], (registration.get('outputSha256') or '')[:12]),
                 EXIT_TECHNICAL, code='KEEPS_SOURCE_MISMATCH',
                 paths={'dossier': str(dossier_path)})
-    elif items:
-        raise CleanFailure(
-            '承接的已核保留事实与本次输入对不上（来源登记 %s／%s）: 这份事实不是'
-            '对这份库做的, 计划未生成、库未写'
-            % (registration.get('status'), registration.get('reason')),
-            EXIT_TECHNICAL, code='KEEPS_SOURCE_MISMATCH',
-            paths={'dossier': str(dossier_path)})
-    return {'items': items, 'sourceRun': host_env.host_path(base),
-            'dossierPath': host_env.host_path(dossier_path),
-            'dossierSha256': digest,
+    keeps = document.get('manualKeeps') or {}
+    raw_items = keeps.get('items') or []
+    raw_ledger = (document.get('ledger')
+                  if isinstance(document.get('ledger'), dict) else None)
+    source_text = host_env.host_path(base)
+    dossier_text = host_env.host_path(dossier_path)
+    results = []
+    for layer in layers:
+        items = [_with_layer(item, layer)
+                 for item in raw_items
+                 if isinstance(item, dict) and _keep_layer(item) == layer]
+        if not matched and items:
+            raise CleanFailure(
+                '承接的已核保留事实与本次输入对不上（来源登记 %s／%s）: 这份事实不是'
+                '对这份库做的, 计划未生成、库未写'
+                % (registration.get('status'), registration.get('reason')),
+                EXIT_TECHNICAL, code='KEEPS_SOURCE_MISMATCH',
+                paths={'dossier': str(dossier_path)})
+        results.append({
+            'items': items, 'sourceRun': source_text,
+            'dossierPath': dossier_text, 'dossierSha256': digest,
             # 同一份资料里的台账取用事实（哈希 + 文件内行号）: 台账承接要拿它核
             # 「读到的就是这一份」并据此承接**当前仍有效**的例外行。
-            'ledger': (dict(document.get('ledger'))
-                       if isinstance(document.get('ledger'), dict) else None),
+            'ledger': dict(raw_ledger) if raw_ledger is not None else None,
             'note': (u'承接 %d 条已核保留事实' % len(items)) if items
-                    else u'本次没有可承接的已核保留事实（空集合合法）'}
+                    else u'本次没有可承接的已核保留事实（空集合合法）',
+        })
+    return tuple(results)
+
+
+def carried_keep_facts(input_db, registration, source_run=None,
+                       layer=sliver_plan.LAYER_LANDUSE):
+    """从**上一次运行目录**读已核人工保留事实。
+
+    只读: 读 `执行核对.json` 里的 `manualKeeps.items`, 只取**本段那一层**（地类段的
+    保留属 S1, 管控段的属 S2; 另一段的资料不参与本段）。四条诚实约束:
+
+    * 来源**未登记**（普通 S1 人工输入）时没有承接事实是**允许的空集合**, 不报错;
+    * 已登记来源**引用了** dossier 时, 它必须还在、字节还必须等于来源记录登记的
+      `evidence.executionDossier.sha256`; 缺了或被换过都是**资料失配**, 不是空事实;
+    * 有文件但读不了／不是本工具写的 → 资料不可信, 退 2;
+    * 文件里的输出哈希必须与本次输入一致 → 否则「这份事实不是对这份库做的」, 退 2。
+      这一步与 `registry_match` 同口径, 但保留事实还要求**显式绑定**, 不能只看目录
+      相邻。**校验与 items 是否为空无关**: 空保留集合同样是这份资料的结论。
+    """
+    return _carried_keep_facts_for_layers(
+        input_db, registration, source_run, (layer,))[0]
 
 
 def _plan_job(contract, working, village_code, carried_keeps, stage,
@@ -3971,7 +3987,7 @@ def run_landuse_apply(input_db, out_dir, plan_file=None, decisions=None,
                                           contract['inputBytes'],
                                           _registration_facts(registration)),
                              _input_entry(plan_path, 'plan',
-                                          sha256_file(plan_path),
+                                          plan_sha,
                                           plan_path.stat().st_size)],
             checks=checks, output=output,
             manual_keeps=keep_facts, ledger=ledger_facts,
@@ -4131,12 +4147,9 @@ def run_boundary_apply(input_db, out_dir, plan_file=None, decisions=None,
         derivation_record = {'mode': derivation_mode,
                              'source': derivation_origin, 'facts': {}}
         # 两段各自那层的事实分开承接: 地类那份是 S1 的, 管控那份可能是上一轮 S2 的。
-        carried = carried_keep_facts(contract['input'], registration,
-                                     source_run,
-                                     layer=sliver_plan.LAYER_BOUNDARY)
-        carried_land = carried_keep_facts(contract['input'], registration,
-                                          source_run,
-                                          layer=sliver_plan.LAYER_LANDUSE)
+        carried, carried_land = _carried_keep_facts_for_layers(
+            contract['input'], registration, source_run,
+            (sliver_plan.LAYER_BOUNDARY, sliver_plan.LAYER_LANDUSE))
         required = sliver_plan.required_blocks(document)
         if decisions_path is not None:
             freeze = freeze_decisions(decisions_path, contract['outDir'])
@@ -4268,7 +4281,7 @@ def run_boundary_apply(input_db, out_dir, plan_file=None, decisions=None,
                                           contract['inputBytes'],
                                           _registration_facts(registration)),
                              _input_entry(plan_path, 'plan',
-                                          sha256_file(plan_path),
+                                          plan_sha,
                                           plan_path.stat().st_size)],
             checks=checks, output=output,
             manual_keeps=keep_facts, ledger=ledger_facts,
@@ -4416,42 +4429,6 @@ def _read_json_document(path, label, code):
                            code=code + '_UNUSABLE',
                            paths={'document': str(target)})
     return document, digest
-
-
-def _verify_dossier(binding):
-    """读本次输出旁边的 `执行核对.json`（已在绑定层核过哈希）, 供取用行筛选。"""
-    path = (binding or {}).get('dossierPath')
-    if not path:
-        return None
-    target = Path(path)
-    if not target.is_file():
-        raise CleanFailure(
-            u'%s 不见了: 取用行没有绑定对象, 不出具填报单' % DOSSIER_NAME,
-            EXIT_TECHNICAL, WRITE_FALSE, code='VERIFY_DOSSIER_MISMATCH',
-            paths={'dossier': str(target)})
-    digest = sha256_file(target)
-    if digest != (binding or {}).get('dossierSha256'):
-        raise CleanFailure(
-            u'%s 在读它的这一瞬间被改过（绑定 %s／现场 %s）: 停下报告'
-            % (DOSSIER_NAME, ((binding or {}).get('dossierSha256') or u'—')[:12],
-               digest[:12]),
-            EXIT_TECHNICAL, WRITE_FALSE, code='VERIFY_DOSSIER_MISMATCH',
-            paths={'dossier': str(target)})
-    try:
-        document = json.loads(target.read_text(encoding='utf-8'))
-    except (OSError, ValueError) as exc:
-        raise CleanFailure(
-            u'%s 读不出来（%s）: 资料不可信, 不出具填报单'
-            % (DOSSIER_NAME, type(exc).__name__),
-            EXIT_TECHNICAL, WRITE_FALSE, code='VERIFY_DOSSIER_MISMATCH',
-            paths={'dossier': str(target)})
-    if not isinstance(document, dict) or \
-            document.get('schema') != DOSSIER_CONTRACT:
-        raise CleanFailure(
-            u'%s 不是独立 clean 的执行核对资料: 不拿别的记录当填报单依据'
-            % DOSSIER_NAME, EXIT_TECHNICAL, WRITE_FALSE,
-            code='VERIFY_DOSSIER_MISMATCH', paths={'dossier': str(target)})
-    return document
 
 
 def _verify_output_binding(contract, plan_sha, freeze):
@@ -4627,7 +4604,7 @@ def _verify_output_binding(contract, plan_sha, freeze):
                    (dossier_sha or u'（缺）')[:12]),
                 EXIT_TECHNICAL, WRITE_FALSE, code='VERIFY_DOSSIER_MISMATCH',
                 paths={'dossier': str(dossier_path)})
-    return {
+    binding = {
         'recordPath': host_env.host_path(record_path),
         'recordSha256': record_sha,
         'dossierPath': (host_env.host_path(dossier_path)
@@ -4655,6 +4632,7 @@ def _verify_output_binding(contract, plan_sha, freeze):
         'note': (u'材料绑定: 输出／本段输入／P2／冻结决定四份哈希与段、退出码、'
                  u'stageComplete 逐项对齐; 只判绑定与资格, 不判内容'),
     }
+    return binding, dossier
 
 
 def _payload_key(payload):
@@ -5057,12 +5035,9 @@ def run_boundary_verify(input_db, out_dir, *, output_db=None, plan_file=None,
                            'remedy': verdict['remedy']}],
                 paths={'input': host_env.host_path(contract['input']),
                        'record': registration.get('recordPath')})
-        carried = carried_keep_facts(contract['input'], registration,
-                                     source_run,
-                                     layer=sliver_plan.LAYER_BOUNDARY)
-        carried_land = carried_keep_facts(contract['input'], registration,
-                                          source_run,
-                                          layer=sliver_plan.LAYER_LANDUSE)
+        carried, carried_land = _carried_keep_facts_for_layers(
+            contract['input'], registration, source_run,
+            (sliver_plan.LAYER_BOUNDARY, sliver_plan.LAYER_LANDUSE))
         required = sliver_plan.required_blocks(document)
         if decisions_path is not None:
             freeze = freeze_decisions(decisions_path, contract['outDir'])
@@ -5082,7 +5057,8 @@ def run_boundary_verify(input_db, out_dir, *, output_db=None, plan_file=None,
                              'source': derivation_origin, 'facts': {}}
         # 材料绑定: 输出必须是「这份输入 + 这份 P2 + 这份 F2」的产物; 待审产物在这里
         # 就被显式拒绝（退 4, 同段再审）。
-        binding = _verify_output_binding(contract, plan_sha, freeze)
+        binding, dossier_document = _verify_output_binding(
+            contract, plan_sha, freeze)
         required_missing = [label for label in required
                             if label not in effective]
         if required_missing:
@@ -5106,7 +5082,14 @@ def run_boundary_verify(input_db, out_dir, *, output_db=None, plan_file=None,
         previous_rows = _read_ledger_at(ledger_dir)
         # 保留例外填报单的取用行: 只认执行核对里绑定台账哈希的那几行; 未绑定时
         # `bound=False`（0 条不冒充「本村没有保留例外」）。
-        dossier_document = _verify_dossier(binding)
+        if dossier_document is not None and (
+                not isinstance(dossier_document, dict) or
+                dossier_document.get('schema') != DOSSIER_CONTRACT):
+            raise CleanFailure(
+                u'%s 不是独立 clean 的执行核对资料: 不拿别的记录当填报单依据'
+                % DOSSIER_NAME, EXIT_TECHNICAL, WRITE_FALSE,
+                code='VERIFY_DOSSIER_MISMATCH',
+                paths={'dossier': str((binding or {}).get('dossierPath') or '')})
         selection = clean_exception_form.select_bound_keep_rows(
             previous_rows, dossier_document, ledger_path,
             (binding or {}).get('recordEvidence'))

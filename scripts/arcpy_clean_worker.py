@@ -23,7 +23,7 @@ import arcpy
 
 import sliver_rules
 import sliver_plan
-import review_geometry
+import geometry_identity
 from arcpy_spatial_ops import (  # noqa: E402
     GHDLTB_LAYER, GHDLTB_LAYER_CODE, VILLAGE_CODE_12, GKBJ_LAYER,
     GKBJ_LAYER_CODE, SLIVER_MAX_AREA, TINY_AREA, YONGNONG_CODE,
@@ -503,6 +503,9 @@ def assert_execution(engine, final_records, decisions, entry_geometry, entry_met
             continue
         identity = entry_identity.get(label)
         if not identity:
+            problems.append({'code': 'EXEC_BLOCK_MISSING', u'块号': label,
+                             'detail': u'块 %s 的阶段入口几何没有留存, 无法断言'
+                                       % label})
             continue
         source = entry_geometry.get(identity)
         parts = [record for record in final_records
@@ -673,7 +676,6 @@ def _decode_keeps(items, layer=GHDLTB_LAYER):
     """
     keeps = []
     problems = []
-    decoder = None
     for item in items or []:
         if not isinstance(item, dict):
             problems.append({'code': 'KEEP_FACT_MALFORMED',
@@ -691,9 +693,7 @@ def _decode_keeps(items, layer=GHDLTB_LAYER):
                                        u'停下报告' % (label or u'(无块号)')})
             continue
         try:
-            if decoder is None:
-                decoder = review_geometry.ArcPyEngine()
-            geometry = decoder.decode(payload)
+            geometry = geometry_identity.decode_geometry(payload, arcpy_mod=arcpy)
         except Exception as exc:                       # noqa: BLE001 - 交调用方判
             problems.append({'code': 'KEEP_NO_GEOMETRY',
                              'detail': u'已核保留 %s 的几何 payload 还原失败（%s）: '
@@ -1872,8 +1872,13 @@ def sc09_residuals(engine, layers, context, blocks=None, decided=None,
         try:
             identity = to_unicode(
                 sliver_rules.identity_of(pair, record, role)) or u''
-        except Exception:                                  # noqa: BLE001
-            identity = u''
+        except Exception as exc:                           # noqa: BLE001
+            errors.append({
+                'code': 'SC09_UNEVALUABLE',
+                u'层': layer_label,
+                'detail': u'SC-09 无法计算残余对象身份: %s'
+                          % to_unicode(exc)})
+            continue
         suggested = sliver_rules.ACTION_LABEL.get(action) or action or u'—'
         item = {u'层': layer_label,
                 u'建议动作': suggested,
@@ -2249,14 +2254,16 @@ def run_clean_boundary_apply(job):
                                             if item.get(u'结果定位号')]) + 1)
     result['selfcheck'] = precheck
     result['pending'] = dict(pending)
-    result['checkErrors'] = list(errors)
     result['sc09'] = {'before': sc09_before}
-    if sc09_before.get('errors'):
-        errors.extend(item.get('code') for item in sc09_before['errors'])
+    for item in sc09_before.get('errors') or []:
+        code = to_unicode(item.get('code')) or u''
+        if code:
+            errors.append(code)
+    result['checkErrors'] = sorted(set(errors))
     if errors:
         problems.append({'code': 'PREWRITE_SELFCHECK_FAILED',
                          'detail': u'写库前管控段硬检未通过（库未改动）: %s'
-                                   % u','.join(sorted(set(errors)))})
+                                   % u','.join(result['checkErrors'])})
         result['workerStatus'] = 'BLOCKED'
         return result
 
@@ -2288,11 +2295,14 @@ def run_clean_boundary_apply(job):
         'after': land_digest_after,
         'note': S2_LAND_LAYER_NOTE}
     if not result['landStable']['ok']:
-        # 只写 GKBJ 的硬约束被破坏: 已经写了库, 按写后失败交回（3）, 不认证。
-        errors.append('GHDLTB_CHANGED')
+        # 只写 GKBJ 的硬约束被破坏: 已经写了库, 按写后失败交回（5）, 不认证。
+        result['keeps'] = []
+        result['checkErrors'] = ['GHDLTB_CHANGED']
         problems.append({'code': 'GHDLTB_CHANGED',
                          'detail': u'本次只该写 GKBJ, 但地类层的稳定摘要变了（OID／'
                                    u'属性／几何任何一项）: 已写库, 标不可用'})
+        result['workerStatus'] = 'BLOCKED'
+        return result
 
     # ---- 5b. 写后重跑执行断言（同一份判据 + **入口保存的**几何／属性／身份）----
     # 与 S1 同一理由: 写前判的是内存结果, 落盘后可能已经改坏; 拿入口
@@ -2342,13 +2352,15 @@ def run_clean_boundary_apply(job):
     result['sc09'] = {'before': sc09_before, 'after': sc09_after}
     result['selfcheck'] = postcheck
     result['pending'] = dict(post_pending)
-    result['checkErrors'] = list(post_errors)
-    if sc09_after.get('errors'):
-        post_errors.extend(item.get('code') for item in sc09_after['errors'])
+    for item in sc09_after.get('errors') or []:
+        code = to_unicode(item.get('code')) or u''
+        if code:
+            post_errors.append(code)
+    result['checkErrors'] = sorted(set(post_errors))
     if post_errors:
         problems.append({'code': 'POSTWRITE_SELFCHECK_FAILED',
                          'detail': u'写后管控段硬检未通过（库已写, 标不可用）: %s'
-                                   % u','.join(sorted(set(post_errors)))})
+                                   % u','.join(result['checkErrors'])})
         result['workerStatus'] = 'BLOCKED'
         return result
 

@@ -1206,7 +1206,7 @@ IDENTITY_FIELDS = {
 def _geometry_material(engine, geometry):
     """几何身份的**完整**表示: 有 `identity` 原语就用它, 否则不许猜。
 
-    生产引擎（`ArcpyW3Engine`）用 `review_geometry.geometry_digest`——边序、环与洞的
+    生产引擎（`ArcpyW3Engine`）用 `geometry_identity.geometry_digest`——边序、环与洞的
     嵌套、空间参考、原生曲线都保留。合成测试引擎若没有这个原语, 只有在几何本身可以
     稳定序列化时才能退回 `repr(sorted(...))`（单元格集合就是完整几何, 没有丢精度）;
     ArcPy 几何对象排序会直接抛错, 于是**生产环境不可能悄悄走这条退路**。

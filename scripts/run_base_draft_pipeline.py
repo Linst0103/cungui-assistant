@@ -365,8 +365,7 @@ def run(args, *, report_id=None):
         summary = chain_summary({'steps': [], 'notExecuted': list(STEP_IDS),
                                  'failedStep': None}, paths, context, EXIT_BLOCKED)
         summary['error'] = type(exc).__name__
-        if not t05.write_status_report(summary_path, summary, 'PIPELINE'):
-            return EXIT_BLOCKED
+        t05.write_status_report(summary_path, summary, 'PIPELINE')
         return EXIT_BLOCKED
     return exit_code
 

@@ -111,7 +111,11 @@ def main(path):
                                    'scope': 'schema/count/SR/new-field-NULL only'})
         return 0
     except Exception as e:
-        write_json(job['result'], {'status': 'FAIL', 'error': unicode(e)})
+        try:
+            msg = type(u'')(e)
+        except UnicodeDecodeError:
+            msg = str(e).decode('mbcs', 'replace')
+        write_json(job['result'], {'status': 'FAIL', 'error': msg})
         return 3
 
 

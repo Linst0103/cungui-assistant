@@ -40,8 +40,7 @@ CLEAN_RUNTIME_SCRIPTS = (
     'sliver_rules.py',
     'sliver_plan.py',
     'r07_classify.py',
-    'review_geometry.py',
-    'review_decisions.py',
+    'geometry_identity.py',
 )
 # R07 是 `r07_classify` 唯一读的规则表（重建 GKBJ 时求类别）。worker 在暂存目录里
 # 跑, 所以要传绝对路径, 不依赖"模块旁边就是规则"的默认位置。

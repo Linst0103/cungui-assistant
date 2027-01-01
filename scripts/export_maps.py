@@ -970,6 +970,8 @@ def main(argv=None):
             'result': (ps_res or {}).get('result'),
             'stdout': out.strip().splitlines()[-4:],
             'stderr': err.strip().splitlines()[-4:]}
+        if _host_crash(code):
+            HOST_CRASHES.append(('layout_%s_final' % fig, code, 'read_or_staging'))
         if code != 0 or not ps_res or ps_res.get('error_count'):
             fig_rep['stopped'] = 'legend layout failed'
             report['stopped_at'] = fig
@@ -1035,7 +1037,7 @@ def main(argv=None):
         post_result_path = private_dir / 'post_result.json'
         if post_result_path.exists():
             post_result_path.unlink()
-        _select('arcpy', 'commit_publish')
+        _select('pillow', 'commit_publish')
         pcode, pout, perr = run([args.pillow_python, str(script_post),
                                  str(post_path)])
         post_res = (load_json(post_result_path)

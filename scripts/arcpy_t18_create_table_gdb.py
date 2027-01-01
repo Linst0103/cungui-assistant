@@ -139,7 +139,10 @@ def main():
         status['workerStatus'] = 'PASS'
         status['staging'] = job['staging']
     except Exception:
-        status['error'] = traceback.format_exc()
+        tb = traceback.format_exc()
+        if isinstance(tb, bytes):
+            tb = tb.decode('mbcs', 'replace')
+        status['error'] = tb
     write_json(result_path, status)
     return 0 if status['workerStatus'] == 'PASS' else 1
 

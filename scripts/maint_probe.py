@@ -78,7 +78,7 @@ def violation_hints(violated, baseline, village):
 WORKER = Path(__file__).with_name('arcpy_maint_probe.py')
 WORKER_EXTRA = tuple(Path(__file__).with_name(name) for name in (
     'arcpy_spatial_ops.py', 'sliver_rules.py', 'sliver_plan.py',
-    'review_geometry.py', 'review_decisions.py'))
+    'geometry_identity.py'))
 AREA_TOLERANCE = 1e-6
 ROOT = Path(__file__).resolve().parent.parent
 

@@ -1,7 +1,7 @@
 {
  "version": "0.1.0",
- "file_count": 115,
- "tree_sha256": "3fb11038b5e5f7e328da30b309392a2b1130eb42b40bbdc64a7c8b5bcdb39777",
+ "file_count": 113,
+ "tree_sha256": "33dc375e7e625aeb669bdf53be6307533f222849df394d2434dc17533573beca",
  "files": [
   {
    "path": ".gitattributes",
@@ -15,8 +15,8 @@
   },
   {
    "path": "AGENTS.md",
-   "size": 14031,
-   "sha256": "7a665c7485bfefe61b9373bed58e65a729af45b46871cc9198afc8833fe73a59"
+   "size": 13905,
+   "sha256": "f263d011d233c31b27488185a9ef95f759f49afe522d59da809feff9647a3b98"
   },
   {
    "path": "CHANGELOG.md",
@@ -55,8 +55,8 @@
   },
   {
    "path": "scripts/AGENTS.md",
-   "size": 5372,
-   "sha256": "dbb4df9490f503d584da7224ae693534b863aaa1bb24f901997ab17920553628"
+   "size": 5464,
+   "sha256": "3f979061d3ba806be39e53e61b01eba1b6b71819275d15b6ce83c6a26f792c0a"
   },
   {
    "path": "scripts/adodb_mdb.ps1",
@@ -90,8 +90,8 @@
   },
   {
    "path": "scripts/arcpy_clean_worker.py",
-   "size": 133292,
-   "sha256": "b93ca07593761108c957edce2cc022ea29382e2a9d3c4cce1e60e4c077d075c6"
+   "size": 133866,
+   "sha256": "12713276d1626febcb1ac8ea827dd313fe65765979e68eed17817a2db4fe7f3c"
   },
   {
    "path": "scripts/arcpy_maint_probe.py",
@@ -100,13 +100,13 @@
   },
   {
    "path": "scripts/arcpy_spatial_ops.py",
-   "size": 64080,
-   "sha256": "58f0f85371b773b29d3ea8c9b6b589c1e9e26c1c8bd0c9538fe45086d473508f"
+   "size": 64017,
+   "sha256": "0be1105ec036a9300141a1eaccffbab4f6f23d4dcc0e05ba12180fb473e8f63d"
   },
   {
    "path": "scripts/arcpy_t05_initialize_draft.py",
-   "size": 4722,
-   "sha256": "63d744e4cdb957674fbdc9b833d5a89b915e338bd3c8ca3f87616267ebbd0a40"
+   "size": 4845,
+   "sha256": "3edbe117607b8a2b4f34f3c20d086708a045859efb6ac8713c8fd7dde1796f17"
   },
   {
    "path": "scripts/arcpy_t05_t08_pipeline.py",
@@ -115,8 +115,8 @@
   },
   {
    "path": "scripts/arcpy_t06_convert_draft.py",
-   "size": 7377,
-   "sha256": "2cb1e4f894b3c303202d11d138adccfe6bb5dcd9cadd01125101260b755e57df"
+   "size": 7502,
+   "sha256": "57d1ccfea42fa612e78cb73009f458e3b90ce9d80798404418c1afbf9e5a4eeb"
   },
   {
    "path": "scripts/arcpy_t07_overlay_boundaries.py",
@@ -155,18 +155,18 @@
   },
   {
    "path": "scripts/arcpy_t18_create_table_gdb.py",
-   "size": 5695,
-   "sha256": "5ebfc70bbd7a7dc7a3d1365d90d8de2d069d6d5803d931b44831fb82a5fdecf5"
+   "size": 5791,
+   "sha256": "29c329b5a6dca60322568dea7dec2efc6540257b4dfbd0863b723e775128a21c"
   },
   {
    "path": "scripts/arcpy_t19_spatial_check.py",
-   "size": 8621,
-   "sha256": "6965d3a4af9b2322b8af7f4e3d81bd2e379d0a2d4a2bbe4a54773e62b1630d65"
+   "size": 8764,
+   "sha256": "5a628130e58ca2ddf3cfa8e588f006fb5e1edc1e1fc4f5f25d093a80f9ad128f"
   },
   {
    "path": "scripts/assemble_delivery.py",
-   "size": 63936,
-   "sha256": "edc948d9fbdbcf6ec868d3234225634d6289fb0a16733f5ca0ea623f5d9f1240"
+   "size": 64064,
+   "sha256": "09cc67bb40402b54cab94527f2a032aee7d239fa152690f021c279e28466ec4f"
   },
   {
    "path": "scripts/assemble_from_template.py",
@@ -185,8 +185,8 @@
   },
   {
    "path": "scripts/build_standard_layers.py",
-   "size": 10536,
-   "sha256": "7d12c2d4087d6b0ecb280d05fb792bc0393982f29db464ec0e353e83fe40a4e1"
+   "size": 10733,
+   "sha256": "f6841edef2752a9fdf28d24499dceace7f67011c1bc0f5743f63080384a666cf"
   },
   {
    "path": "scripts/build_village_survey_area.py",
@@ -195,13 +195,13 @@
   },
   {
    "path": "scripts/check_environment.py",
-   "size": 83509,
-   "sha256": "c507c4c1232d87ffd1d4e00104941e597d8d7e1dc023654f2a1fd2b81ef712c8"
+   "size": 82775,
+   "sha256": "3baee141bb65d3a67652417b4e9a0b0676e483639cb6073b3bda0b5784f804f8"
   },
   {
    "path": "scripts/clean.py",
-   "size": 354790,
-   "sha256": "b7248ee059d6921b2feeb498a5ae12920d1d1e33a6538d172f816a4aa842ddc2"
+   "size": 353834,
+   "sha256": "ad70d5bf1876d3970fc8aa1862efc138c270caef18de2d79e2f4b36b30cf2b1a"
   },
   {
    "path": "scripts/clean_exception_form.py",
@@ -210,8 +210,8 @@
   },
   {
    "path": "scripts/clean_shared.py",
-   "size": 38241,
-   "sha256": "a2a4f0d0b4fb2577450414d6b931da55e76fd9a6c6cef5a757c9d1c17504eaf6"
+   "size": 38216,
+   "sha256": "0aca2b12a9921fa432adb107be7c6ebb100160e83248e5f1e487196356f0cb81"
   },
   {
    "path": "scripts/compose_compare_figure.py",
@@ -235,8 +235,8 @@
   },
   {
    "path": "scripts/export_maps.py",
-   "size": 64285,
-   "sha256": "8bc8d9d12341d59291e3589ec681a1213233fc575803e9e0066215d13b7981c3"
+   "size": 64400,
+   "sha256": "09ecfffa5f4a51377cf15847f08873a8c5baa6d4d17510ba84e599e8b8eb22ce"
   },
   {
    "path": "scripts/fs_publish.py",
@@ -247,6 +247,11 @@
    "path": "scripts/generate_planning_tables.py",
    "size": 101684,
    "sha256": "d4bc6f045a9c39c4781b3eddad3c07d05a207283009b4740f9010da7ba8713e0"
+  },
+  {
+   "path": "scripts/geometry_identity.py",
+   "size": 10077,
+   "sha256": "79015f3df06b2dc6e7f0445c715185b6c3f95cceb8289b538b3ef0bc7fd0ca6d"
   },
   {
    "path": "scripts/host_env.py",
@@ -265,8 +270,8 @@
   },
   {
    "path": "scripts/maint_probe.py",
-   "size": 17441,
-   "sha256": "37e4d74a048cb6465fd452b0a05c0b3457714a60d4e930476be543b36822f97c"
+   "size": 17420,
+   "sha256": "cc96c310b934d2c6614474bfacaab5761f0d8a8d307853da9d7c89eaa0752bdf"
   },
   {
    "path": "scripts/map_legend.py",
@@ -314,19 +319,9 @@
    "sha256": "211ff94f7a2f1ee04e9434a89390ef27107dcaf2875bb2ddd4c51b164d8a0f9a"
   },
   {
-   "path": "scripts/review_decisions.py",
-   "size": 70271,
-   "sha256": "5c560e04050852f371258956af8306aefb5c3b6693c6e57423ac424f8ad117e0"
-  },
-  {
    "path": "scripts/review_frame.py",
    "size": 29513,
    "sha256": "a651e10683bc83b07e6971d446581fd6674d6c9abdf4aaf8b1af1511d6cb0a9a"
-  },
-  {
-   "path": "scripts/review_geometry.py",
-   "size": 30302,
-   "sha256": "5239f880c4d9d79cb1a9f92a454dce8bdf889b5b7bb1d97e13a67f913b98e07b"
   },
   {
    "path": "scripts/review_workbench.py",
@@ -335,18 +330,18 @@
   },
   {
    "path": "scripts/run_base_draft_pipeline.py",
-   "size": 22488,
-   "sha256": "c4dedea60fde02259bd8e500a7841554272a623ea463e6ad6fe13e5c00ed4ed9"
+   "size": 22448,
+   "sha256": "a221e256403b3bb8c7a0e7cea649d2dc1b66242313c97d3ddf8f6fb269d4d4ba"
   },
   {
    "path": "scripts/sliver_plan.py",
-   "size": 27200,
-   "sha256": "2cfc59dfcf7134ac4ee808b5abb4b87d09db5ba808739fff01ad353e0a2354b1"
+   "size": 27202,
+   "sha256": "ae0eaf1771160de6eb8715f694142a733b957f93f4fbe7d71a2e90a27dc3f2f9"
   },
   {
    "path": "scripts/sliver_rules.py",
-   "size": 98628,
-   "sha256": "ba16096a13170cb114eb872b1cf18724866b3285da8fb2499ffa978826d91382"
+   "size": 98630,
+   "sha256": "32bb228c8bc0c84f903cfd1fbb8645c8f1e6c2fbf462337742a552abc921dfd7"
   },
   {
    "path": "scripts/sr_frame.py",
@@ -467,11 +462,6 @@
    "path": "templates/map/plan.mxd",
    "size": 589312,
    "sha256": "ab385c8f950cd6c6ab8df9c5ce5af0ae012938b6510f85795e9f400f95ee6aad"
-  },
-  {
-   "path": "templates/schema_xml/schema_templates.canonical.json",
-   "size": 24211,
-   "sha256": "d9d9e9341c520c2455ec517dc89ba947bc099e8db6763873dd9e4b5065b35b1f"
   },
   {
    "path": "templates/state/项目状态模板.md",
